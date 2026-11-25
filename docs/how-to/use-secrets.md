@@ -36,11 +36,12 @@ The service reads `MY_DB_PASSWORD` from its environment.
 
 ## How it works
 
-`b19-load-secrets` (a sourced tool) scans `${B19_SECRETS_PATH}` for `*.*` files and maps dot-notation filenames to uppercase env vars (`-` and `.` → `_`, uppercased). Three rules hold the design:
+`b19-load-secrets` (a sourced tool) scans `${B19_SECRETS_PATH}` for `*.*` files and maps dot-notation filenames to uppercase env vars (`-` and `.` → `_`, uppercased). Four rules hold the design:
 
 - **Existing env wins** — a variable already set is never overwritten by a file.
 - **Values are newline-stripped** — `cat | tr -d '\n'` — so a trailing newline in the file never corrupts the value.
 - **Binary secrets stay files** — non-UTF-8 content is skipped as an env var (Bash truncates at the first NUL, and stray bytes panic any tool that reads the environment as UTF-8, like `minijinja --env`). The file remains at `/run/secrets/<name>` for file-based reads — the only correct way to consume a key or DER blob anyway.
+- **A Kubernetes `Secret` volume works as is** — each key there is a symlink through `..data` into a timestamped directory, swapped atomically on rotation. The loader follows the link and skips every name starting with a dot, whatever the caller’s `dotglob`, so `..data` never becomes a variable.
 
 ### Where secrets get loaded
 
