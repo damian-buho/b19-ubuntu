@@ -27,16 +27,18 @@ my-service --version
 
 Every runner discovers scripts the same way — `fd --print0 --hidden --type file --extension sh . <dir> | sort --zero-terminated --numeric-sort` — and merges hooks across image layers, because each stage’s `COPY .container/{stage}/ /` overlays into the same directories.
 
-| Runner          | In-container dir | Driver                                   | Sort                   | Failure semantics                                                    |
-| --------------- | ---------------- | ---------------------------------------- | ---------------------- | -------------------------------------------------------------------- |
-| `entrypoint.d`  | `/entrypoint.d`  | `/tools.d/entrypoint.d`                  | ascending              | abort (`set -euo pipefail`); **sources** each hook                   |
-| `healthcheck.d` | `/healthcheck.d` | `/tools.d/healthcheck.d`                 | ascending              | continue, count failures; exit code = count; `flock` against overlap |
-| `test.d`        | `/test.d`        | `/tools.d/test.d`                        | descending             | continue, count failures; waits for healthcheck first                |
-| `bootstrap.d`   | `/bootstrap.d`   | `/tools.d/bootstrap.d`                   | ascending              | abort; per-script lockfile idempotency                               |
-| `build.d`       | `/build.d`       | `/tools.d/build-stage` → `process-hooks` | ascending              | abort via ERR trap; non-`*.i.sh` hooks deleted after run             |
-| `benchmark.d`   | `/benchmark.d`   | `/tools.d/benchmark.d`                   | ascending (suite dirs) | continue per suite; one run at a time under `b19-lock`               |
-| `report.d`      | `/report.d`      | `/tools.d/report.d`                      | descending             | always succeeds; private temp file per run                           |
-| `shell.d`       | `/shell.d`       | `/etc/bash.bashrc` block                 | alphabetical glob      | n/a (interactive)                                                    |
+| Runner          | In-container dir | Driver                                    | Sort                   | Failure semantics                                                    |
+| --------------- | ---------------- | ----------------------------------------- | ---------------------- | -------------------------------------------------------------------- |
+| `entrypoint.d`  | `/entrypoint.d`  | `/tools.d/entrypoint.d`                   | ascending              | abort (`set -euo pipefail`); **sources** each hook                   |
+| `healthcheck.d` | `/healthcheck.d` | `/tools.d/healthcheck.d`                  | ascending              | continue, count failures; exit code = count; `flock` against overlap |
+| `readycheck.d`  | `/healthcheck.d` | `/tools.d/readycheck.d` → `healthcheck.d` | ascending              | as `healthcheck.d`, every check but `*.live.sh`, its own `flock`     |
+| `livecheck.d`   | `/healthcheck.d` | `/tools.d/livecheck.d` → `healthcheck.d`  | ascending              | as `healthcheck.d`, `*.live.sh` only, no gates, its own `flock`      |
+| `test.d`        | `/test.d`        | `/tools.d/test.d`                         | descending             | continue, count failures; waits for healthcheck first                |
+| `bootstrap.d`   | `/bootstrap.d`   | `/tools.d/bootstrap.d`                    | ascending              | abort; per-script lockfile idempotency                               |
+| `build.d`       | `/build.d`       | `/tools.d/build-stage` → `process-hooks`  | ascending              | abort via ERR trap; non-`*.i.sh` hooks deleted after run             |
+| `benchmark.d`   | `/benchmark.d`   | `/tools.d/benchmark.d`                    | ascending (suite dirs) | continue per suite; one run at a time under `b19-lock`               |
+| `report.d`      | `/report.d`      | `/tools.d/report.d`                       | descending             | always succeeds; private temp file per run                           |
+| `shell.d`       | `/shell.d`       | `/etc/bash.bashrc` block                  | alphabetical glob      | n/a (interactive)                                                    |
 
 Two mechanism differences worth knowing:
 

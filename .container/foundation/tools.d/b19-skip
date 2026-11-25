@@ -9,6 +9,7 @@
       local _bsk_name
       _bsk_name="${1##*/}"
       _bsk_name="${_bsk_name%.sh}"
+      _bsk_name="${_bsk_name%.live}"
       _bsk_name="${_bsk_name#*[0-9]-}"
       _bsk_name="${_bsk_name^^}"
       echo "${_bsk_name//-/_}"

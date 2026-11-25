@@ -34,7 +34,13 @@
       exec setpriv --reuid="${B19_USER}" --regid="${B19_GROUP}" --init-groups -- "$0" "$@"
     fi
 
-    TIER_STATE_PATH="${B19_TEMP_PATH:-/tmp}/healthcheck.d"
+    # The invoked name picks the checks: livecheck.d runs *.live.sh, readycheck.d the rest, healthcheck.d all
+    RUNNER="${0##*/}"
+    case "${RUNNER}" in
+      livecheck.d | readycheck.d) ;;
+      *) RUNNER="healthcheck.d" ;;
+    esac
+    TIER_STATE_PATH="${B19_TEMP_PATH:-/tmp}/${RUNNER}"
     OUTPUT_LIMIT="${B19_HEALTH_OUTPUT_LIMIT:-4096}"
     RUN_DIR="${TIER_STATE_PATH}/run.$$"
     mkdir --parents "${RUN_DIR}"
@@ -71,7 +77,7 @@
     LAST_VERDICT="${TIER_STATE_PATH}/last-verdict"
     # shellcheck source=/dev/null
     . b19-lock
-    if ! b19_lock "HEALTH.D" "${B19_TEMP_PATH:-/tmp}/healthcheck.d.lock" "${B19_HEALTH_LOCK_TIMEOUT:-4}"; then
+    if ! b19_lock "HEALTH.D" "${B19_TEMP_PATH:-/tmp}/${RUNNER}.lock" "${B19_HEALTH_LOCK_TIMEOUT:-4}"; then
       _last_code="" _last_names=""
       { read -r _last_code; IFS= read -r _last_names || true; } 2>/dev/null <"${LAST_VERDICT}" || true
       if [[ "${_last_code}" =~ ^[0-9]+$ ]]; then
@@ -81,8 +87,8 @@
         rmdir -- "${RUN_DIR}" 2>/dev/null || true
         exit "${_last_code}"
       fi
-      echo "healthcheck.d.lock"
-      flush_log 19
+      echo "${RUNNER}.lock"
+      flush_log $(( ${#RUNNER} + 6 ))
       rmdir -- "${RUN_DIR}" 2>/dev/null || true
       exit 1
     fi
@@ -98,7 +104,7 @@
     # reports not-ready and Traefik's health filter routes around it, while the
     # container keeps serving requests already in flight. Checked before any
     # check runs — draining must win over every check result.
-    if [ -f "${B19_HEALTH_DRAIN_FILE}" ]; then
+    if [ "${RUNNER}" != "livecheck.d" ] && [ -f "${B19_HEALTH_DRAIN_FILE}" ]; then
       b19-log warn "HEALTH.D" "$(_p "Draining via %s: reporting not ready" "${B19_HEALTH_DRAIN_FILE}")"
       flush_log 0
       exit 1
@@ -106,7 +112,7 @@
 
     # Bootstrap gate: a temporary server bootstrap.d starts must not pass for the real one
     BOOTSTRAP_PID=""
-    read -r BOOTSTRAP_PID 2>/dev/null <"${B19_RUNTIME_PATH:-/run/b19}/bootstrap.d.pid" || true
+    [ "${RUNNER}" = "livecheck.d" ] || read -r BOOTSTRAP_PID 2>/dev/null <"${B19_RUNTIME_PATH:-/run/b19}/bootstrap.d.pid" || true
     if [[ "${BOOTSTRAP_PID}" =~ ^[0-9]+$ ]] && [ -d "/proc/${BOOTSTRAP_PID}" ]; then
       b19-log info "HEALTH.D" "$(_p "Bootstrap (pid %s) still running: reporting not ready" "${BOOTSTRAP_PID}")"
       flush_log 0
@@ -125,7 +131,6 @@
     . detect-cpu-count
     b19-log debug "HEALTH.D" "$(_p "Parallel check cap (NUMPROCS): %s" "${NUMPROCS}")"
 
-    TIER_STATE_PATH="${B19_TEMP_PATH:-/tmp}/healthcheck.d"
     # A check's functions cross into its fresh bash, so it sources nothing twice
     export -f _ _e _p b19-log
     B19_HEALTH_LOG_TARGET="${B19_HEALTH_LOG_TARGET:-/proc/1/fd/2}"
@@ -200,13 +205,21 @@
       return "${_code}"
     }
 
-    # Fills SCRIPTS with the *.sh files of $1, ordered by leading number then name, with no process
+    # Succeeds when check $1 belongs to this runner's signal: .live.sh is liveness, any other .sh readiness
+    runs_here() {
+      case "${RUNNER}:${1}" in
+        healthcheck.d:* | livecheck.d:*.live.sh) return 0 ;;
+        livecheck.d:* | readycheck.d:*.live.sh) return 1 ;;
+      esac
+    }
+
+    # Fills SCRIPTS with this runner's *.sh files of $1, ordered by leading number then name, with no process
     list_scripts() {
       local _f _i _j _tmp
       SCRIPTS=()
       shopt -s nullglob dotglob
       for _f in "$1"/*.sh; do
-        if [ -f "${_f}" ]; then SCRIPTS+=("${_f}"); fi
+        if [ -f "${_f}" ] && runs_here "${_f}"; then SCRIPTS+=("${_f}"); fi
       done
       shopt -u nullglob dotglob
       for (( _i = 1; _i < ${#SCRIPTS[@]}; _i++ )); do
@@ -217,7 +230,7 @@
         done
         SCRIPTS[_j + 1]="${_tmp}"
       done
-      b19-log debug "HEALTH.D" "$(_p "Listed %s scripts in %s" "${#SCRIPTS[@]}" "$1")"
+      b19-log debug "HEALTH.D" "$(_p "Listed %s scripts in %s for %s" "${#SCRIPTS[@]}" "$1" "${RUNNER}")"
     }
 
     # Succeeds when script $1 sorts before $2: leading number first, then name
@@ -233,8 +246,9 @@
     }
 
     declare -A PID_NAMES=()
+    HEARTBEAT_PID=""
     # Stop checks still running when we exit, so none outlives its probe
-    trap 'kill "${!PID_NAMES[@]}" 2>/dev/null || true; rmdir -- "${RUN_DIR}" 2>/dev/null || true; b19_unlock' EXIT
+    trap 'kill "${!PID_NAMES[@]}" ${HEARTBEAT_PID} 2>/dev/null || true; rmdir -- "${RUN_DIR}" 2>/dev/null || true; b19_unlock' EXIT
     declare -a FAILED_LIST=()
     RUNNING=0
 
@@ -243,11 +257,18 @@
     # summary can be logged — same reasoning as the check execution below.
     reap_one_check() {
       local FINISHED_PID CHECK_EXIT CHECK_NAME CHECK_WHY
-      if wait -n -p FINISHED_PID "${!PID_NAMES[@]}"; then
-        CHECK_EXIT=0
-      else
-        CHECK_EXIT=$?
-      fi
+      # Bash wait -n can sleep through an exit that lands between its check and its block, so a heartbeat wakes it
+      while :; do
+        [ -n "${HEARTBEAT_PID}" ] || { sleep 1 >/dev/null 2>&1 3>&- 4>&- 9>&- & HEARTBEAT_PID=$!; }
+        if wait -n -p FINISHED_PID "${!PID_NAMES[@]}" "${HEARTBEAT_PID}"; then
+          CHECK_EXIT=0
+        else
+          CHECK_EXIT=$?
+        fi
+        [ "${FINISHED_PID:-}" = "${HEARTBEAT_PID}" ] || break
+        b19-log debug "HEALTH.D" "$(_p "Heartbeat, %s checks still running" "${RUNNING}")"
+        HEARTBEAT_PID=""
+      done
       CHECK_NAME="${PID_NAMES[${FINISHED_PID}]}"
       unset "PID_NAMES[${FINISHED_PID}]"
       RUNNING=$((RUNNING - 1))
@@ -372,7 +393,7 @@
     # Stops PID 1 after B19_HEALTH_EXIT_AFTER consecutive failed probes, so the restart policy acts
     if [ -n "${B19_HEALTH_EXIT_AFTER:-}" ] && ! [[ "${B19_HEALTH_EXIT_AFTER}" =~ ^[1-9][0-9]*$ ]]; then
       b19-log warn "HEALTH.D" "$(_p "Ignoring B19_HEALTH_EXIT_AFTER=%s: not a positive integer" "${B19_HEALTH_EXIT_AFTER}")"
-    elif [ -n "${B19_HEALTH_EXIT_AFTER:-}" ]; then
+    elif [ -n "${B19_HEALTH_EXIT_AFTER:-}" ] && [ "${RUNNER}" = "healthcheck.d" ]; then
       FAILURES_FILE="${TIER_STATE_PATH}/consecutive-failures"
       mkdir --parents "${TIER_STATE_PATH}"
       FAILURES=$(cat "${FAILURES_FILE}" 2>/dev/null || true)

@@ -77,7 +77,7 @@ Runner lifecycle:
 1. Sources `b19-i18n` and `b19-load-secrets` — healthchecks run outside entrypoint context, so secrets are loaded explicitly
 1. Checks `B19_HEALTH_DRAIN_FILE` — exits 1 unconditionally if present
 1. Checks `${B19_RUNTIME_PATH}/bootstrap.d.pid` — exits 1 while that pid runs, so a temporary server a [bootstrap.d](use-bootstrap.d.md) script starts never passes for the real one; a stale file from a dead pid is ignored
-1. Finds all `*.sh` directly in `$B19_HEALTH_PATH` (not in subdirectories — those are [tiers](#interval-tiers)) and sorts them ascending
+1. Finds all `*.sh` directly in `$B19_HEALTH_PATH` (not in subdirectories — those are [tiers](#interval-tiers)) that belong to its [signal](#liveness-and-readiness), and sorts them ascending
 1. Runs each surviving check **in the background**, each in a fresh `bash` that loads the same helpers, `</dev/null` so a check reading stdin cannot drain the pipe the outer loop still reads paths from. `NUMPROCS` is unset inside a healthcheck (a fresh daemon-spawned process, not the entrypoint tree that exports it), so the runner sources `detect-cpu-count` itself and reaps with `wait -n -p` once concurrency hits that cap. Failures are isolated per check
 1. Bounds the inline checks with one shared deadline — see [Time budget](#time-budget)
 1. Answers each tier check from its stored verdict, starting a detached re-run when it is due
@@ -131,6 +131,31 @@ Unset (the default) turns it off. It is a runtime choice, so set it where the re
 - The service holds state that a restart puts through recovery (a database): a slow probe under load then turns into a restart under load.
 - The service is the edge every request passes through: a restart drops all traffic.
 
+### Liveness and readiness
+
+Docker has one health signal; Kubernetes has two. A failing readiness probe only takes the Pod out of its Service, while a failing liveness probe kills the container. One signal for both would restart a container whose database is merely slow, and with the egress checks on, a DNS outage would restart every Pod at once.
+
+All checks live in one list, `$B19_HEALTH_PATH`. A check names its signal in its filename: `*.live.sh` is a liveness check, any other `*.sh` a readiness check. One runner reads the list under three names:
+
+| Runner          | Checks                | Drain and bootstrap gates | `B19_HEALTH_EXIT_AFTER` | State and lock                   |
+| --------------- | --------------------- | ------------------------- | ----------------------- | -------------------------------- |
+| `healthcheck.d` | all                   | yes                       | yes                     | `${B19_TEMP_PATH}/healthcheck.d` |
+| `readycheck.d`  | every `*.sh` but live | yes                       | no                      | `${B19_TEMP_PATH}/readycheck.d`  |
+| `livecheck.d`   | `*.live.sh` only      | no                        | no                      | `${B19_TEMP_PATH}/livecheck.d`   |
+
+- A liveness check answers one question: is the process itself alive? The listen-port probe and the daemon check are `.live`; everything that reaches a dependency or the outside is readiness.
+- Docker’s `HEALTHCHECK` is unchanged: `healthcheck.d` runs every check, liveness and readiness together.
+- `readycheck.d` and `livecheck.d` split the list without overlap, so under Kubernetes each check runs, and logs its state changes, in one probe only.
+- A slow start belongs to the `startupProbe`, not to liveness, so `livecheck.d` skips the bootstrap gate.
+- Each runner has its own lock, so the kubelet’s probes never wait on each other.
+- A child image adds a liveness check by naming it `<slot>-<name>.live.sh`; `B19_HEALTH_SKIP_<NAME>` ignores the `.live` part.
+
+```yaml
+startupProbe:   {exec: {command: [readycheck.d]}, periodSeconds: 1, failureThreshold: 90}
+readinessProbe: {exec: {command: [readycheck.d]}, periodSeconds: 10, timeoutSeconds: 5}
+livenessProbe:  {exec: {command: [livecheck.d]}, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 3}
+```
+
 ### Base checks (b19/Ubuntu)
 
 | Slot | Script                           | Check                                                                                      | Skip condition                                         |
@@ -140,7 +165,8 @@ Unset (the default) turns it off. It is a runtime choice, so set it where the re
 | 0500 | `check-dns-resolution.sh`        | At least one hostname from `B19_HEALTH_NETWORK_URL` resolves via `getent`                  | Same as 0400                                           |
 | 0600 | `check-reachability.sh`          | At least one `B19_HEALTH_PING_TARGETS` answers a TCP probe on `B19_HEALTH_REACH_PORT_SAFE` | `B19_HEALTH_EGRESS` not `true`, no targets, or offgrid |
 | 0700 | `check-dummy.sh`                 | Can `touch` + `rm` a file in `B19_HEALTH_PATH`                                             | Never                                                  |
-| 0800 | `check-listen.sh`                | TCP-connects `127.0.0.1:B19_READY_PORT`                                                    | `B19_READY_PORT` empty                                 |
+| 0800 | `check-listen.live.sh`           | TCP-connects `127.0.0.1:B19_READY_PORT`                                                    | `B19_READY_PORT` empty                                 |
+| 0900 | `check-daemons.live.sh`          | Every required `b19-exec` daemon still runs and none has exited                            | No required daemon recorded                            |
 
 Any check — including the disk budget check — can also be disabled individually at runtime
 with `B19_HEALTH_SKIP_<NAME>=true` (see [configure-environment](configure-environment.md)),
@@ -169,7 +195,7 @@ Downstream checks merge via Docker layer overlay — the runner finds all `*.sh`
 A heavy or rate-limited check — a compliance scan, a probe against a public rate limit — must not run on every 10 s probe. Put it in a tier subdirectory instead of throttling it by hand:
 
 ```text
-/healthcheck.d/0100-check-listen.sh        every probe
+/healthcheck.d/0800-check-listen.live.sh   every probe
 /healthcheck.d/hourly/0900-check-audit.sh  at most once per B19_HEALTH_HOURLY_INTERVAL (3600 s)
 ```
 
@@ -408,7 +434,7 @@ Typical runner output with egress off — the default (plain text, no TTY):
 [GOOD]  HEALTH.D  /app (B19_HOME) has sufficient space: 12.50GiB > 32.00MiB
 [INFO]  HEALTH.D  Executing check: 0400-check-https-connectivity.sh
 [GOOD]  HEALTH.D  HTTPS connectivity check skipped (B19_HEALTH_EGRESS not enabled)
-[INFO]  HEALTH.D  Executing check: 0800-check-listen.sh
+[INFO]  HEALTH.D  Executing check: 0800-check-listen.live.sh
 [GOOD]  HEALTH.D  Listening on 127.0.0.1:8080
 [GOOD]  HEALTH.D  All 8 checks passed.
 ```

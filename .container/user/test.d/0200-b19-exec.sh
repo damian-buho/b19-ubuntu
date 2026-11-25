@@ -301,7 +301,7 @@ rm -f "${_crash}"
 b19-assert equals "b19-exec" "3" "${EXIT_CODE}"
 b19-assert equals "b19-exec" "3" "$(<"${_state}/crasher.exit")"
 EXIT_CODE=0
-bash -c '. b19-i18n; . /healthcheck.d/0900-check-daemons.sh' 2>/dev/null || EXIT_CODE=$?
+bash -c '. b19-i18n; . /healthcheck.d/0900-check-daemons.live.sh' 2>/dev/null || EXIT_CODE=$?
 b19-assert equals "b19-exec" "1" "${EXIT_CODE}"
 EXIT_CODE=0
 b19-exec --name late -- true 2>/dev/null || EXIT_CODE=$?
@@ -330,7 +330,7 @@ b19-assert equals "b19-exec" "0" "${_loggers}"
 # Test 19: Healthy daemons pass the health check, a payload exit stops them
 b19-log note "b19-exec" "$(_ "Test 19: Health check and stop on payload exit")"
 b19-exec --background --name keeper -- sleep 300
-bash -c '. b19-i18n; . /healthcheck.d/0900-check-daemons.sh' 2>/dev/null
+bash -c '. b19-i18n; . /healthcheck.d/0900-check-daemons.live.sh' 2>/dev/null
 b19-exec --name main -- true
 b19-assert equals "b19-exec" "absent" "$([ -e "${_state}/keeper.pid" ] && echo present || echo absent)"
 

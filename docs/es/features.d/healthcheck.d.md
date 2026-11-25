@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT
 
 # Monitorización de estado integrada (healthcheck.d)
 
-- Healthcheck nativo de Docker heredado por todas las imágenes derivadas sin configuración extra.
+- Healthcheck nativo de Docker heredado por todas las imágenes derivadas sin configuración extra, más una respuesta de liveness aparte para Kubernetes: una dependencia lenta solo saca el contenedor de la rotación, y solo un proceso muerto lo reinicia.
 - Las comprobaciones de salida son opcionales: un contenedor que nunca llega a internet no lleva ninguna comprobación que un tercero pueda hacer fallar, mientras que uno cuyo trabajo es internet se marca como no disponible en cuanto el exterior desaparece.
 - Funciona igual sin conexión que en línea: las comprobaciones de salida se retiran automáticamente en modo offgrid.
 - Añadir una comprobación es dejar caer un script en un directorio, no escribir configuración de Docker.

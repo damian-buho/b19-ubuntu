@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: ubuntu 0.33.0\n"
+"Project-Id-Version: ubuntu 0.34.2-4-g5686cec\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-13 16:57+0000\n"
+"POT-Creation-Date: 2026-11-25 18:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -530,32 +530,32 @@ msgstr ""
 msgid "No secrets directory found"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-load-secrets:53
+#: .container/foundation/tools.d/b19-load-secrets:55
 msgid "Skipping"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-load-secrets:53
+#: .container/foundation/tools.d/b19-load-secrets:55
 msgid "already set"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-load-secrets:64
+#: .container/foundation/tools.d/b19-load-secrets:66
 msgid ""
 "Skipping binary secret %s (non-UTF-8; read it from %s instead of the env var)"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-load-secrets:72
+#: .container/foundation/tools.d/b19-load-secrets:74
 msgid "Loaded"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-load-secrets:77
+#: .container/foundation/tools.d/b19-load-secrets:79
 msgid "Summary:"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-load-secrets:77
+#: .container/foundation/tools.d/b19-load-secrets:79
 msgid "loaded,"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-load-secrets:77
+#: .container/foundation/tools.d/b19-load-secrets:79
 msgid "skipped"
 msgstr ""
 
@@ -688,7 +688,7 @@ msgstr ""
 msgid "failure (exit code %s), [%s]"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-skip:22
+#: .container/foundation/tools.d/b19-skip:23
 #: .container/user/tools.d/bootstrap.d:54
 #: .container/user/tools.d/entrypoint.d:43
 msgid "Skipped: %s (via %s)"
@@ -1159,133 +1159,137 @@ msgstr ""
 msgid "Dropping root, probing as %s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:45
+#: .container/user/tools.d/healthcheck.d:51
 msgid "Cannot remove %s yet"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:78
+#: .container/user/tools.d/healthcheck.d:84
 msgid "Another probe holds the lock, repeating the last verdict %s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:102
+#: .container/user/tools.d/healthcheck.d:108
 msgid "Draining via %s: reporting not ready"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:111
+#: .container/user/tools.d/healthcheck.d:117
 msgid "Bootstrap (pid %s) still running: reporting not ready"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:126
+#: .container/user/tools.d/healthcheck.d:132
 msgid "Parallel check cap (NUMPROCS): %s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:130
+#: .container/user/tools.d/healthcheck.d:135
 msgid "_e"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:130
+#: .container/user/tools.d/healthcheck.d:135
 msgid "b19-log"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:145
+#: .container/user/tools.d/healthcheck.d:150
 msgid "%s is not writable, not reporting %s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:150
+#: .container/user/tools.d/healthcheck.d:155
 msgid "Check recovered: %s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:152
+#: .container/user/tools.d/healthcheck.d:157
 msgid "Check failed: %s: %s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:182
+#: .container/user/tools.d/healthcheck.d:187
 msgid "No verdict yet for %s, running it in the background"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:194
+#: .container/user/tools.d/healthcheck.d:199
 msgid "Stale verdict for %s (%s s old, due every %s s), re-running"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:198
+#: .container/user/tools.d/healthcheck.d:203
 msgid "Cached verdict for %s (%s s old): %s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:220
-msgid "Listed %s scripts in %s"
+#: .container/user/tools.d/healthcheck.d:233
+msgid "Listed %s scripts in %s for %s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:258
-#: .container/user/tools.d/healthcheck.d:330
+#: .container/user/tools.d/healthcheck.d:269
+msgid "Heartbeat, %s checks still running"
+msgstr ""
+
+#: .container/user/tools.d/healthcheck.d:279
+#: .container/user/tools.d/healthcheck.d:351
 msgid "Check passed:"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:261
+#: .container/user/tools.d/healthcheck.d:282
 msgid "Check timed out: %s (probe deadline %s s)"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:264
+#: .container/user/tools.d/healthcheck.d:285
 msgid "timed out after %s s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:266
-#: .container/user/tools.d/healthcheck.d:333
+#: .container/user/tools.d/healthcheck.d:287
+#: .container/user/tools.d/healthcheck.d:354
 msgid "Check failed:"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:266
+#: .container/user/tools.d/healthcheck.d:287
 msgid "with exit code"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:274
+#: .container/user/tools.d/healthcheck.d:295
 msgid "Checks directory found"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:289
+#: .container/user/tools.d/healthcheck.d:310
 msgid "Executing check:"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:296
+#: .container/user/tools.d/healthcheck.d:317
 msgid "Time budget for %s: %s s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:318
+#: .container/user/tools.d/healthcheck.d:339
 msgid "Ignoring tier %s: %s is not set"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:343
+#: .container/user/tools.d/healthcheck.d:364
 msgid "No health checks found in"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:346
+#: .container/user/tools.d/healthcheck.d:367
 msgid "Checks directory not found at"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:358
+#: .container/user/tools.d/healthcheck.d:379
 msgid "%d of %d checks failed: %s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:360
+#: .container/user/tools.d/healthcheck.d:381
 msgid "All %d checks passed."
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:374
+#: .container/user/tools.d/healthcheck.d:395
 msgid "Ignoring B19_HEALTH_EXIT_AFTER=%s: not a positive integer"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:387
+#: .container/user/tools.d/healthcheck.d:408
 msgid "Consecutive failed probes: %s of %s (PID 1 age %s s)"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:389
+#: .container/user/tools.d/healthcheck.d:410
 msgid "%s consecutive failed probes, sending TERM to PID 1"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:390
+#: .container/user/tools.d/healthcheck.d:411
 msgid "Cannot signal PID 1 as UID %s"
 msgstr ""
 
-#: .container/user/tools.d/healthcheck.d:404
+#: .container/user/tools.d/healthcheck.d:425
 msgid "Cannot write %s"
 msgstr ""
 
@@ -1466,6 +1470,10 @@ msgstr ""
 
 #: .container/foundation/build.d/foundation/pre/200-setup-sources.sh:33
 msgid "APT mirrors in order: %s"
+msgstr ""
+
+#: .container/user/build.d/user/post/100-link-livecheck.sh:9
+msgid "Link %s to healthcheck.d"
 msgstr ""
 
 #: .container/user/entrypoint.d/0000-set-signals.sh:9
@@ -1673,31 +1681,31 @@ msgstr ""
 msgid "Healthcheck directory operations working (B19_HEALTH_PATH: %s)"
 msgstr ""
 
-#: .container/user/healthcheck.d/0800-check-listen.sh:19
+#: .container/user/healthcheck.d/0800-check-listen.live.sh:19
 msgid "Listen check skipped (no B19_READY_PORT configured)"
 msgstr ""
 
-#: .container/user/healthcheck.d/0800-check-listen.sh:25
+#: .container/user/healthcheck.d/0800-check-listen.live.sh:25
 msgid "Listening on 127.0.0.1:%s"
 msgstr ""
 
-#: .container/user/healthcheck.d/0800-check-listen.sh:29
+#: .container/user/healthcheck.d/0800-check-listen.live.sh:29
 msgid "Not listening on 127.0.0.1:%s"
 msgstr ""
 
-#: .container/user/healthcheck.d/0900-check-daemons.sh:18
+#: .container/user/healthcheck.d/0900-check-daemons.live.sh:18
 msgid "Required daemon %s exited with %s"
 msgstr ""
 
-#: .container/user/healthcheck.d/0900-check-daemons.sh:31
+#: .container/user/healthcheck.d/0900-check-daemons.live.sh:31
 msgid "Skipping optional daemon %s (pid %s)"
 msgstr ""
 
-#: .container/user/healthcheck.d/0900-check-daemons.sh:35
+#: .container/user/healthcheck.d/0900-check-daemons.live.sh:35
 msgid "Daemon %s (pid %s) is gone"
 msgstr ""
 
-#: .container/user/healthcheck.d/0900-check-daemons.sh:43
+#: .container/user/healthcheck.d/0900-check-daemons.live.sh:43
 msgid "%s required daemons running in %s"
 msgstr ""
 
@@ -1800,6 +1808,7 @@ msgid "All b19-assert cases passed"
 msgstr ""
 
 #: .container/user/test.d/0200-b19-ca-distrust.sh:20
+#: .container/user/test.d/0200-b19-load-secrets.sh:41
 #: .container/user/test.d/0350-healthcheck-bootstrap-gate.sh:29
 msgid "Case %s: expected %s, got %s"
 msgstr ""
@@ -2023,6 +2032,10 @@ msgstr ""
 
 #: .container/user/test.d/0200-b19-exec.sh:397
 msgid "All b19-exec tests passed"
+msgstr ""
+
+#: .container/user/test.d/0200-b19-load-secrets.sh:53
+msgid "Kubernetes Secret volume layout loads"
 msgstr ""
 
 #: .container/user/test.d/0200-b19-log-filter.sh:24
@@ -2698,6 +2711,15 @@ msgstr ""
 
 #: .container/user/test.d/0350-healthcheck-bootstrap-gate.sh:51
 msgid "Bootstrap gate holds while bootstrap runs and only then"
+msgstr ""
+
+#: .container/user/test.d/0355-health-signals.sh:47
+msgid "Case %s, %s: expected %s, got %s"
+msgstr ""
+
+#: .container/user/test.d/0355-health-signals.sh:82
+msgid ""
+"livecheck.d, readycheck.d and healthcheck.d split one check list by signal"
 msgstr ""
 
 #: .container/user/test.d/0360-entrypoint-verbosity.sh:31
