@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: ubuntu 0.34.2-7-g213b9da\n"
+"Project-Id-Version: ubuntu 0.34.2-8-ge33e0f9\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-26 23:12+0000\n"
+"POT-Creation-Date: 2026-11-26 23:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -902,7 +902,11 @@ msgstr ""
 msgid "%s executed successfully"
 msgstr ""
 
-#: .container/foundation/tools.d/process-hooks:51
+#: .container/foundation/tools.d/process-hooks:49
+msgid "Read-only for uid %s, one-shot hooks left to the next root stage: %s"
+msgstr ""
+
+#: .container/foundation/tools.d/process-hooks:55
 msgid "Not found for stage: %s"
 msgstr ""
 
@@ -1339,6 +1343,14 @@ msgstr ""
 
 #: .container/foundation/build.d/always/post/980-strip-setuid.i.sh:11
 msgid "Stage %s runs as uid %s, nothing to strip"
+msgstr ""
+
+#: .container/foundation/build.d/always/pre/005-purge-stale-user-hooks.i.sh:10
+msgid "Stage %s purges %s stale one-shot user hooks"
+msgstr ""
+
+#: .container/foundation/build.d/always/pre/005-purge-stale-user-hooks.i.sh:14
+msgid "Stage %s as uid %s purges no user hooks"
 msgstr ""
 
 #: .container/foundation/build.d/foundation/post/100-link-livecheck.sh:9

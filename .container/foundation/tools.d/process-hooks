@@ -4,11 +4,11 @@
 #
 # SPDX-License-Identifier: MIT
 
-  # shellcheck source=.container/foundation/tools.d/b19-i18n
+  # shellcheck source=/dev/null
   . b19-i18n
 
   # A filtered log line costs no process
-  # shellcheck source=.container/foundation/tools.d/b19-log-filter
+  # shellcheck source=/dev/null
   . b19-log-filter
 
   _b19_on_hook_error() {
@@ -43,7 +43,11 @@
 
     # Remove one-shot hooks (*.sh), keep inheritable ones (*.i.sh). fd prunes
     # excluded entries, so --exclude '*.i.sh' shields them from deletion.
-    fd --hidden --type file --extension sh --exclude '*.i.sh' . "${HOOKS_PATH}" --exec-batch rm --force
+    if [ -w "${HOOKS_PATH}" ]; then
+      fd --hidden --type file --extension sh --exclude '*.i.sh' . "${HOOKS_PATH}" --exec-batch rm --force
+    else
+      b19-log info "HOOK" "$(_p "Read-only for uid %s, one-shot hooks left to the next root stage: %s" "${EUID}" "${HOOKS_PATH}")"
+    fi
     # fd has no -delete; rmdir deepest-first (reverse sort ⇒ children precede
     # parents) so a single pass collapses empty-dir chains like find -delete did.
     fd --print0 --hidden --type directory . /build.d | sort --zero-terminated --reverse | xargs --null --no-run-if-empty rmdir --ignore-fail-on-non-empty

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-26 23:12+0000\n"
+"POT-Creation-Date: 2026-11-26 23:38+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -932,7 +932,11 @@ msgstr "Виконання: %s"
 msgid "%s executed successfully"
 msgstr "%s виконано успішно"
 
-#: .container/foundation/tools.d/process-hooks:51
+#: .container/foundation/tools.d/process-hooks:49
+msgid "Read-only for uid %s, one-shot hooks left to the next root stage: %s"
+msgstr "Лише читання для uid %s, одноразові хуки залишено наступній root-стадії: %s"
+
+#: .container/foundation/tools.d/process-hooks:55
 msgid "Not found for stage: %s"
 msgstr "Не знайдено для етапу: %s"
 
@@ -1374,6 +1378,14 @@ msgstr "%d пройдено, %d пропущено."
 #: .container/foundation/build.d/always/post/980-strip-setuid.i.sh:11
 msgid "Stage %s runs as uid %s, nothing to strip"
 msgstr ""
+
+#: .container/foundation/build.d/always/pre/005-purge-stale-user-hooks.i.sh:10
+msgid "Stage %s purges %s stale one-shot user hooks"
+msgstr "Стадія %s видаляє %s застарілих одноразових хуків користувача"
+
+#: .container/foundation/build.d/always/pre/005-purge-stale-user-hooks.i.sh:14
+msgid "Stage %s as uid %s purges no user hooks"
+msgstr "Стадія %s під uid %s не видаляє хуків користувача"
 
 #: .container/foundation/build.d/foundation/post/100-link-livecheck.sh:9
 msgid "Link %s to healthcheck.d"
