@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-25 18:45+0000\n"
+"POT-Creation-Date: 2026-11-26 23:04+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -529,14 +529,10 @@ msgid "Usage: b19-is-immutable [PATH] (got %s arguments)"
 msgstr "Використання: b19-is-immutable [ШЛЯХ] (отримано аргументів: %s)"
 
 #: .container/foundation/tools.d/b19-is-immutable:31
-msgid "B19_IMMUTABLE=Y forces the answer for %s"
-msgstr "B19_IMMUTABLE=Y примусово задає відповідь для %s"
-
-#: .container/foundation/tools.d/b19-is-immutable:36
 msgid "Cannot read %s"
 msgstr "Неможливо прочитати %s"
 
-#: .container/foundation/tools.d/b19-is-immutable:61
+#: .container/foundation/tools.d/b19-is-immutable:56
 msgid "%s sits on %s with options %s"
 msgstr "%s розташовано на %s з параметрами %s"
 
@@ -604,23 +600,19 @@ msgstr "Форматування %s за правилами: %s"
 msgid "gojq exited with %s, %s continues through b19-log"
 msgstr "gojq завершився з кодом %s, %s продовжує через b19-log"
 
-#: .container/foundation/tools.d/b19-materialize:19
-msgid "B19_IMMUTABLE=Y, keeping %s as built"
-msgstr "B19_IMMUTABLE=Y, %s лишається таким, як під час збирання"
-
-#: .container/foundation/tools.d/b19-materialize:26
+#: .container/foundation/tools.d/b19-materialize:21
 msgid "%s is active"
 msgstr "%s активний"
 
-#: .container/foundation/tools.d/b19-materialize:28
+#: .container/foundation/tools.d/b19-materialize:23
 msgid "Overlay %s not found in %s"
 msgstr "Накладання %s не знайдено в %s"
 
-#: .container/foundation/tools.d/b19-materialize:33
+#: .container/foundation/tools.d/b19-materialize:28
 msgid "No templates in %s, nothing to materialize"
 msgstr "У %s немає шаблонів, нічого матеріалізувати"
 
-#: .container/foundation/tools.d/b19-materialize:48
+#: .container/foundation/tools.d/b19-materialize:43
 msgid ""
 "%s is not writable by uid %s on a read-only root, mount a tmpfs there to "
 "render this image’s configuration"
@@ -628,24 +620,24 @@ msgstr ""
 "%s недоступний для запису uid %s на кореневій системі лише для читання, "
 "змонтуйте там tmpfs, щоб згенерувати конфігурацію цього образу"
 
-#: .container/foundation/tools.d/b19-materialize:51
+#: .container/foundation/tools.d/b19-materialize:46
 msgid "Keeping build-time %s, %s not writable by uid %s"
 msgstr "Лишається %s часу збирання, %s недоступний для запису uid %s"
 
-#: .container/foundation/tools.d/b19-materialize:65
+#: .container/foundation/tools.d/b19-materialize:60
 msgid "Skipping %s, a read-only root cannot gain a new path"
 msgstr ""
 "Пропускаємо %s, коренева система лише для читання не може отримати новий шлях"
 
-#: .container/foundation/tools.d/b19-materialize:69
+#: .container/foundation/tools.d/b19-materialize:64
 msgid "Skipping %s, not writable by uid %s"
 msgstr "Пропускаємо %s, недоступно для запису uid %s"
 
-#: .container/foundation/tools.d/b19-materialize:76
+#: .container/foundation/tools.d/b19-materialize:71
 msgid "Applied %s"
 msgstr "Застосовано %s"
 
-#: .container/foundation/tools.d/b19-materialize:89
+#: .container/foundation/tools.d/b19-materialize:84
 msgid "Materialized %s template(s) in %s"
 msgstr "Матеріалізовано шаблонів: %s у %s"
 
@@ -2281,23 +2273,23 @@ msgstr ""
 msgid "Expected 3 templates in .j2.list, got %s"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:165
+#: .container/user/test.d/0200-j2-system.sh:166
 msgid "Expected 2 rendered files, got %s (skip filter broken?)"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:188
+#: .container/user/test.d/0200-j2-system.sh:189
 msgid "Expected 1 rendered file, got %s (skip filter broken?)"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:212
+#: .container/user/test.d/0200-j2-system.sh:213
 msgid "Expected 1 source .j2 remaining, got %s (--final delete broken?)"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:222
+#: .container/user/test.d/0200-j2-system.sh:223
 msgid "%s failed, %s passed"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:226
+#: .container/user/test.d/0200-j2-system.sh:227
 msgid "J2 system: %s assertions passed"
 msgstr ""
 
@@ -2793,7 +2785,9 @@ msgstr ""
 #: .container/user/test.d/0355-health-signals.sh:82
 msgid ""
 "livecheck.d, readycheck.d and healthcheck.d split one check list by signal"
-msgstr "livecheck.d, readycheck.d і healthcheck.d ділять один список перевірок за сигналом"
+msgstr ""
+"livecheck.d, readycheck.d і healthcheck.d ділять один список перевірок за "
+"сигналом"
 
 #: .container/user/test.d/0360-entrypoint-verbosity.sh:31
 msgid "Test %s: lifecycle quiet, command keeps its level"
@@ -2951,6 +2945,12 @@ msgstr "Загальне використання пам'яті (%s МБ) пер
 #: .container/user/test.d/0900-memory-consumption.sh:31
 msgid "Total memory usage is within the threshold (%s MB)"
 msgstr "Загальне використання пам'яті в межах порогу (%s МБ)"
+
+#~ msgid "B19_IMMUTABLE=Y forces the answer for %s"
+#~ msgstr "B19_IMMUTABLE=Y примусово задає відповідь для %s"
+
+#~ msgid "B19_IMMUTABLE=Y, keeping %s as built"
+#~ msgstr "B19_IMMUTABLE=Y, %s лишається таким, як під час збирання"
 
 #~ msgid "Remove overlays directory"
 #~ msgstr "Видалити каталог оверлеїв"

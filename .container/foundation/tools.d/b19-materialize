@@ -15,11 +15,6 @@
   RUNTIME="${B19_RUNTIME_PATH%/}"
   OVERLAY=""
 
-  if [ "${B19_IMMUTABLE:-}" = "Y" ]; then
-    b19-log warn "LAYERS" "$(_p "B19_IMMUTABLE=Y, keeping %s as built" "${RUNTIME}")"
-    exit 0
-  fi
-
   if [ -n "${B19_OVERLAY:-}" ]; then
     if [ -d "${B19_OVERLAYS_PATH%/}/${B19_OVERLAY}" ]; then
       OVERLAY="${B19_OVERLAYS_PATH%/}/${B19_OVERLAY}"

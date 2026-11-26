@@ -32,7 +32,7 @@ The entrypoint hook `0500-copy-overlay.sh` runs before template rendering and se
 - The build links every path a shipped overlay touches to `${B19_RUNTIME_PATH}`, so any `B19_OVERLAY` works on a read-only root. A link no chosen layer fills dangles.
 - To ship an overlay without a rebuild, mount a volume read-only over `/overlays/<name>`. It may override any path the image knows; it may add a new path only on a writable root, and on a read-only root that file is skipped with a `warn` naming it.
 
-The copy runs as the non-root runtime user, so an overlay can only overwrite files writable by UID 1000 — system paths owned by root are effectively read-only to it. `B19_IMMUTABLE=Y` skips the merge and template rendering; it is deprecated in favour of a read-only root.
+The copy runs as the non-root runtime user, so an overlay can only overwrite files writable by UID 1000 — system paths owned by root are effectively read-only to it.
 
 Overlays ship in your payload tree and land in the image via the standard `COPY .container/user/ /`; the base image anchors the directory with an empty `/overlays/` owned by the runtime user.
 
@@ -42,7 +42,6 @@ Overlays ship in your payload tree and land in the image via the standard `COPY 
 | ------------------- | ------------ | ------------------------------------------ |
 | `B19_OVERLAY`       | (unset)      | Overlay directory name to apply at startup |
 | `B19_OVERLAYS_PATH` | `/overlays/` | Where overlay directories live             |
-| `B19_IMMUTABLE`     | `N`          | `Y` skips overlay copy and `.j2` rendering |
 
 ## Recipes
 

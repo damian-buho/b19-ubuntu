@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: ubuntu 0.34.2-5-g3d58429\n"
+"Project-Id-Version: ubuntu 0.34.2-6-gf1384d7\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-26 21:15+0000\n"
+"POT-Creation-Date: 2026-11-26 23:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -511,14 +511,10 @@ msgid "Usage: b19-is-immutable [PATH] (got %s arguments)"
 msgstr ""
 
 #: .container/foundation/tools.d/b19-is-immutable:31
-msgid "B19_IMMUTABLE=Y forces the answer for %s"
-msgstr ""
-
-#: .container/foundation/tools.d/b19-is-immutable:36
 msgid "Cannot read %s"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-is-immutable:61
+#: .container/foundation/tools.d/b19-is-immutable:56
 msgid "%s sits on %s with options %s"
 msgstr ""
 
@@ -584,45 +580,41 @@ msgstr ""
 msgid "gojq exited with %s, %s continues through b19-log"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:19
-msgid "B19_IMMUTABLE=Y, keeping %s as built"
-msgstr ""
-
-#: .container/foundation/tools.d/b19-materialize:26
+#: .container/foundation/tools.d/b19-materialize:21
 msgid "%s is active"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:28
+#: .container/foundation/tools.d/b19-materialize:23
 msgid "Overlay %s not found in %s"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:33
+#: .container/foundation/tools.d/b19-materialize:28
 msgid "No templates in %s, nothing to materialize"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:48
+#: .container/foundation/tools.d/b19-materialize:43
 msgid ""
 "%s is not writable by uid %s on a read-only root, mount a tmpfs there to "
 "render this image’s configuration"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:51
+#: .container/foundation/tools.d/b19-materialize:46
 msgid "Keeping build-time %s, %s not writable by uid %s"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:65
+#: .container/foundation/tools.d/b19-materialize:60
 msgid "Skipping %s, a read-only root cannot gain a new path"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:69
+#: .container/foundation/tools.d/b19-materialize:64
 msgid "Skipping %s, not writable by uid %s"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:76
+#: .container/foundation/tools.d/b19-materialize:71
 msgid "Applied %s"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:89
+#: .container/foundation/tools.d/b19-materialize:84
 msgid "Materialized %s template(s) in %s"
 msgstr ""
 
@@ -2226,23 +2218,23 @@ msgstr ""
 msgid "Expected 3 templates in .j2.list, got %s"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:165
+#: .container/user/test.d/0200-j2-system.sh:166
 msgid "Expected 2 rendered files, got %s (skip filter broken?)"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:188
+#: .container/user/test.d/0200-j2-system.sh:189
 msgid "Expected 1 rendered file, got %s (skip filter broken?)"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:212
+#: .container/user/test.d/0200-j2-system.sh:213
 msgid "Expected 1 source .j2 remaining, got %s (--final delete broken?)"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:222
+#: .container/user/test.d/0200-j2-system.sh:223
 msgid "%s failed, %s passed"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:226
+#: .container/user/test.d/0200-j2-system.sh:227
 msgid "J2 system: %s assertions passed"
 msgstr ""
 

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-25 18:45+0000\n"
+"POT-Creation-Date: 2026-11-26 23:04+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -530,14 +530,10 @@ msgid "Usage: b19-is-immutable [PATH] (got %s arguments)"
 msgstr "Uso: b19-is-immutable [RUTA] (se recibieron %s argumentos)"
 
 #: .container/foundation/tools.d/b19-is-immutable:31
-msgid "B19_IMMUTABLE=Y forces the answer for %s"
-msgstr "B19_IMMUTABLE=Y fuerza la respuesta para %s"
-
-#: .container/foundation/tools.d/b19-is-immutable:36
 msgid "Cannot read %s"
 msgstr "No se puede leer %s"
 
-#: .container/foundation/tools.d/b19-is-immutable:61
+#: .container/foundation/tools.d/b19-is-immutable:56
 msgid "%s sits on %s with options %s"
 msgstr "%s está en %s con las opciones %s"
 
@@ -605,23 +601,19 @@ msgstr "Formateando %s con %s reglas"
 msgid "gojq exited with %s, %s continues through b19-log"
 msgstr "gojq terminó con %s, %s continúa por b19-log"
 
-#: .container/foundation/tools.d/b19-materialize:19
-msgid "B19_IMMUTABLE=Y, keeping %s as built"
-msgstr "B19_IMMUTABLE=Y, se conserva %s tal como se construyó"
-
-#: .container/foundation/tools.d/b19-materialize:26
+#: .container/foundation/tools.d/b19-materialize:21
 msgid "%s is active"
 msgstr "%s está activo"
 
-#: .container/foundation/tools.d/b19-materialize:28
+#: .container/foundation/tools.d/b19-materialize:23
 msgid "Overlay %s not found in %s"
 msgstr "Superposición %s no encontrada en %s"
 
-#: .container/foundation/tools.d/b19-materialize:33
+#: .container/foundation/tools.d/b19-materialize:28
 msgid "No templates in %s, nothing to materialize"
 msgstr "No hay plantillas en %s, nada que materializar"
 
-#: .container/foundation/tools.d/b19-materialize:48
+#: .container/foundation/tools.d/b19-materialize:43
 msgid ""
 "%s is not writable by uid %s on a read-only root, mount a tmpfs there to "
 "render this image’s configuration"
@@ -629,23 +621,23 @@ msgstr ""
 "%s no es escribible por el uid %s en una raíz de solo lectura, monte allí un "
 "tmpfs para generar la configuración de esta imagen"
 
-#: .container/foundation/tools.d/b19-materialize:51
+#: .container/foundation/tools.d/b19-materialize:46
 msgid "Keeping build-time %s, %s not writable by uid %s"
 msgstr "Se conserva %s de la construcción, %s no es escribible por el uid %s"
 
-#: .container/foundation/tools.d/b19-materialize:65
+#: .container/foundation/tools.d/b19-materialize:60
 msgid "Skipping %s, a read-only root cannot gain a new path"
 msgstr "Omitiendo %s, una raíz de solo lectura no admite rutas nuevas"
 
-#: .container/foundation/tools.d/b19-materialize:69
+#: .container/foundation/tools.d/b19-materialize:64
 msgid "Skipping %s, not writable by uid %s"
 msgstr "Omitiendo %s, no escribible por el uid %s"
 
-#: .container/foundation/tools.d/b19-materialize:76
+#: .container/foundation/tools.d/b19-materialize:71
 msgid "Applied %s"
 msgstr "Aplicado %s"
 
-#: .container/foundation/tools.d/b19-materialize:89
+#: .container/foundation/tools.d/b19-materialize:84
 msgid "Materialized %s template(s) in %s"
 msgstr "%s plantilla(s) materializada(s) en %s"
 
@@ -2297,23 +2289,23 @@ msgstr ""
 msgid "Expected 3 templates in .j2.list, got %s"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:165
+#: .container/user/test.d/0200-j2-system.sh:166
 msgid "Expected 2 rendered files, got %s (skip filter broken?)"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:188
+#: .container/user/test.d/0200-j2-system.sh:189
 msgid "Expected 1 rendered file, got %s (skip filter broken?)"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:212
+#: .container/user/test.d/0200-j2-system.sh:213
 msgid "Expected 1 source .j2 remaining, got %s (--final delete broken?)"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:222
+#: .container/user/test.d/0200-j2-system.sh:223
 msgid "%s failed, %s passed"
 msgstr ""
 
-#: .container/user/test.d/0200-j2-system.sh:226
+#: .container/user/test.d/0200-j2-system.sh:227
 msgid "J2 system: %s assertions passed"
 msgstr ""
 
@@ -2812,7 +2804,9 @@ msgstr ""
 #: .container/user/test.d/0355-health-signals.sh:82
 msgid ""
 "livecheck.d, readycheck.d and healthcheck.d split one check list by signal"
-msgstr "livecheck.d, readycheck.d y healthcheck.d reparten una lista de verificaciones por señal"
+msgstr ""
+"livecheck.d, readycheck.d y healthcheck.d reparten una lista de "
+"verificaciones por señal"
 
 #: .container/user/test.d/0360-entrypoint-verbosity.sh:31
 msgid "Test %s: lifecycle quiet, command keeps its level"
@@ -2972,6 +2966,12 @@ msgstr "El uso de memoria total (%s MB) excede el umbral (%s MB)"
 #: .container/user/test.d/0900-memory-consumption.sh:31
 msgid "Total memory usage is within the threshold (%s MB)"
 msgstr "El uso de memoria total está dentro del umbral (%s MB)"
+
+#~ msgid "B19_IMMUTABLE=Y forces the answer for %s"
+#~ msgstr "B19_IMMUTABLE=Y fuerza la respuesta para %s"
+
+#~ msgid "B19_IMMUTABLE=Y, keeping %s as built"
+#~ msgstr "B19_IMMUTABLE=Y, se conserva %s tal como se construyó"
 
 #~ msgid "Remove overlays directory"
 #~ msgstr "Eliminar directorio de overlays"

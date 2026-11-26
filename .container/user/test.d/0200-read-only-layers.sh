@@ -14,7 +14,7 @@
   # Exit code of b19-is-immutable against the fake mount table.
   answer() {
     local code=0
-    env --unset=B19_IMMUTABLE B19_MOUNTINFO_PATH="${T}/mountinfo" b19-is-immutable "$@" 2>/dev/null || code=$?
+    B19_MOUNTINFO_PATH="${T}/mountinfo" b19-is-immutable "$@" 2>/dev/null || code=$?
     printf '%s' "${code}"
   }
 
@@ -47,7 +47,6 @@ EOF
   b19-assert equals "LAYERS" "1" "$(answer /mnt/shadow)"
   b19-assert equals "LAYERS" "1" "$(answer /mnt/opt)"
   b19-assert equals "LAYERS" "2" "$(answer one two)"
-  b19-assert equals "LAYERS" "0" "$(B19_IMMUTABLE=Y b19-is-immutable /run/b19 && echo 0)"
 
   sed 's/ ro,relatime / rw,relatime /' "${T}/mountinfo" > "${T}/mountinfo.rw"
   printf '1 0 0:1 / / ro - overlay overlay rw\n' > "${T}/mountinfo.ro"

@@ -135,13 +135,14 @@
   assert_content "${P}/x" "alpha"
   assert_content "${P}/y" "beta"
 
-  # B19_IMMUTABLE=Y — skip rendering
+  # Read-only target — skip rendering
   Q=$(mktemp -d)
   echo '{{ ENV.Q }}' > "${Q}/immutable.j2"
   printf '%s\n' "${Q}/immutable.j2" > "${Q}/.j2.list"
+  printf '1 0 0:1 / / ro - overlay overlay rw\n' > "${Q}/mountinfo"
 
   # shellcheck disable=SC2097,SC2098 # prefix vars set ENV for minijinja-cli --env
-  B19_IMMUTABLE=Y Q=nope NUMPROCS=1 parallel-j2 "${Q}"
+  B19_MOUNTINFO_PATH="${Q}/mountinfo" Q=nope NUMPROCS=1 parallel-j2 "${Q}"
   assert_not_exists "${Q}/immutable"
 
   # B19_J2_SKIP_FILES — skip matching basenames, render the rest

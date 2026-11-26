@@ -138,7 +138,7 @@ over raw shell so logging, i18n, caching, and offgrid guards apply uniformly:
 - `b19-load-secrets` / `b19-exec-with-secrets`, `b19-resolve-dep`,
     `read-lineage`/`write-lineage`, `detect-cpu-count`, `detect-memory` (`MEMTOTAL_KB`, capped by the cgroup limit), `check-ports`,
     `install-apt`, `j2-render`/`parallel-j2`/`save-j2`, `keyscan`, `setup-ssh`.
-- `b19-is-immutable [PATH]` — exit 0 when PATH (default `/`) sits on a read-only mount, 1 when not, 2 on misuse, read from `B19_MOUNTINFO_PATH`, resolving symlinks. Not `test -w`, which also fails on plain permissions. `B19_IMMUTABLE=Y` forces yes.
+- `b19-is-immutable [PATH]` — exit 0 when PATH (default `/`) sits on a read-only mount, 1 when not, 2 on misuse, read from `B19_MOUNTINFO_PATH`, resolving symlinks. Not `test -w`, which also fails on plain permissions.
 - `b19-materialize` — merges `B19_TEMPLATES_PATH` and the chosen overlay into `B19_RUNTIME_PATH`, later layer wins per final path; fails closed on a read-only root whose runtime path is unwritable, since a build-time render drops every runtime value.
 
 ## Non-obvious facts / gotchas

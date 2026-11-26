@@ -372,7 +372,6 @@ B19_VERBOSITY=debug minijinja-cli --autoescape none --env template.j2
 | Template not rendered at startup         | Not in `.j2.list` | Check `820-save-j2` hook ran at build time; ensure file is under `${B19_HOME}` |
 | Template rendered but should be skipped  | Not configured    | Set `B19_J2_SKIP_FILES` (see below)                                            |
 | `minijinja-cli not installed, skipping`  | Binary missing    | Image must inherit from `b19/ubuntu` (or copy binary from `b19/minijinja`)     |
-| `B19_IMMUTABLE=Y, skipping j2 templates` | Intentional lock  | Remove `B19_IMMUTABLE=Y` or pre-render at build time                           |
 | Variable renders empty                   | ENV var not set   | Check Dockerfile `ENV` or runtime env; use `\| default("fallback")`            |
 | Dynamic key `ENV["PREFIX_" ~ VAR]` fails | Filter precedence | Use parentheses: `ENV["PREFIX_" ~ (ENV.TARGETARCH \| upper)]`                  |
 | ALL templates silently keep build-time   | A binary (non-    | `b19-load-secrets` must skip it; a binary secret exported as an env var makes  |

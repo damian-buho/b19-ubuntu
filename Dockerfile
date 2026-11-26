@@ -115,7 +115,6 @@ ENV B19_BENCHMARK_ENABLED=true                                                  
     B19_HEALTH_TIER_TIMEOUT=300                                                   \
     B19_HOME="${B19_HOME}"                                                        \
     B19_I18N_ENABLED=true                                                         \
-    B19_IMMUTABLE=N                                                               \
     B19_LINEAGE_FILE=${B19_HOME}/.lineage                                         \
     B19_LOCALES=${B19_LOCALES}                                                    \
     B19_LOG_FORMAT=text                                                           \

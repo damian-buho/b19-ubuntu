@@ -86,7 +86,6 @@ so a muted test never reads as a pass.
 | -------------------------- | ---------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `B19_J2_EXCLUDE_PATTERNS`  | (unset)          | space-separated names      | Directory names to exclude from j2 template discovery (e.g., `venv node_modules`). Used by `save-j2`.                                                                                                          |
 | `B19_J2_SKIP_FILES`        | (unset)          | comma-separated basenames  | Basenames (without `.j2`) to skip at render time (e.g. `robots.txt`). Used by `parallel-j2`.                                                                                                                   |
-| `B19_IMMUTABLE`            | `N`              | `N`, `Y`                   | Deprecated. `Y` forces `b19-is-immutable` to answer yes and skips overlays and j2 rendering at startup. A read-only root is now detected on its own.                                                           |
 | `B19_MOUNTINFO_PATH`       | procfs           | file                       | Mount table `b19-is-immutable` reads, `/proc/self/mountinfo` by default.                                                                                                                                       |
 | `B19_TEMPLATES_PATH`       | `/templates`     | directory                  | The image’s template layer, filled by `save-j2` at build and merged into `B19_RUNTIME_PATH` at startup.                                                                                                        |
 | `B19_OFFGRID_MODE`         | `N`              | `N`, `Y`                   | `Y` blocks all internet access. At build time: prevents downloads (cache miss = fail), skips SSH keyscan and APT upgrade. At runtime: network healthchecks skip with exit 0. See [OFFGRID.md](use-offgrid.md). |
@@ -356,7 +355,6 @@ Alphabetical list of every `B19_*` variable with its scope.
 | `B19_HEALTH_TIER_TIMEOUT`       | runtime         | Health           |
 | `B19_HOME`                      | build + runtime | User Identity    |
 | `B19_I18N_ENABLED`              | build + runtime | Feature Toggles  |
-| `B19_IMMUTABLE`                 | runtime         | Behavior         |
 | `B19_J2_EXCLUDE_PATTERNS`       | runtime         | Behavior         |
 | `B19_J2_SKIP_FILES`             | runtime         | Behavior         |
 | `B19_LINEAGE_FILE`              | build + runtime | System Paths     |
