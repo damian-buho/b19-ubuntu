@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-26 23:04+0000\n"
+"POT-Creation-Date: 2026-11-26 23:12+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -1381,25 +1381,35 @@ msgstr "%d pasaron, %d omitidas."
 msgid "Stage %s runs as uid %s, nothing to strip"
 msgstr ""
 
+#: .container/foundation/build.d/foundation/post/100-link-livecheck.sh:9
+msgid "Link %s to healthcheck.d"
+msgstr "Enlazar %s a healthcheck.d"
+
 #: .container/foundation/build.d/foundation/post/100-update-certificates.sh:8
 msgid "Updating CA certificates"
 msgstr "Actualizando certificados CA"
 
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:32
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:47
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:35
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:43
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:58
 msgid "Ensure exists %s"
 msgstr "Verificar existencia de %s"
 
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:34
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:49
-msgid "Set owner %s:0 %s"
-msgstr "Establecer propietario %s:0 %s"
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:37
+msgid "Set owner 0:0 %s"
+msgstr "Establecer propietario 0:0 %s"
 
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:38
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:40
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:39
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:49
 #: .container/foundation/build.d/foundation/post/200-permissions.sh:51
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:62
 msgid "Set permissions of %s"
 msgstr "Establecer permisos de %s"
+
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:45
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:60
+msgid "Set owner %s:0 %s"
+msgstr "Establecer propietario %s:0 %s"
 
 #: .container/foundation/build.d/foundation/post/300-install-fd.sh:13
 #: .container/foundation/build.d/foundation/post/300-install-minijinja.sh:13
@@ -1504,10 +1514,6 @@ msgstr "Renderizar %s"
 #: .container/foundation/build.d/foundation/pre/200-setup-sources.sh:33
 msgid "APT mirrors in order: %s"
 msgstr "Espejos de APT en orden: %s"
-
-#: .container/user/build.d/user/post/100-link-livecheck.sh:9
-msgid "Link %s to healthcheck.d"
-msgstr "Enlazar %s a healthcheck.d"
 
 #: .container/user/entrypoint.d/0000-set-signals.sh:9
 msgid "Caught %s, b19-exec forwards it to the commands it runs"
@@ -1715,20 +1721,6 @@ msgstr ""
 #: .container/user/healthcheck.d/0600-check-reachability.sh:60
 msgid "Reachability working on port %s (B19_HEALTH_PING_TARGETS: %s)"
 msgstr "Alcance funcionando en el puerto %s (B19_HEALTH_PING_TARGETS: %s)"
-
-#: .container/user/healthcheck.d/0700-check-dummy.sh:12
-msgid "Skipping write check, %s is read-only"
-msgstr "Omitiendo la comprobación de escritura, %s es de solo lectura"
-
-#: .container/user/healthcheck.d/0700-check-dummy.sh:18
-msgid "Healthcheck directory operations failed (B19_HEALTH_PATH: %s)"
-msgstr ""
-"Operaciones en directorio de healthcheck fallidas (B19_HEALTH_PATH: %s)"
-
-#: .container/user/healthcheck.d/0700-check-dummy.sh:22
-msgid "Healthcheck directory operations working (B19_HEALTH_PATH: %s)"
-msgstr ""
-"Operaciones en directorio de healthcheck funcionando (B19_HEALTH_PATH: %s)"
 
 #: .container/user/healthcheck.d/0800-check-listen.live.sh:19
 msgid "Listen check skipped (no B19_READY_PORT configured)"
@@ -2924,6 +2916,7 @@ msgstr ""
 
 #: .container/user/test.d/0620-foreign-uid-posture.sh:19
 #: .container/user/test.d/0620-foreign-uid-posture.sh:31
+#: .container/user/test.d/0620-foreign-uid-posture.sh:52
 msgid "Absent, not checked: %s"
 msgstr ""
 
@@ -2943,7 +2936,11 @@ msgstr ""
 msgid "Not writable by group root: %s"
 msgstr ""
 
-#: .container/user/test.d/0620-foreign-uid-posture.sh:49
+#: .container/user/test.d/0620-foreign-uid-posture.sh:56
+msgid "Writable by a non-root uid: %s"
+msgstr ""
+
+#: .container/user/test.d/0620-foreign-uid-posture.sh:62
 msgid "Runtime paths readable and writable under a foreign uid"
 msgstr ""
 
@@ -2966,6 +2963,17 @@ msgstr "El uso de memoria total (%s MB) excede el umbral (%s MB)"
 #: .container/user/test.d/0900-memory-consumption.sh:31
 msgid "Total memory usage is within the threshold (%s MB)"
 msgstr "El uso de memoria total está dentro del umbral (%s MB)"
+
+#~ msgid "Skipping write check, %s is read-only"
+#~ msgstr "Omitiendo la comprobación de escritura, %s es de solo lectura"
+
+#~ msgid "Healthcheck directory operations failed (B19_HEALTH_PATH: %s)"
+#~ msgstr ""
+#~ "Operaciones en directorio de healthcheck fallidas (B19_HEALTH_PATH: %s)"
+
+#~ msgid "Healthcheck directory operations working (B19_HEALTH_PATH: %s)"
+#~ msgstr ""
+#~ "Operaciones en directorio de healthcheck funcionando (B19_HEALTH_PATH: %s)"
 
 #~ msgid "B19_IMMUTABLE=Y forces the answer for %s"
 #~ msgstr "B19_IMMUTABLE=Y fuerza la respuesta para %s"

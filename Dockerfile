@@ -49,7 +49,7 @@ ARG M6E_PROJECT
 ARG M6E_VERSION
 ARG TARGETARCH
 
-ARG B19_BIN_PATH=${B19_HOME}/bin
+ARG B19_BIN_PATH=/usr/local/bin
 
 ENV HOME=${B19_HOME}                        \
     XDG_CACHE_HOME=${B19_HOME}/.cache       \
@@ -153,7 +153,7 @@ ENV B19_BENCHMARK_ENABLED=true                                                  
     ENVIRONMENT=production                                                        \
     LANG=C.UTF-8                                                                  \
     PARALLEL_HOME="${B19_TEMP_PATH}"                                              \
-    PATH="${B19_HOME}/.local/bin:${B19_BIN_PATH}:/tools.d:/command.d:${PATH}"     \
+    PATH="${B19_BIN_PATH}:/tools.d:/command.d:${PATH}"                            \
     TERM=xterm-256color                                                           \
     TMPDIR="${B19_TEMP_PATH}"                                                     \
     TZ=UTC                                                                        \

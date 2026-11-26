@@ -45,5 +45,18 @@
     fi
   done
 
+  # Code trees nobody but root may change: owner root, no group or other write
+  for TREE in "${B19_BIN_PATH}" "${B19_BOOTSTRAP_PATH}" "${B19_BUILD_PATH}" "${B19_COMMAND_PATH}" "${B19_ENTRYPOINT_PATH}" "${B19_HEALTH_PATH}" \
+              "${B19_LOG_FORMATS_PATH}" "${B19_OVERLAYS_PATH}" "${B19_SHELL_PATH}" "${B19_TOOLS_PATH}"; do
+    if [ ! -e "${TREE}" ]; then
+      b19-log info "POSTURE" "$(_p "Absent, not checked: %s" "${TREE}")"
+      continue
+    fi
+    while IFS= read -r LINE; do
+      b19-log error "POSTURE" "$(_p "Writable by a non-root uid: %s" "${LINE}")"
+      FAILED=$((FAILED + 1))
+    done < <(find "${TREE}" -xdev ! -type l \( ! -user 0 -o -perm /g=w,o=w \) -printf '%m %u:%g %p\n')
+  done
+
   [ "${FAILED}" -eq 0 ] || exit 1
   b19-log good "POSTURE" "$(_ "Runtime paths readable and writable under a foreign uid")"

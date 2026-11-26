@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: ubuntu 0.34.2-6-gf1384d7\n"
+"Project-Id-Version: ubuntu 0.34.2-7-g213b9da\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-26 23:04+0000\n"
+"POT-Creation-Date: 2026-11-26 23:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1341,24 +1341,34 @@ msgstr ""
 msgid "Stage %s runs as uid %s, nothing to strip"
 msgstr ""
 
+#: .container/foundation/build.d/foundation/post/100-link-livecheck.sh:9
+msgid "Link %s to healthcheck.d"
+msgstr ""
+
 #: .container/foundation/build.d/foundation/post/100-update-certificates.sh:8
 msgid "Updating CA certificates"
 msgstr ""
 
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:32
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:47
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:35
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:43
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:58
 msgid "Ensure exists %s"
 msgstr ""
 
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:34
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:49
-msgid "Set owner %s:0 %s"
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:37
+msgid "Set owner 0:0 %s"
 msgstr ""
 
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:38
-#: .container/foundation/build.d/foundation/post/200-permissions.sh:40
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:39
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:49
 #: .container/foundation/build.d/foundation/post/200-permissions.sh:51
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:62
 msgid "Set permissions of %s"
+msgstr ""
+
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:45
+#: .container/foundation/build.d/foundation/post/200-permissions.sh:60
+msgid "Set owner %s:0 %s"
 msgstr ""
 
 #: .container/foundation/build.d/foundation/post/300-install-fd.sh:13
@@ -1462,10 +1472,6 @@ msgstr ""
 
 #: .container/foundation/build.d/foundation/pre/200-setup-sources.sh:33
 msgid "APT mirrors in order: %s"
-msgstr ""
-
-#: .container/user/build.d/user/post/100-link-livecheck.sh:9
-msgid "Link %s to healthcheck.d"
 msgstr ""
 
 #: .container/user/entrypoint.d/0000-set-signals.sh:9
@@ -1659,18 +1665,6 @@ msgstr ""
 
 #: .container/user/healthcheck.d/0600-check-reachability.sh:60
 msgid "Reachability working on port %s (B19_HEALTH_PING_TARGETS: %s)"
-msgstr ""
-
-#: .container/user/healthcheck.d/0700-check-dummy.sh:12
-msgid "Skipping write check, %s is read-only"
-msgstr ""
-
-#: .container/user/healthcheck.d/0700-check-dummy.sh:18
-msgid "Healthcheck directory operations failed (B19_HEALTH_PATH: %s)"
-msgstr ""
-
-#: .container/user/healthcheck.d/0700-check-dummy.sh:22
-msgid "Healthcheck directory operations working (B19_HEALTH_PATH: %s)"
 msgstr ""
 
 #: .container/user/healthcheck.d/0800-check-listen.live.sh:19
@@ -2828,6 +2822,7 @@ msgstr ""
 
 #: .container/user/test.d/0620-foreign-uid-posture.sh:19
 #: .container/user/test.d/0620-foreign-uid-posture.sh:31
+#: .container/user/test.d/0620-foreign-uid-posture.sh:52
 msgid "Absent, not checked: %s"
 msgstr ""
 
@@ -2847,7 +2842,11 @@ msgstr ""
 msgid "Not writable by group root: %s"
 msgstr ""
 
-#: .container/user/test.d/0620-foreign-uid-posture.sh:49
+#: .container/user/test.d/0620-foreign-uid-posture.sh:56
+msgid "Writable by a non-root uid: %s"
+msgstr ""
+
+#: .container/user/test.d/0620-foreign-uid-posture.sh:62
 msgid "Runtime paths readable and writable under a foreign uid"
 msgstr ""
 

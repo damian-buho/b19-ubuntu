@@ -164,7 +164,6 @@ livenessProbe:  {exec: {command: [livecheck.d]}, periodSeconds: 10, timeoutSecon
 | 0400 | `check-https-connectivity.sh`    | At least one `B19_HEALTH_NETWORK_URL` responds to `curl -I`                                | `B19_HEALTH_EGRESS` not `true`, empty URL, or offgrid  |
 | 0500 | `check-dns-resolution.sh`        | At least one hostname from `B19_HEALTH_NETWORK_URL` resolves via `getent`                  | Same as 0400                                           |
 | 0600 | `check-reachability.sh`          | At least one `B19_HEALTH_PING_TARGETS` answers a TCP probe on `B19_HEALTH_REACH_PORT_SAFE` | `B19_HEALTH_EGRESS` not `true`, no targets, or offgrid |
-| 0700 | `check-dummy.sh`                 | Can `touch` + `rm` a file in `B19_HEALTH_PATH`                                             | Never                                                  |
 | 0800 | `check-listen.live.sh`           | TCP-connects `127.0.0.1:B19_READY_PORT`                                                    | `B19_READY_PORT` empty                                 |
 | 0900 | `check-daemons.live.sh`          | Every required `b19-exec` daemon still runs and none has exited                            | No required daemon recorded                            |
 

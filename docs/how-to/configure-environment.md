@@ -223,7 +223,7 @@ hook system.
 | Variable           | Default                | Controls                                |
 | ------------------ | ---------------------- | --------------------------------------- |
 | `B19_PREFIX`       | `/usr/local`           | System installation prefix              |
-| `B19_BIN_PATH`     | `${B19_HOME}/bin`      | User binaries (on PATH)                 |
+| `B19_BIN_PATH`     | `/usr/local/bin`       | Image binaries, root-owned (on PATH)    |
 | `B19_TEMP_PATH`    | `/tmp`                 | Temporary files, tmpfs mount            |
 | `B19_DOCKER_GID`   | `995`                  | Docker group GID (for Docker-in-Docker) |
 | `B19_LINEAGE_FILE` | `${B19_HOME}/.lineage` | Image build lineage tracking file       |
