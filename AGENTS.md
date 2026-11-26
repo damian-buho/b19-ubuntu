@@ -59,6 +59,7 @@ hook. [use-build.d](docs/how-to/use-build.d.md#export-hooks-export)
 phase, `process-hooks` *deletes* every `*.sh` **except** `*.i.sh`. So:
 
 - `*.sh` hooks = run once for the current image, then gone. Use for one-off setup (install apt, locales, create user, install mold/fd, cleanup).
+- `/build.d` is root-owned, so the `user` stage cannot delete its one-shot `*.sh`: `process-hooks` skips the delete, and `always/pre/005-purge-stale-user-hooks.i.sh` removes every leftover non-`.i.sh` under `/build.d/user` at the start of the next ROOT stage. A child copies `user/build.d/` without `--chown`.
 - `*.i.sh` hooks = **inheritable**; they survive into the image layer. Foundation seeds them into `build.d/base/`, `build.d/root/`, and `build.d/user/` so a downstream image that does `COPY .container/base/ /` + `RUN build-stage base` re-runs them automatically. See `scaffold/Dockerfile.template` for the downstream pattern (it consumes the `base` stage, not `foundation`).
 
 Consequence: `build.d/foundation/` is where *this* image is assembled;
