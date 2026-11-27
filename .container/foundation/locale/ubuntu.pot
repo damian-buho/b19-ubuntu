@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: ubuntu 0.34.2-8-ge33e0f9\n"
+"Project-Id-Version: ubuntu 0.35.0\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-26 23:38+0000\n"
+"POT-Creation-Date: 2026-11-27 13:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -620,6 +620,10 @@ msgstr ""
 
 #: .container/foundation/tools.d/b19-prepare-volumes:30
 msgid "Chown %s to %s:%s"
+msgstr ""
+
+#: .container/foundation/tools.d/b19-prepare-volumes:41
+msgid "Keep %s as declared, uid %s cannot rewrite it"
 msgstr ""
 
 #: .container/foundation/tools.d/b19-resolve-dep:73
@@ -2276,8 +2280,8 @@ msgstr ""
 #: .container/user/test.d/0315-check-mounts.sh:36
 #: .container/user/test.d/0315-check-mounts.sh:45
 #: .container/user/test.d/0315-check-mounts.sh:52
-#: .container/user/test.d/0315-check-mounts.sh:58
-#: .container/user/test.d/0315-check-mounts.sh:70
+#: .container/user/test.d/0315-check-mounts.sh:68
+#: .container/user/test.d/0315-check-mounts.sh:80
 #: .container/user/test.d/0320-entrypoint-command-path.sh:43
 #: .container/user/test.d/0320-entrypoint-command-path.sh:51
 #: .container/user/test.d/0320-entrypoint-command-path.sh:60
@@ -2418,30 +2422,32 @@ msgid "Disabled check still logged the path"
 msgstr ""
 
 #: .container/user/test.d/0315-check-mounts.sh:54
-msgid "Test %s: b19-prepare-volumes leaves the file world-readable"
-msgstr ""
-
-#: .container/user/test.d/0315-check-mounts.sh:56
-msgid "b19-prepare-volumes failed"
+msgid ""
+"Test %s: b19-prepare-volumes makes the directory under a read-only "
+"declaration"
 msgstr ""
 
 #: .container/user/test.d/0315-check-mounts.sh:60
+msgid "b19-prepare-volumes failed"
+msgstr ""
+
+#: .container/user/test.d/0315-check-mounts.sh:70
 msgid "Test %s: an unreadable declaration is skipped, not fatal"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:64
+#: .container/user/test.d/0315-check-mounts.sh:74
 msgid "Test %s skipped: uid %s reads mode 000"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:67
+#: .container/user/test.d/0315-check-mounts.sh:77
 msgid "Unreadable declaration failed the check"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:69
+#: .container/user/test.d/0315-check-mounts.sh:79
 msgid "Unreadable declaration was not logged"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:75
+#: .container/user/test.d/0315-check-mounts.sh:85
 msgid "All mount-check tests passed"
 msgstr ""
 

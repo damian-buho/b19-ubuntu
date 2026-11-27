@@ -6,7 +6,7 @@
 
     set -euo pipefail
 
-    # shellcheck source=.container/foundation/tools.d/b19-i18n
+    # shellcheck source=/dev/null
     . b19-i18n
 
     VOLUMES_FILE="${1:-/deps/volumes.deps}"
@@ -37,8 +37,11 @@
         fi
     done < "${VOLUMES_FILE}"
 
+    if ! "${IS_ROOT}"; then
+        b19-log debug "VOLUMES" "$(_p "Keep %s as declared, uid %s cannot rewrite it" "${VOLUMES_FILE}" "$(id -u)")"
+        rm -f "${TMP_FILE}"
+        exit 0
+    fi
     chmod 0644 "${TMP_FILE}"
     mv "${TMP_FILE}" "${VOLUMES_FILE}"
-    if "${IS_ROOT}"; then
-        chown "${B19_UID}:${B19_GID}" "${VOLUMES_FILE}" 2>/dev/null || true
-    fi
+    chown "${B19_UID}:${B19_GID}" "${VOLUMES_FILE}" 2>/dev/null || true

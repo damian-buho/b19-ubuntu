@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-26 23:38+0000\n"
+"POT-Creation-Date: 2026-11-27 13:07+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -645,6 +645,10 @@ msgstr "Матеріалізовано шаблонів: %s у %s"
 msgid "Chown %s to %s:%s"
 msgstr "Змінити власника %s на %s:%s"
 
+#: .container/foundation/tools.d/b19-prepare-volumes:41
+msgid "Keep %s as declared, uid %s cannot rewrite it"
+msgstr "%s лишається як оголошено, uid %s не може його переписати"
+
 #: .container/foundation/tools.d/b19-resolve-dep:73
 msgid "component not found: %s"
 msgstr "компонент не знайдено: %s"
@@ -934,7 +938,8 @@ msgstr "%s виконано успішно"
 
 #: .container/foundation/tools.d/process-hooks:49
 msgid "Read-only for uid %s, one-shot hooks left to the next root stage: %s"
-msgstr "Лише читання для uid %s, одноразові хуки залишено наступній root-стадії: %s"
+msgstr ""
+"Лише читання для uid %s, одноразові хуки залишено наступній root-стадії: %s"
 
 #: .container/foundation/tools.d/process-hooks:55
 msgid "Not found for stage: %s"
@@ -2330,8 +2335,8 @@ msgstr "Тест %s: безпечний високий порт проходит
 #: .container/user/test.d/0315-check-mounts.sh:36
 #: .container/user/test.d/0315-check-mounts.sh:45
 #: .container/user/test.d/0315-check-mounts.sh:52
-#: .container/user/test.d/0315-check-mounts.sh:58
-#: .container/user/test.d/0315-check-mounts.sh:70
+#: .container/user/test.d/0315-check-mounts.sh:68
+#: .container/user/test.d/0315-check-mounts.sh:80
 #: .container/user/test.d/0320-entrypoint-command-path.sh:43
 #: .container/user/test.d/0320-entrypoint-command-path.sh:51
 #: .container/user/test.d/0320-entrypoint-command-path.sh:60
@@ -2481,30 +2486,32 @@ msgid "Disabled check still logged the path"
 msgstr "Вимкнена перевірка все одно відхилила порт"
 
 #: .container/user/test.d/0315-check-mounts.sh:54
-msgid "Test %s: b19-prepare-volumes leaves the file world-readable"
-msgstr ""
+msgid ""
+"Test %s: b19-prepare-volumes makes the directory under a read-only "
+"declaration"
+msgstr "Тест %s: b19-prepare-volumes створює каталог за оголошенням лише для читання"
 
-#: .container/user/test.d/0315-check-mounts.sh:56
+#: .container/user/test.d/0315-check-mounts.sh:60
 msgid "b19-prepare-volumes failed"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:60
+#: .container/user/test.d/0315-check-mounts.sh:70
 msgid "Test %s: an unreadable declaration is skipped, not fatal"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:64
+#: .container/user/test.d/0315-check-mounts.sh:74
 msgid "Test %s skipped: uid %s reads mode 000"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:67
+#: .container/user/test.d/0315-check-mounts.sh:77
 msgid "Unreadable declaration failed the check"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:69
+#: .container/user/test.d/0315-check-mounts.sh:79
 msgid "Unreadable declaration was not logged"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:75
+#: .container/user/test.d/0315-check-mounts.sh:85
 #, fuzzy
 msgid "All mount-check tests passed"
 msgstr "Усі тести check-ports пройдено"

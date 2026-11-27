@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-26 23:38+0000\n"
+"POT-Creation-Date: 2026-11-27 13:07+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -645,6 +645,10 @@ msgstr "%s plantilla(s) materializada(s) en %s"
 msgid "Chown %s to %s:%s"
 msgstr "Cambiar propietario de %s a %s:%s"
 
+#: .container/foundation/tools.d/b19-prepare-volumes:41
+msgid "Keep %s as declared, uid %s cannot rewrite it"
+msgstr "%s se queda como se declaró, el uid %s no puede reescribirlo"
+
 #: .container/foundation/tools.d/b19-resolve-dep:73
 msgid "component not found: %s"
 msgstr "componente no encontrado: %s"
@@ -936,7 +940,9 @@ msgstr "%s ejecutado exitosamente"
 
 #: .container/foundation/tools.d/process-hooks:49
 msgid "Read-only for uid %s, one-shot hooks left to the next root stage: %s"
-msgstr "Solo lectura para el uid %s, los hooks de un solo uso quedan para la siguiente etapa root: %s"
+msgstr ""
+"Solo lectura para el uid %s, los hooks de un solo uso quedan para la "
+"siguiente etapa root: %s"
 
 #: .container/foundation/tools.d/process-hooks:55
 msgid "Not found for stage: %s"
@@ -2345,8 +2351,8 @@ msgstr "Prueba %s: el puerto alto seguro pasa"
 #: .container/user/test.d/0315-check-mounts.sh:36
 #: .container/user/test.d/0315-check-mounts.sh:45
 #: .container/user/test.d/0315-check-mounts.sh:52
-#: .container/user/test.d/0315-check-mounts.sh:58
-#: .container/user/test.d/0315-check-mounts.sh:70
+#: .container/user/test.d/0315-check-mounts.sh:68
+#: .container/user/test.d/0315-check-mounts.sh:80
 #: .container/user/test.d/0320-entrypoint-command-path.sh:43
 #: .container/user/test.d/0320-entrypoint-command-path.sh:51
 #: .container/user/test.d/0320-entrypoint-command-path.sh:60
@@ -2496,30 +2502,32 @@ msgid "Disabled check still logged the path"
 msgstr "La verificación desactivada aún rechazó el puerto"
 
 #: .container/user/test.d/0315-check-mounts.sh:54
-msgid "Test %s: b19-prepare-volumes leaves the file world-readable"
-msgstr ""
+msgid ""
+"Test %s: b19-prepare-volumes makes the directory under a read-only "
+"declaration"
+msgstr "Prueba %s: b19-prepare-volumes crea el directorio con una declaración de solo lectura"
 
-#: .container/user/test.d/0315-check-mounts.sh:56
+#: .container/user/test.d/0315-check-mounts.sh:60
 msgid "b19-prepare-volumes failed"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:60
+#: .container/user/test.d/0315-check-mounts.sh:70
 msgid "Test %s: an unreadable declaration is skipped, not fatal"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:64
+#: .container/user/test.d/0315-check-mounts.sh:74
 msgid "Test %s skipped: uid %s reads mode 000"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:67
+#: .container/user/test.d/0315-check-mounts.sh:77
 msgid "Unreadable declaration failed the check"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:69
+#: .container/user/test.d/0315-check-mounts.sh:79
 msgid "Unreadable declaration was not logged"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:75
+#: .container/user/test.d/0315-check-mounts.sh:85
 #, fuzzy
 msgid "All mount-check tests passed"
 msgstr "Todas las pruebas de check-ports superadas"

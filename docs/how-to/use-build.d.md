@@ -248,6 +248,8 @@ Each stage looks for the file at a **different path** — the hook in each stage
 | `base`/`root` | `/deps/volumes.deps`    | `deps/volumes.deps`                  |
 | `user`        | `/build.d/volumes.deps` | `build.d/volumes.deps`               |
 
+The `user` stage runs the tool as `B19_UID`, so every directory it makes is owned by the runtime user, never by root. `/build.d` is root-owned, so that stage leaves its file as declared and `check-mounts` expands it at start; a root stage rewrites its file with the paths expanded.
+
 One path per line; empty lines and `#` comments ignored; `${VAR}` is `envsubst`-expanded against build-time env (`B19_HOME`, `CARGO_HOME`, `XDG_CACHE_HOME`, …):
 
 ```text

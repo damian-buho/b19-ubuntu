@@ -51,10 +51,20 @@ if printf '%s\n' "${TEST_OUTPUT}" | grep --quiet --fixed-strings "${UNMOUNTED}";
 fi
 b19-log good "MOUNT-CHECK-TEST" "$(_p "Test %s passed" "4")"
 
-b19-log note "MOUNT-CHECK-TEST" "$(_p "Test %s: b19-prepare-volumes leaves the file world-readable" "5")"
-printf '%s\n' "${XDG_CACHE_HOME}/b19-mount-check-test.dir" > "${VOLFILE}"
-b19-prepare-volumes "${VOLFILE}" || fail "$(_ "b19-prepare-volumes failed")"
-b19-assert equals "MOUNT-CHECK-TEST" "644" "$(stat --format '%a' "${VOLFILE}")"
+b19-log note "MOUNT-CHECK-TEST" "$(_p "Test %s: b19-prepare-volumes makes the directory under a read-only declaration" "5")"
+RODIR="${XDG_CACHE_HOME}/b19-mount-check-test.ro"
+mkdir -p "${RODIR}"
+printf '%s\n' "\${XDG_CACHE_HOME}/b19-mount-check-test.dir" > "${RODIR}/volumes.deps"
+chmod 0444 "${RODIR}/volumes.deps"
+chmod 0555 "${RODIR}"
+b19-prepare-volumes "${RODIR}/volumes.deps" || fail "$(_ "b19-prepare-volumes failed")"
+b19-assert equals "MOUNT-CHECK-TEST" "$(id -u)" "$(stat --format '%u' "${XDG_CACHE_HOME}/b19-mount-check-test.dir")"
+if [ "$(id -u)" -ne 0 ]; then
+    b19-assert equals "MOUNT-CHECK-TEST" "\${XDG_CACHE_HOME}/b19-mount-check-test.dir" "$(< "${RODIR}/volumes.deps")"
+fi
+chmod 0755 "${RODIR}"
+rm -f "${RODIR}/volumes.deps"
+rmdir "${RODIR}"
 b19-log good "MOUNT-CHECK-TEST" "$(_p "Test %s passed" "5")"
 
 b19-log note "MOUNT-CHECK-TEST" "$(_p "Test %s: an unreadable declaration is skipped, not fatal" "6")"
