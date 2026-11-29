@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/b19/ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-27 13:07+0000\n"
+"POT-Creation-Date: 2026-11-29 23:50+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -1440,23 +1440,6 @@ msgstr "Встановити з %s"
 msgid "Not found at %s"
 msgstr "Не знайдено"
 
-#: .container/foundation/build.d/foundation/post/300-install-mold.sh:14
-msgid "Extract %s"
-msgstr "Розпакувати %s"
-
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:14
-msgid "Mold not installed, skipping link"
-msgstr "Mold не встановлено, пропускаємо посилання"
-
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:18
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:21
-msgid "Link mold as %s"
-msgstr "Посилання mold як %s"
-
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:25
-msgid "LD says: %s"
-msgstr "LD повідомляє: %s"
-
 #: .container/foundation/build.d/foundation/post/400-upgrade.sh:10
 msgid "Offgrid mode, skipping dist-upgrade"
 msgstr "Режим поза мережею, пропускаємо dist-upgrade"
@@ -2331,6 +2314,7 @@ msgstr "Тест %s: безпечний високий порт проходит
 #: .container/user/test.d/0310-check-ports.sh:84
 #: .container/user/test.d/0310-check-ports.sh:91
 #: .container/user/test.d/0310-check-ports.sh:98
+#: .container/user/test.d/0310-check-ports.sh:111
 #: .container/user/test.d/0315-check-mounts.sh:29
 #: .container/user/test.d/0315-check-mounts.sh:36
 #: .container/user/test.d/0315-check-mounts.sh:45
@@ -2414,24 +2398,40 @@ msgid "Client port was rejected"
 msgstr "Безпечний високий порт відхилено"
 
 #: .container/user/test.d/0310-check-ports.sh:96
+msgid "Test %s: Kubernetes service links are client ports"
+msgstr "Тест %s: посилання на сервіси Kubernetes — це клієнтські порти"
+
+#: .container/user/test.d/0310-check-ports.sh:100
+msgid "Kubernetes service link was rejected"
+msgstr "Посилання на сервіс Kubernetes відхилено"
+
+#: .container/user/test.d/0310-check-ports.sh:103
+msgid "A bound port beside service links was allowed"
+msgstr "Зайнятий порт поряд із посиланнями на сервіси пропущено"
+
+#: .container/user/test.d/0310-check-ports.sh:106
+msgid "A non-protocol service-link lookalike was allowed"
+msgstr "Схожу на посилання сервісу змінну без протоколу пропущено"
+
+#: .container/user/test.d/0310-check-ports.sh:109
 #, fuzzy
 msgid "Test %s: privileged edge 1023 follows the kernel, 1024 always passes"
 msgstr "Тест %s: привілейований порт відповідає ядру"
 
-#: .container/user/test.d/0310-check-ports.sh:100
+#: .container/user/test.d/0310-check-ports.sh:113
 #, fuzzy
 msgid "Port 1024 was rejected"
 msgstr "Порт 0 відхилено"
 
-#: .container/user/test.d/0310-check-ports.sh:103
+#: .container/user/test.d/0310-check-ports.sh:116
 msgid "Port 1023 was rejected despite the capability"
 msgstr ""
 
-#: .container/user/test.d/0310-check-ports.sh:105
+#: .container/user/test.d/0310-check-ports.sh:118
 msgid "Port 1023 was allowed without the capability"
 msgstr ""
 
-#: .container/user/test.d/0310-check-ports.sh:108
+#: .container/user/test.d/0310-check-ports.sh:121
 msgid "All check-ports tests passed"
 msgstr "Усі тести check-ports пройдено"
 
@@ -2489,7 +2489,8 @@ msgstr "Вимкнена перевірка все одно відхилила �
 msgid ""
 "Test %s: b19-prepare-volumes makes the directory under a read-only "
 "declaration"
-msgstr "Тест %s: b19-prepare-volumes створює каталог за оголошенням лише для читання"
+msgstr ""
+"Тест %s: b19-prepare-volumes створює каталог за оголошенням лише для читання"
 
 #: .container/user/test.d/0315-check-mounts.sh:60
 msgid "b19-prepare-volumes failed"
@@ -2962,6 +2963,18 @@ msgstr "Загальне використання пам'яті (%s МБ) пер
 #: .container/user/test.d/0900-memory-consumption.sh:31
 msgid "Total memory usage is within the threshold (%s MB)"
 msgstr "Загальне використання пам'яті в межах порогу (%s МБ)"
+
+#~ msgid "Extract %s"
+#~ msgstr "Розпакувати %s"
+
+#~ msgid "Mold not installed, skipping link"
+#~ msgstr "Mold не встановлено, пропускаємо посилання"
+
+#~ msgid "Link mold as %s"
+#~ msgstr "Посилання mold як %s"
+
+#~ msgid "LD says: %s"
+#~ msgstr "LD повідомляє: %s"
 
 #~ msgid "Skipping write check, %s is read-only"
 #~ msgstr "Пропускаємо перевірку запису, %s лише для читання"

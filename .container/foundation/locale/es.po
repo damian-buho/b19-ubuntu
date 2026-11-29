@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/b19/ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-27 13:07+0000\n"
+"POT-Creation-Date: 2026-11-29 23:50+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -1447,23 +1447,6 @@ msgstr "Instalar desde %s"
 msgid "Not found at %s"
 msgstr "No encontrado"
 
-#: .container/foundation/build.d/foundation/post/300-install-mold.sh:14
-msgid "Extract %s"
-msgstr "Extraer %s"
-
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:14
-msgid "Mold not installed, skipping link"
-msgstr "Mold no instalado, omitiendo enlace"
-
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:18
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:21
-msgid "Link mold as %s"
-msgstr "Enlazar mold como %s"
-
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:25
-msgid "LD says: %s"
-msgstr "LD dice: %s"
-
 #: .container/foundation/build.d/foundation/post/400-upgrade.sh:10
 msgid "Offgrid mode, skipping dist-upgrade"
 msgstr "Modo fuera de red, omitiendo dist-upgrade"
@@ -2347,6 +2330,7 @@ msgstr "Prueba %s: el puerto alto seguro pasa"
 #: .container/user/test.d/0310-check-ports.sh:84
 #: .container/user/test.d/0310-check-ports.sh:91
 #: .container/user/test.d/0310-check-ports.sh:98
+#: .container/user/test.d/0310-check-ports.sh:111
 #: .container/user/test.d/0315-check-mounts.sh:29
 #: .container/user/test.d/0315-check-mounts.sh:36
 #: .container/user/test.d/0315-check-mounts.sh:45
@@ -2430,24 +2414,40 @@ msgid "Client port was rejected"
 msgstr "El puerto alto seguro fue rechazado"
 
 #: .container/user/test.d/0310-check-ports.sh:96
+msgid "Test %s: Kubernetes service links are client ports"
+msgstr "Prueba %s: los enlaces de servicio de Kubernetes son puertos de cliente"
+
+#: .container/user/test.d/0310-check-ports.sh:100
+msgid "Kubernetes service link was rejected"
+msgstr "Se rechazó un enlace de servicio de Kubernetes"
+
+#: .container/user/test.d/0310-check-ports.sh:103
+msgid "A bound port beside service links was allowed"
+msgstr "Se permitió un puerto enlazado junto a enlaces de servicio"
+
+#: .container/user/test.d/0310-check-ports.sh:106
+msgid "A non-protocol service-link lookalike was allowed"
+msgstr "Se permitió una imitación de enlace de servicio sin protocolo"
+
+#: .container/user/test.d/0310-check-ports.sh:109
 #, fuzzy
 msgid "Test %s: privileged edge 1023 follows the kernel, 1024 always passes"
 msgstr "Prueba %s: el puerto privilegiado sigue al núcleo"
 
-#: .container/user/test.d/0310-check-ports.sh:100
+#: .container/user/test.d/0310-check-ports.sh:113
 #, fuzzy
 msgid "Port 1024 was rejected"
 msgstr "El puerto 0 fue rechazado"
 
-#: .container/user/test.d/0310-check-ports.sh:103
+#: .container/user/test.d/0310-check-ports.sh:116
 msgid "Port 1023 was rejected despite the capability"
 msgstr ""
 
-#: .container/user/test.d/0310-check-ports.sh:105
+#: .container/user/test.d/0310-check-ports.sh:118
 msgid "Port 1023 was allowed without the capability"
 msgstr ""
 
-#: .container/user/test.d/0310-check-ports.sh:108
+#: .container/user/test.d/0310-check-ports.sh:121
 msgid "All check-ports tests passed"
 msgstr "Todas las pruebas de check-ports superadas"
 
@@ -2505,7 +2505,9 @@ msgstr "La verificación desactivada aún rechazó el puerto"
 msgid ""
 "Test %s: b19-prepare-volumes makes the directory under a read-only "
 "declaration"
-msgstr "Prueba %s: b19-prepare-volumes crea el directorio con una declaración de solo lectura"
+msgstr ""
+"Prueba %s: b19-prepare-volumes crea el directorio con una declaración de "
+"solo lectura"
 
 #: .container/user/test.d/0315-check-mounts.sh:60
 msgid "b19-prepare-volumes failed"
@@ -2983,6 +2985,18 @@ msgstr "El uso de memoria total (%s MB) excede el umbral (%s MB)"
 #: .container/user/test.d/0900-memory-consumption.sh:31
 msgid "Total memory usage is within the threshold (%s MB)"
 msgstr "El uso de memoria total está dentro del umbral (%s MB)"
+
+#~ msgid "Extract %s"
+#~ msgstr "Extraer %s"
+
+#~ msgid "Mold not installed, skipping link"
+#~ msgstr "Mold no instalado, omitiendo enlace"
+
+#~ msgid "Link mold as %s"
+#~ msgstr "Enlazar mold como %s"
+
+#~ msgid "LD says: %s"
+#~ msgstr "LD dice: %s"
 
 #~ msgid "Skipping write check, %s is read-only"
 #~ msgstr "Omitiendo la comprobación de escritura, %s es de solo lectura"

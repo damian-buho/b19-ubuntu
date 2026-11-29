@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: ubuntu 0.35.0\n"
+"Project-Id-Version: ubuntu 0.35.1-8-gabffc0a\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/b19/ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-27 13:07+0000\n"
+"POT-Creation-Date: 2026-11-29 23:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1404,23 +1404,6 @@ msgstr ""
 msgid "Not found at %s"
 msgstr ""
 
-#: .container/foundation/build.d/foundation/post/300-install-mold.sh:14
-msgid "Extract %s"
-msgstr ""
-
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:14
-msgid "Mold not installed, skipping link"
-msgstr ""
-
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:18
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:21
-msgid "Link mold as %s"
-msgstr ""
-
-#: .container/foundation/build.d/foundation/post/350-switch-to-mold.sh:25
-msgid "LD says: %s"
-msgstr ""
-
 #: .container/foundation/build.d/foundation/post/400-upgrade.sh:10
 msgid "Offgrid mode, skipping dist-upgrade"
 msgstr ""
@@ -2276,6 +2259,7 @@ msgstr ""
 #: .container/user/test.d/0310-check-ports.sh:84
 #: .container/user/test.d/0310-check-ports.sh:91
 #: .container/user/test.d/0310-check-ports.sh:98
+#: .container/user/test.d/0310-check-ports.sh:111
 #: .container/user/test.d/0315-check-mounts.sh:29
 #: .container/user/test.d/0315-check-mounts.sh:36
 #: .container/user/test.d/0315-check-mounts.sh:45
@@ -2357,22 +2341,38 @@ msgid "Client port was rejected"
 msgstr ""
 
 #: .container/user/test.d/0310-check-ports.sh:96
-msgid "Test %s: privileged edge 1023 follows the kernel, 1024 always passes"
+msgid "Test %s: Kubernetes service links are client ports"
 msgstr ""
 
 #: .container/user/test.d/0310-check-ports.sh:100
-msgid "Port 1024 was rejected"
+msgid "Kubernetes service link was rejected"
 msgstr ""
 
 #: .container/user/test.d/0310-check-ports.sh:103
+msgid "A bound port beside service links was allowed"
+msgstr ""
+
+#: .container/user/test.d/0310-check-ports.sh:106
+msgid "A non-protocol service-link lookalike was allowed"
+msgstr ""
+
+#: .container/user/test.d/0310-check-ports.sh:109
+msgid "Test %s: privileged edge 1023 follows the kernel, 1024 always passes"
+msgstr ""
+
+#: .container/user/test.d/0310-check-ports.sh:113
+msgid "Port 1024 was rejected"
+msgstr ""
+
+#: .container/user/test.d/0310-check-ports.sh:116
 msgid "Port 1023 was rejected despite the capability"
 msgstr ""
 
-#: .container/user/test.d/0310-check-ports.sh:105
+#: .container/user/test.d/0310-check-ports.sh:118
 msgid "Port 1023 was allowed without the capability"
 msgstr ""
 
-#: .container/user/test.d/0310-check-ports.sh:108
+#: .container/user/test.d/0310-check-ports.sh:121
 msgid "All check-ports tests passed"
 msgstr ""
 
