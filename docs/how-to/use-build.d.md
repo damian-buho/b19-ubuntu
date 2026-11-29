@@ -144,8 +144,8 @@ Zero-padded 3-digit numbers; ranges are conventional, not enforced:
 | 150     | Secondary setup (i18n compilation)                              |
 | 200     | Permissions, volumes, tokens                                    |
 | 250-270 | Secondary configuration (log dirs, global npm)                  |
-| 300     | Install binary tools (fd, mold, go, crystal, configure)         |
-| 350     | Feature switching (mold linker, corepack)                       |
+| 300     | Install binary tools (fd, go, crystal, configure)               |
+| 350     | Feature switching (corepack)                                    |
 | 400     | System upgrades, dhparams                                       |
 | 500     | Main compile/build step (the heavy one)                         |
 | 600     | Post-build (cabal, user/group, check-outdated)                  |
@@ -176,8 +176,6 @@ post/
   150-compile-i18n.sh                   compile .po -> .mo translations
   200-permissions.sh                    create dirs, set ownership
   300-install-fd.sh                     install fd binary (b19-resolve-dep + b19-fetch)
-  300-install-mold.sh                   install mold linker (b19-resolve-dep + b19-fetch)
-  350-switch-to-mold.sh                 symlink /usr/bin/ld -> mold
   400-upgrade.sh                        apt-get dist-upgrade (guarded by B19_OFFGRID_MODE)
   600-create-user-group.sh              create ubuntu user (UID 1000)
   650-setup-shell-hooks.sh              append shell.d sourcing to /etc/bash.bashrc

@@ -8,7 +8,6 @@ SPDX-License-Identifier: MIT
 
 # Herramientas de utilidad preinstaladas
 
-- `mold` como enlazador por defecto (con opción de desactivarlo).
 - `fd` para búsqueda de archivos, `minijinja-cli` para renderizado de plantillas.
 - `aria2c` para descargas multiconexión, `catatonit` como PID 1 para recoger zombis.
 - Herramientas de compresión paralela: `pbzip2`, `pigz`, `pixz`.

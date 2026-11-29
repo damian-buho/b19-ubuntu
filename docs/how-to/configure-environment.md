@@ -189,7 +189,6 @@ These are `ARG` in the Dockerfile — set via `--build-arg`, not at runtime.
 
 | Variable                              | Default                                                                | Controls                                                                                                              |
 | ------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `B19_BUILD_DISABLE_MOLD`              | (unset)                                                                | Any non-empty value skips symlinking `mold` as default linker. Used by images where mold is incompatible (e.g. Ruby). |
 | `B19_UBUNTU_SERIES`                   | (axis)                                                                 | Ubuntu series for the FROM image (noble, resolute, etc.)                                                              |
 | `B19_UBUNTU_HASH`                     | `sha256:4a92…`                                                         | Pinned digest for the `ubuntu` base image                                                                             |
 | `B19_UBUNTU_FALLBACK_MIRRORS_AMD64`   | `http://archive.ubuntu.com/ubuntu/ http://security.ubuntu.com/ubuntu/` | APT mirrors amd64 falls back to, space-separated; a single space turns the fallback off                               |
@@ -302,7 +301,6 @@ Alphabetical list of every `B19_*` variable with its scope.
 | `B19_BUILD_ALWAYS_ENABLED`      | build           | Feature Toggles  |
 | `B19_BUILD_CA_ANCHOR`           | build           | Download         |
 | `B19_BUILD_CA_FILE`             | build           | Download         |
-| `B19_BUILD_DISABLE_MOLD`        | build           | Build-time Only  |
 | `B19_BUILD_PATH`                | runtime         | Hook Directories |
 | `B19_CACHE_CHECK_ENABLED`       | build           | Feature Toggles  |
 | `B19_CACHE_CHECK_TIMEOUT`       | build           | Download         |
