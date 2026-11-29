@@ -54,8 +54,8 @@
         VAR_NAME="${ENV_LINE%%=*}"
         VAR_VALUE="${ENV_LINE#*=}"
 
-        # A client port (*_UPSTREAM_PORT) is connected to, never bound
-        if [[ "${VAR_NAME}" == *_UPSTREAM_PORT ]]; then
+        # A client port (*_UPSTREAM_PORT, Kubernetes service links) is connected to, never bound
+        if [[ "${VAR_NAME}" == *_UPSTREAM_PORT || "${VAR_NAME}" == *_SERVICE_PORT || "${VAR_NAME}" =~ _PORT_[0-9]+_(TCP|UDP|SCTP)_PORT$ ]]; then
             b19-log debug "PORT-CHECK" "$(_p "%s=%s is a client port, skipped" "${VAR_NAME}" "${VAR_VALUE}")"
             continue
         fi

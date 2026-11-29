@@ -93,6 +93,19 @@ else
     fail "$(_ "Client port was rejected")"
 fi
 
+b19-log note "PORT-CHECK-TEST" "$(_p "Test %s: Kubernetes service links are client ports" "8")"
+if TEST_OUTPUT="$(run_check "KUBERNETES_SERVICE_PORT=443" "KUBERNETES_PORT_443_TCP_PORT=443" "FOO_PORT_80_TCP_PORT=80" "FOO_PORT_6000_UDP_PORT=6000" "FOO_PORT_9_SCTP_PORT=9")"; then
+    b19-log good "PORT-CHECK-TEST" "$(_p "Test %s passed" "8")"
+else
+    fail "$(_ "Kubernetes service link was rejected")"
+fi
+if TEST_OUTPUT="$(run_check "B19_TEST_X_PORT=6000" "KUBERNETES_SERVICE_PORT=443")"; then
+    fail "$(_ "A bound port beside service links was allowed")"
+fi
+if TEST_OUTPUT="$(run_check "FOO_PORT_80_HTTP_PORT=6000")"; then
+    fail "$(_ "A non-protocol service-link lookalike was allowed")"
+fi
+
 b19-log note "PORT-CHECK-TEST" "$(_p "Test %s: privileged edge 1023 follows the kernel, 1024 always passes" "7")"
 if TEST_OUTPUT="$(run_check "B19_TEST_APP_PORT=1024")"; then
     b19-log good "PORT-CHECK-TEST" "$(_p "Test %s passed" "7")"
