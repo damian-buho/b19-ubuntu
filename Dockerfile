@@ -2,15 +2,96 @@
 #
 # SPDX-License-Identifier: MIT
 
-ARG B19_FD_IMAGE=registry.invalid/b19/fd:latest
-ARG B19_GOJQ_IMAGE=registry.invalid/b19/gojq:latest
-ARG B19_MINIJINJA_IMAGE=registry.invalid/b19/minijinja:latest
+ARG B19_GO_IMAGE=registry.invalid/b19/go:latest
+ARG B19_RUST_MUSL_IMAGE=registry.invalid/b19/rust:musl
 ARG B19_UBUNTU_HASH=sha256:f3d28607ddd78734bb7f71f117f3c6706c666b8b76cbff7c9ff6e5718d46ff64
 ARG BASE_ARCH=amd64
 
-FROM --platform=${BASE_ARCH} ${B19_FD_IMAGE} AS b19-fd
-FROM --platform=${BASE_ARCH} ${B19_GOJQ_IMAGE} AS b19-gojq
-FROM --platform=${BASE_ARCH} ${B19_MINIJINJA_IMAGE} AS b19-minijinja
+# Helpers built at the host arch and cross-compiled for this cell's TARGETARCH only
+FROM --platform=${BASE_ARCH} ${B19_RUST_MUSL_IMAGE} AS b19-tools-rust
+
+ARG B19_COMPILE_CACHE
+ARG CCACHE_REMOTE_STORAGE
+ARG SCCACHE_REDIS_ENDPOINT
+ARG B19_UBUNTU_SERIES
+ARG B19_COLOR
+ARG B19_FETCH_DOCKER_CACHE
+ARG B19_FETCH_LOCAL_CACHE
+ARG B19_OFFGRID_MODE
+ARG B19_VERBOSITY
+ARG BASE_ARCH
+ARG LANG=""
+ARG M6E_AI=N
+ARG M6E_APT_CACHE_HOST=""
+ARG M6E_APT_CACHE_PORT=""
+ARG M6E_BUILD_DEBUG=""
+ARG M6E_NAMESPACE
+ARG M6E_NEAR_CACHE_HOST=""
+ARG M6E_NEAR_CACHE_PORT=""
+ARG M6E_NEAR_CACHE_SCHEME=""
+ARG M6E_PROJECT
+ARG TARGETARCH
+
+ENV CARGO_INSTALL_ROOT="/export/usr/local"
+
+USER 0
+
+WORKDIR ${B19_HOME}
+
+COPY --chown=${B19_UID}:${B19_GID} .container/compile-rust/   /
+
+RUN --mount=type=bind,from=fetch,source=.,target=/fetch                                             \
+    --mount=type=cache,target=${B19_COMPILE_CACHE_PATH},sharing=shared                              \
+    --mount=type=cache,target=${B19_DOWNLOAD_PATH},sharing=shared,uid=${B19_UID},gid=${B19_GID}     \
+    --mount=type=cache,target=${CARGO_HOME},sharing=locked                                          \
+    --mount=type=cache,id=apt-cache-${B19_UBUNTU_SERIES}-${BASE_ARCH},target=/var/cache/apt,sharing=shared       \
+    --mount=type=cache,id=apt-lists-${B19_UBUNTU_SERIES}-${BASE_ARCH},target=/var/lib/apt,sharing=shared         \
+    --mount=type=tmpfs,target=${B19_TEMP_PATH}                                                                     \
+    env B19_RUST_CROSS_TARGETS="${TARGETARCH}" TARGETARCH="${BASE_ARCH}" build-stage compile-rust
+
+# hadolint ignore=DL3066 # B19_UID comes from the root
+USER ${B19_UID}
+
+FROM --platform=${BASE_ARCH} ${B19_GO_IMAGE} AS b19-tools-go
+
+ARG B19_UBUNTU_SERIES
+ARG B19_COLOR
+ARG B19_FETCH_DOCKER_CACHE
+ARG B19_FETCH_LOCAL_CACHE
+ARG B19_OFFGRID_MODE
+ARG B19_VERBOSITY
+ARG BASE_ARCH
+ARG LANG=""
+ARG M6E_AI=N
+ARG M6E_APT_CACHE_HOST=""
+ARG M6E_APT_CACHE_PORT=""
+ARG M6E_BUILD_DEBUG=""
+ARG M6E_NAMESPACE
+ARG M6E_NEAR_CACHE_HOST=""
+ARG M6E_NEAR_CACHE_PORT=""
+ARG M6E_NEAR_CACHE_SCHEME=""
+ARG M6E_PROJECT
+ARG TARGETARCH
+
+ENV GOFLAGS="-trimpath '-ldflags=-s -w'"
+
+USER 0
+
+WORKDIR ${B19_HOME}
+
+COPY --chown=${B19_UID}:${B19_GID} .container/compile-go/   /
+
+RUN --mount=type=bind,from=fetch,source=.,target=/fetch                                             \
+    --mount=type=cache,target=${B19_DOWNLOAD_PATH},sharing=shared,uid=${B19_UID},gid=${B19_GID}     \
+    --mount=type=cache,target=${GOCACHE},sharing=locked                                             \
+    --mount=type=cache,target=${GOMODCACHE},sharing=locked                                          \
+    --mount=type=cache,id=apt-cache-${B19_UBUNTU_SERIES}-${BASE_ARCH},target=/var/cache/apt,sharing=shared       \
+    --mount=type=cache,id=apt-lists-${B19_UBUNTU_SERIES}-${BASE_ARCH},target=/var/lib/apt,sharing=shared         \
+    --mount=type=tmpfs,target=${B19_TEMP_PATH}                                                                     \
+    env B19_GO_CROSS_ARCHES="${TARGETARCH}" TARGETARCH="${BASE_ARCH}" build-stage compile-go
+
+# hadolint ignore=DL3066 # B19_UID comes from the root
+USER ${B19_UID}
 
 FROM ubuntu@${B19_UBUNTU_HASH} AS upstream
 
@@ -178,9 +259,9 @@ USER 0
 
 WORKDIR ${B19_HOME}
 
-COPY --from=b19-fd          /usr/local/bin/fd.${TARGETARCH}                 /usr/local/bin/fd
-COPY --from=b19-gojq        /usr/local/bin/gojq.${TARGETARCH}               /usr/local/bin/gojq
-COPY --from=b19-minijinja   /usr/local/bin/minijinja-cli.${TARGETARCH}      /usr/local/bin/minijinja-cli
+COPY --from=b19-tools-rust   /export/usr/local/bin/fd.${TARGETARCH}              /usr/local/bin/fd
+COPY --from=b19-tools-go     /usr/local/bin/gojq.${TARGETARCH}                   /usr/local/bin/gojq
+COPY --from=b19-tools-rust   /export/usr/local/bin/minijinja-cli.${TARGETARCH}   /usr/local/bin/minijinja-cli
 
 COPY .container/foundation/  /
 

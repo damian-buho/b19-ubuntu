@@ -175,7 +175,6 @@ post/
   100-update-certificates.sh            update CA certificates
   150-compile-i18n.sh                   compile .po -> .mo translations
   200-permissions.sh                    create dirs, set ownership
-  300-install-fd.sh                     install fd binary (b19-resolve-dep + b19-fetch)
   400-upgrade.sh                        apt-get dist-upgrade (guarded by B19_OFFGRID_MODE)
   600-create-user-group.sh              create ubuntu user (UID 1000)
   650-setup-shell-hooks.sh              append shell.d sourcing to /etc/bash.bashrc

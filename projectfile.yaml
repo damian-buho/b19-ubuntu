@@ -21,9 +21,6 @@ identity:
   visibility: public
 includes:
   - .makefile/b19/ci.yaml
-  - .makefile/b19/images/fd.yaml
-  - .makefile/b19/images/gojq.yaml
-  - .makefile/b19/images/minijinja.yaml
   - .makefile/b19/traits/image/read-only.yaml
   - .makefile/b19/traits/image/release.yaml
   - .makefile/b19/traits/image/signed.yaml
@@ -110,9 +107,30 @@ org:
       - amd64
       - arm64
       - riscv64
+    images:
+      B19_GO_IMAGE:
+        org: b19
+        name: go
+        path: ${org}/${name}
+        flatpath: ${org}-${name}
+        tag: $${M6E_BASE_IMAGE_DEFAULT_VERSION}
+        registry: B19_DOCKER_REGISTRY
+        ref: $${B19_DOCKER_REGISTRY}/${path}:${tag}
+      B19_RUST_MUSL_IMAGE:
+        org: b19
+        name: rust
+        libc: musl
+        path: ${org}/${name}
+        flatpath: ${org}-${name}
+        tag: $${M6E_BASE_IMAGE_VARIANT_PREFIX}${libc}
+        registry: B19_DOCKER_REGISTRY
+        ref: $${B19_DOCKER_REGISTRY}/${path}:${tag}
     build:
       args:
+        B19_COMPILE_CACHE: sccache
+        B19_GO_IMAGE: ""
         B19_LOCALES: ""
+        B19_RUST_MUSL_IMAGE: ""
         B19_UBUNTU_HASH:
           file: .container/foundation/deps/ubuntu/{B19_UBUNTU_SERIES}.sha256.deps
         B19_UBUNTU_FALLBACK_MIRRORS_AMD64: ""
@@ -122,6 +140,8 @@ org:
         B19_UBUNTU_MIRROR_ARM64: ""
         B19_UBUNTU_MIRROR_RISCV64: ""
         B19_UBUNTU_SERIES: resolute
+        CCACHE_REMOTE_STORAGE: ""
+        SCCACHE_REDIS_ENDPOINT: ""
     image:
       series: "{B19_UBUNTU_SERIES}"
       tag: ${series}

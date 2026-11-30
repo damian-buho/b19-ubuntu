@@ -36,9 +36,8 @@ That is the whole integration: the inheritable `820-save-j2.i.sh` hook discovers
 | Item         | Value                                                                                      |
 | ------------ | ------------------------------------------------------------------------------------------ |
 | Binary       | `/usr/local/bin/minijinja-cli`                                                             |
-| Source image | `b19/minijinja` (built on `b19/rust:musl`, statically linked)                              |
-| Version      | Pinned in `b19/minijinja/.container/compile-rust/deps/cargo.deps`                          |
-| Bootstrap    | `ubuntu` COPY’s it from `b19/minijinja`; initial bootstrap: `B19_MINIJINJA_VERSION=latest` |
+| Source       | compiled in this image’s `b19-tools-rust` stage on `b19/rust:musl`, statically linked      |
+| Version      | Pinned in `.container/compile-rust/deps/build.cargo.deps`                                  |
 
 ### The three tools
 
@@ -371,7 +370,7 @@ B19_VERBOSITY=debug minijinja-cli --autoescape none --env template.j2
 | ---------------------------------------- | ----------------- | ------------------------------------------------------------------------------ |
 | Template not rendered at startup         | Not in `.j2.list` | Check `820-save-j2` hook ran at build time; ensure file is under `${B19_HOME}` |
 | Template rendered but should be skipped  | Not configured    | Set `B19_J2_SKIP_FILES` (see below)                                            |
-| `minijinja-cli not installed, skipping`  | Binary missing    | Image must inherit from `b19/ubuntu` (or copy binary from `b19/minijinja`)     |
+| `minijinja-cli not installed, skipping`  | Binary missing    | Image must inherit from `b19/ubuntu`                                           |
 | Variable renders empty                   | ENV var not set   | Check Dockerfile `ENV` or runtime env; use `\| default("fallback")`            |
 | Dynamic key `ENV["PREFIX_" ~ VAR]` fails | Filter precedence | Use parentheses: `ENV["PREFIX_" ~ (ENV.TARGETARCH \| upper)]`                  |
 | ALL templates silently keep build-time   | A binary (non-    | `b19-load-secrets` must skip it; a binary secret exported as an env var makes  |

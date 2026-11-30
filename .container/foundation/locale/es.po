@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/b19/ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-29 23:50+0000\n"
+"POT-Creation-Date: 2026-11-30 00:15+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -1429,24 +1429,6 @@ msgstr "Establecer permisos de %s"
 msgid "Set owner %s:0 %s"
 msgstr "Establecer propietario %s:0 %s"
 
-#: .container/foundation/build.d/foundation/post/300-install-fd.sh:13
-#: .container/foundation/build.d/foundation/post/300-install-minijinja.sh:13
-msgid "Already present at %s, skipping upstream install"
-msgstr ""
-
-#: .container/foundation/build.d/foundation/post/300-install-fd.sh:19
-msgid "No binary for %s, skipping"
-msgstr "Sin binario para %s, omitiendo"
-
-#: .container/foundation/build.d/foundation/post/300-install-fd.sh:26
-msgid "Install from %s"
-msgstr "Instalar desde %s"
-
-#: .container/foundation/build.d/foundation/post/300-install-minijinja.sh:18
-#, fuzzy
-msgid "Not found at %s"
-msgstr "No encontrado"
-
 #: .container/foundation/build.d/foundation/post/400-upgrade.sh:10
 msgid "Offgrid mode, skipping dist-upgrade"
 msgstr "Modo fuera de red, omitiendo dist-upgrade"
@@ -2415,7 +2397,8 @@ msgstr "El puerto alto seguro fue rechazado"
 
 #: .container/user/test.d/0310-check-ports.sh:96
 msgid "Test %s: Kubernetes service links are client ports"
-msgstr "Prueba %s: los enlaces de servicio de Kubernetes son puertos de cliente"
+msgstr ""
+"Prueba %s: los enlaces de servicio de Kubernetes son puertos de cliente"
 
 #: .container/user/test.d/0310-check-ports.sh:100
 msgid "Kubernetes service link was rejected"
@@ -2985,6 +2968,16 @@ msgstr "El uso de memoria total (%s MB) excede el umbral (%s MB)"
 #: .container/user/test.d/0900-memory-consumption.sh:31
 msgid "Total memory usage is within the threshold (%s MB)"
 msgstr "El uso de memoria total está dentro del umbral (%s MB)"
+
+#~ msgid "No binary for %s, skipping"
+#~ msgstr "Sin binario para %s, omitiendo"
+
+#~ msgid "Install from %s"
+#~ msgstr "Instalar desde %s"
+
+#, fuzzy
+#~ msgid "Not found at %s"
+#~ msgstr "No encontrado"
 
 #~ msgid "Extract %s"
 #~ msgstr "Extraer %s"

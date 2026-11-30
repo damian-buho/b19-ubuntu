@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: ubuntu 0.35.1-8-gabffc0a\n"
+"Project-Id-Version: ubuntu 0.35.1-10-gcaeb79d\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/b19/ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-29 23:50+0000\n"
+"POT-Creation-Date: 2026-11-30 00:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1385,23 +1385,6 @@ msgstr ""
 #: .container/foundation/build.d/foundation/post/200-permissions.sh:45
 #: .container/foundation/build.d/foundation/post/200-permissions.sh:60
 msgid "Set owner %s:0 %s"
-msgstr ""
-
-#: .container/foundation/build.d/foundation/post/300-install-fd.sh:13
-#: .container/foundation/build.d/foundation/post/300-install-minijinja.sh:13
-msgid "Already present at %s, skipping upstream install"
-msgstr ""
-
-#: .container/foundation/build.d/foundation/post/300-install-fd.sh:19
-msgid "No binary for %s, skipping"
-msgstr ""
-
-#: .container/foundation/build.d/foundation/post/300-install-fd.sh:26
-msgid "Install from %s"
-msgstr ""
-
-#: .container/foundation/build.d/foundation/post/300-install-minijinja.sh:18
-msgid "Not found at %s"
 msgstr ""
 
 #: .container/foundation/build.d/foundation/post/400-upgrade.sh:10

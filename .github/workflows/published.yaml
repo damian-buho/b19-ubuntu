@@ -17,6 +17,9 @@ name: published
       B19_COLOR:
         type: string
         default: "1"
+      B19_COMPILE_CACHE:
+        type: string
+        default: "sccache"
       B19_FETCH_DOCKER_CACHE:
         type: string
         default: "Y"
@@ -46,6 +49,8 @@ name: published
       B19_VERBOSITY:
         type: string
         default: "info"
+      CCACHE_REMOTE_STORAGE:
+        type: string
       DESTINATION_DOCKER_REGISTRY:
         type: string
       LANG:
@@ -61,6 +66,8 @@ name: published
       M6E_NEAR_CACHE_PORT:
         type: string
       M6E_NEAR_CACHE_SCHEME:
+        type: string
+      SCCACHE_REDIS_ENDPOINT:
         type: string
       SOURCE_DOCKER_REGISTRY:
         type: string
@@ -206,13 +213,13 @@ jobs:
       M6E_NAMESPACE: b19
       M6E_PROJECT: ubuntu
       B19_COLOR: ${{ inputs.B19_COLOR || vars.B19_COLOR || '1' }}
-      B19_FD_IMAGE: ${{ vars.B19_FD_IMAGE || format('{0}/b19/fd:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', vars.BASE_IMAGE_DEFAULT_VERSION || 'latest') }}
+      B19_COMPILE_CACHE: ${{ inputs.B19_COMPILE_CACHE || vars.B19_COMPILE_CACHE || 'sccache' }}
       B19_FETCH_DOCKER_CACHE: ${{ inputs.B19_FETCH_DOCKER_CACHE || vars.B19_FETCH_DOCKER_CACHE || 'Y' }}
       B19_FETCH_LOCAL_CACHE: ${{ inputs.B19_FETCH_LOCAL_CACHE || vars.B19_FETCH_LOCAL_CACHE || 'Y' }}
-      B19_GOJQ_IMAGE: ${{ vars.B19_GOJQ_IMAGE || format('{0}/b19/gojq:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', vars.BASE_IMAGE_DEFAULT_VERSION || 'latest') }}
+      B19_GO_IMAGE: ${{ vars.B19_GO_IMAGE || format('{0}/b19/go:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', vars.BASE_IMAGE_DEFAULT_VERSION || 'latest') }}
       B19_LOCALES: ${{ inputs.B19_LOCALES || vars.B19_LOCALES }}
-      B19_MINIJINJA_IMAGE: ${{ vars.B19_MINIJINJA_IMAGE || format('{0}/b19/minijinja:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', vars.BASE_IMAGE_DEFAULT_VERSION || 'latest') }}
       B19_OFFGRID_MODE: ${{ inputs.B19_OFFGRID_MODE || vars.B19_OFFGRID_MODE || 'N' }}
+      B19_RUST_MUSL_IMAGE: ${{ vars.B19_RUST_MUSL_IMAGE || format('{0}/b19/rust:{1}musl', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', vars.M6E_BASE_IMAGE_VARIANT_PREFIX) }}
       B19_UBUNTU_FALLBACK_MIRRORS_AMD64: ${{ inputs.B19_UBUNTU_FALLBACK_MIRRORS_AMD64 || vars.B19_UBUNTU_FALLBACK_MIRRORS_AMD64 }}
       B19_UBUNTU_FALLBACK_MIRRORS_ARM64: ${{ inputs.B19_UBUNTU_FALLBACK_MIRRORS_ARM64 || vars.B19_UBUNTU_FALLBACK_MIRRORS_ARM64 }}
       B19_UBUNTU_FALLBACK_MIRRORS_RISCV64: ${{ inputs.B19_UBUNTU_FALLBACK_MIRRORS_RISCV64 || vars.B19_UBUNTU_FALLBACK_MIRRORS_RISCV64 }}
@@ -220,6 +227,7 @@ jobs:
       B19_UBUNTU_MIRROR_ARM64: ${{ inputs.B19_UBUNTU_MIRROR_ARM64 || vars.B19_UBUNTU_MIRROR_ARM64 }}
       B19_UBUNTU_MIRROR_RISCV64: ${{ inputs.B19_UBUNTU_MIRROR_RISCV64 || vars.B19_UBUNTU_MIRROR_RISCV64 }}
       B19_VERBOSITY: ${{ inputs.B19_VERBOSITY || vars.B19_VERBOSITY || 'info' }}
+      CCACHE_REMOTE_STORAGE: ${{ inputs.CCACHE_REMOTE_STORAGE || vars.CCACHE_REMOTE_STORAGE }}
       DESTINATION_DOCKER_REGISTRY: ${{ inputs.DESTINATION_DOCKER_REGISTRY || vars.DESTINATION_DOCKER_REGISTRY }}
       LANG: ${{ inputs.LANG || vars.LANG }}
       M6E_APT_CACHE_HOST: ${{ inputs.M6E_APT_CACHE_HOST || vars.M6E_APT_CACHE_HOST }}
@@ -228,6 +236,7 @@ jobs:
       M6E_NEAR_CACHE_HOST: ${{ inputs.M6E_NEAR_CACHE_HOST || vars.M6E_NEAR_CACHE_HOST }}
       M6E_NEAR_CACHE_PORT: ${{ inputs.M6E_NEAR_CACHE_PORT || vars.M6E_NEAR_CACHE_PORT }}
       M6E_NEAR_CACHE_SCHEME: ${{ inputs.M6E_NEAR_CACHE_SCHEME || vars.M6E_NEAR_CACHE_SCHEME }}
+      SCCACHE_REDIS_ENDPOINT: ${{ inputs.SCCACHE_REDIS_ENDPOINT || vars.SCCACHE_REDIS_ENDPOINT }}
       SOURCE_DOCKER_REGISTRY: ${{ inputs.SOURCE_DOCKER_REGISTRY || vars.SOURCE_DOCKER_REGISTRY }}
       M6E_VERSION: ${{ needs.release-tag.outputs.tag }}
     steps:
@@ -247,13 +256,13 @@ jobs:
           image: b19/ubuntu:${{ env.M6E_TAG }}-${{ github.run_id }}-${{ matrix.B19_UBUNTU_SERIES }}-${{ matrix.M6E_ARCH }}
           build-args: |-
             B19_COLOR=${{ inputs.B19_COLOR || vars.B19_COLOR || '1' }}
-            B19_FD_IMAGE=${{ vars.B19_FD_IMAGE || format('{0}/b19/fd:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', env.M6E_TAG) }}
+            B19_COMPILE_CACHE=${{ inputs.B19_COMPILE_CACHE || vars.B19_COMPILE_CACHE || 'sccache' }}
             B19_FETCH_DOCKER_CACHE=${{ inputs.B19_FETCH_DOCKER_CACHE || vars.B19_FETCH_DOCKER_CACHE || 'Y' }}
             B19_FETCH_LOCAL_CACHE=${{ inputs.B19_FETCH_LOCAL_CACHE || vars.B19_FETCH_LOCAL_CACHE || 'Y' }}
-            B19_GOJQ_IMAGE=${{ vars.B19_GOJQ_IMAGE || format('{0}/b19/gojq:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', env.M6E_TAG) }}
+            B19_GO_IMAGE=${{ vars.B19_GO_IMAGE || format('{0}/b19/go:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', env.M6E_TAG) }}
             B19_LOCALES=${{ inputs.B19_LOCALES || vars.B19_LOCALES }}
-            B19_MINIJINJA_IMAGE=${{ vars.B19_MINIJINJA_IMAGE || format('{0}/b19/minijinja:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', env.M6E_TAG) }}
             B19_OFFGRID_MODE=${{ inputs.B19_OFFGRID_MODE || vars.B19_OFFGRID_MODE || 'N' }}
+            B19_RUST_MUSL_IMAGE=${{ vars.B19_RUST_MUSL_IMAGE || format('{0}/b19/rust:{1}musl', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', vars.M6E_BASE_IMAGE_VARIANT_PREFIX) }}
             B19_UBUNTU_FALLBACK_MIRRORS_AMD64=${{ inputs.B19_UBUNTU_FALLBACK_MIRRORS_AMD64 || vars.B19_UBUNTU_FALLBACK_MIRRORS_AMD64 }}
             B19_UBUNTU_FALLBACK_MIRRORS_ARM64=${{ inputs.B19_UBUNTU_FALLBACK_MIRRORS_ARM64 || vars.B19_UBUNTU_FALLBACK_MIRRORS_ARM64 }}
             B19_UBUNTU_FALLBACK_MIRRORS_RISCV64=${{ inputs.B19_UBUNTU_FALLBACK_MIRRORS_RISCV64 || vars.B19_UBUNTU_FALLBACK_MIRRORS_RISCV64 }}
@@ -262,6 +271,7 @@ jobs:
             B19_UBUNTU_MIRROR_RISCV64=${{ inputs.B19_UBUNTU_MIRROR_RISCV64 || vars.B19_UBUNTU_MIRROR_RISCV64 }}
             B19_UBUNTU_SERIES=${{ matrix.B19_UBUNTU_SERIES }}
             B19_VERBOSITY=${{ inputs.B19_VERBOSITY || vars.B19_VERBOSITY || 'info' }}
+            CCACHE_REMOTE_STORAGE=${{ inputs.CCACHE_REMOTE_STORAGE || vars.CCACHE_REMOTE_STORAGE }}
             DESTINATION_DOCKER_REGISTRY=${{ inputs.DESTINATION_DOCKER_REGISTRY || vars.DESTINATION_DOCKER_REGISTRY }}
             LANG=${{ inputs.LANG || vars.LANG }}
             M6E_APT_CACHE_HOST=${{ inputs.M6E_APT_CACHE_HOST || vars.M6E_APT_CACHE_HOST }}
@@ -274,6 +284,7 @@ jobs:
             M6E_NEAR_CACHE_SCHEME=${{ inputs.M6E_NEAR_CACHE_SCHEME || vars.M6E_NEAR_CACHE_SCHEME }}
             M6E_PROJECT=ubuntu
             M6E_VERSION=${{ needs.release-tag.outputs.tag }}
+            SCCACHE_REDIS_ENDPOINT=${{ inputs.SCCACHE_REDIS_ENDPOINT || vars.SCCACHE_REDIS_ENDPOINT }}
             SOURCE_DOCKER_REGISTRY=${{ inputs.SOURCE_DOCKER_REGISTRY || vars.SOURCE_DOCKER_REGISTRY }}
           file-args: B19_UBUNTU_HASH=.container/foundation/deps/ubuntu/${{ matrix.B19_UBUNTU_SERIES }}.sha256.deps
           mounts: fetch=/fetch
@@ -635,9 +646,8 @@ jobs:
         with:
           check: images
           images: |-
-            ${{ vars.B19_FD_IMAGE || format('{0}/b19/fd:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', env.M6E_TAG) }} - - -
-            ${{ vars.B19_GOJQ_IMAGE || format('{0}/b19/gojq:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', env.M6E_TAG) }} - - -
-            ${{ vars.B19_MINIJINJA_IMAGE || format('{0}/b19/minijinja:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', env.M6E_TAG) }} - - -
+            ${{ vars.B19_GO_IMAGE || format('{0}/b19/go:{1}', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', env.M6E_TAG) }} - - -
+            ${{ vars.B19_RUST_MUSL_IMAGE || format('{0}/b19/rust:{1}musl', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho', vars.M6E_BASE_IMAGE_VARIANT_PREFIX) }} - - -
             ${{ vars.D9T_GO_TOOLS_IMAGE || format('{0}/d9t/go-tools', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho') }} ${{ env.M6E_TAG }} auto-cosign,auto-grype,auto-trivy -
             ${{ vars.D9T_JS_TOOLS_IMAGE || format('{0}/d9t/js-tools', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho') }} ${{ env.M6E_TAG }} auto-jsonlint,auto-markdownlint,auto-textlint -
             ${{ vars.D9T_MISC_TOOLS_IMAGE || format('{0}/d9t/misc-tools', vars.SOURCE_DOCKER_REGISTRY || 'ghcr.io/damian-buho') }} ${{ env.M6E_TAG }} auto-i18n,auto-shellcheck -

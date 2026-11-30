@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/b19/ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-29 23:50+0000\n"
+"POT-Creation-Date: 2026-11-30 00:15+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -1421,24 +1421,6 @@ msgstr "Встановити права для %s"
 #: .container/foundation/build.d/foundation/post/200-permissions.sh:60
 msgid "Set owner %s:0 %s"
 msgstr "Встановити власника %s:0 %s"
-
-#: .container/foundation/build.d/foundation/post/300-install-fd.sh:13
-#: .container/foundation/build.d/foundation/post/300-install-minijinja.sh:13
-msgid "Already present at %s, skipping upstream install"
-msgstr ""
-
-#: .container/foundation/build.d/foundation/post/300-install-fd.sh:19
-msgid "No binary for %s, skipping"
-msgstr "Немає бінарного файлу для %s, пропускаємо"
-
-#: .container/foundation/build.d/foundation/post/300-install-fd.sh:26
-msgid "Install from %s"
-msgstr "Встановити з %s"
-
-#: .container/foundation/build.d/foundation/post/300-install-minijinja.sh:18
-#, fuzzy
-msgid "Not found at %s"
-msgstr "Не знайдено"
 
 #: .container/foundation/build.d/foundation/post/400-upgrade.sh:10
 msgid "Offgrid mode, skipping dist-upgrade"
@@ -2963,6 +2945,16 @@ msgstr "Загальне використання пам'яті (%s МБ) пер
 #: .container/user/test.d/0900-memory-consumption.sh:31
 msgid "Total memory usage is within the threshold (%s MB)"
 msgstr "Загальне використання пам'яті в межах порогу (%s МБ)"
+
+#~ msgid "No binary for %s, skipping"
+#~ msgstr "Немає бінарного файлу для %s, пропускаємо"
+
+#~ msgid "Install from %s"
+#~ msgstr "Встановити з %s"
+
+#, fuzzy
+#~ msgid "Not found at %s"
+#~ msgstr "Не знайдено"
 
 #~ msgid "Extract %s"
 #~ msgstr "Розпакувати %s"
