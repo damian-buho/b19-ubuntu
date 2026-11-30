@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
-"Report-Msgid-Bugs-To: https://codeberg.org/b19/ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 00:15+0000\n"
+"Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
+"POT-Creation-Date: 2026-11-30 00:20+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -56,7 +56,7 @@ msgstr "Недовіру до сертифікатів вимкнено (B19_CA_
 #: .container/foundation/tools.d/b19-ca-distrust:42
 #: .container/foundation/tools.d/b19-ca-distrust:83
 #: .container/foundation/tools.d/b19-exec:309
-#: .container/foundation/tools.d/b19-fetch:84
+#: .container/foundation/tools.d/b19-fetch:85
 msgid "Waiting for lock on %s"
 msgstr "Очікування блокування %s"
 
@@ -397,106 +397,111 @@ msgstr ""
 msgid "Make %s directory"
 msgstr "Створити каталог %s"
 
-#: .container/foundation/tools.d/b19-fetch:62
+#: .container/foundation/tools.d/b19-fetch:63
 msgid "Local Cache HIT: %s"
 msgstr "Local Cache ЗНАЙДЕНО: %s"
 
-#: .container/foundation/tools.d/b19-fetch:63
-#: .container/foundation/tools.d/b19-fetch:97
+#: .container/foundation/tools.d/b19-fetch:64
+#: .container/foundation/tools.d/b19-fetch:99
 msgid "Hashes match: %s"
 msgstr "Хеші збігаються: %s"
 
-#: .container/foundation/tools.d/b19-fetch:64
-#: .container/foundation/tools.d/b19-fetch:72
-#: .container/foundation/tools.d/b19-fetch:241
+#: .container/foundation/tools.d/b19-fetch:65
+#: .container/foundation/tools.d/b19-fetch:73
+#: .container/foundation/tools.d/b19-fetch:251
 msgid "Copy from %s to %s"
 msgstr "Копіювати з %s до %s"
 
-#: .container/foundation/tools.d/b19-fetch:68
-#: .container/foundation/tools.d/b19-fetch:100
-msgid "Hashes don't match: %s"
-msgstr "Хеші не збігаються: %s"
+#: .container/foundation/tools.d/b19-fetch:69
+#: .container/foundation/tools.d/b19-fetch:102
+#: .container/foundation/tools.d/b19-fetch:260
+msgid "Hashes don't match: %s, expected %s, found %s"
+msgstr "Хеші не збігаються: %s, очікувалося %s, знайдено %s"
 
-#: .container/foundation/tools.d/b19-fetch:71
-#: .container/foundation/tools.d/b19-fetch:103
+#: .container/foundation/tools.d/b19-fetch:72
+#: .container/foundation/tools.d/b19-fetch:105
 msgid "No hash for: %s, ASSUMED HIT"
 msgstr "Немає хешу для: %s, ПРИПУЩЕНО ЗНАЙДЕНО"
 
-#: .container/foundation/tools.d/b19-fetch:77
+#: .container/foundation/tools.d/b19-fetch:78
 msgid "Local Cache MISS: %s"
 msgstr "Local Cache ПРОПУЩЕНО: %s"
 
-#: .container/foundation/tools.d/b19-fetch:80
+#: .container/foundation/tools.d/b19-fetch:81
 msgid "Local Cache disabled: %s"
 msgstr "Local Cache вимкнено: %s"
 
-#: .container/foundation/tools.d/b19-fetch:87
+#: .container/foundation/tools.d/b19-fetch:88
 msgid "Locked %s"
 msgstr "Заблоковано %s"
 
-#: .container/foundation/tools.d/b19-fetch:92
+#: .container/foundation/tools.d/b19-fetch:93
 msgid "Docker Cache HIT: %s"
 msgstr "Docker Cache ЗНАЙДЕНО: %s"
 
-#: .container/foundation/tools.d/b19-fetch:107
+#: .container/foundation/tools.d/b19-fetch:109
 msgid "Docker Cache MISS: %s"
 msgstr "Docker Cache ПРОПУЩЕНО: %s"
 
-#: .container/foundation/tools.d/b19-fetch:110
+#: .container/foundation/tools.d/b19-fetch:112
 msgid "Docker Cache disabled: %s"
 msgstr "Docker Cache вимкнено: %s"
 
-#: .container/foundation/tools.d/b19-fetch:116
+#: .container/foundation/tools.d/b19-fetch:118
 msgid "Offgrid mode: cannot download %s"
 msgstr "Режим поза мережею: неможливо завантажити %s"
 
-#: .container/foundation/tools.d/b19-fetch:123
+#: .container/foundation/tools.d/b19-fetch:125
 msgid "Hash specified, will checksum"
 msgstr "Хеш вказано, буде перевірка"
 
-#: .container/foundation/tools.d/b19-fetch:126
+#: .container/foundation/tools.d/b19-fetch:128
 msgid "No hash, no checks"
 msgstr "Без хешу, без перевірок"
 
-#: .container/foundation/tools.d/b19-fetch:161
+#: .container/foundation/tools.d/b19-fetch:163
 msgid "Near cache %s: rewrote %s URL(s)"
 msgstr "Ближній кеш %s: переписано %s URL"
 
-#: .container/foundation/tools.d/b19-fetch:163
+#: .container/foundation/tools.d/b19-fetch:165
 msgid "Skipping near cache %s, fetching directly"
 msgstr "Пропуск ближнього кешу %s, завантаження напряму"
 
-#: .container/foundation/tools.d/b19-fetch:174
+#: .container/foundation/tools.d/b19-fetch:176
 msgid "Build CA bundle %s in use"
 msgstr "Використовується пакет CA для збірки %s"
 
-#: .container/foundation/tools.d/b19-fetch:177
+#: .container/foundation/tools.d/b19-fetch:179
 #: .container/foundation/tools.d/trust-ca-certificates:57
 msgid "No build CA bundle at %s, using image trust store"
 msgstr ""
 "Немає пакета CA для збірки у %s, використовується сховище довіри образу"
 
-#: .container/foundation/tools.d/b19-fetch:183
+#: .container/foundation/tools.d/b19-fetch:184
+msgid "Discarding cached %s before download"
+msgstr "Відкидаємо %s з кешу перед завантаженням"
+
+#: .container/foundation/tools.d/b19-fetch:191
 msgid "Near cache %s failed with %s, falling back to origin %s"
 msgstr "Ближній кеш %s завершився помилкою %s, перехід на джерело %s"
 
-#: .container/foundation/tools.d/b19-fetch:195
+#: .container/foundation/tools.d/b19-fetch:203
 msgid "Get %s (attempt %s/%s)"
 msgstr "Завантажити %s (спроба %s/%s)"
 
-#: .container/foundation/tools.d/b19-fetch:220
+#: .container/foundation/tools.d/b19-fetch:230
 msgid "Permanent failure %s on %s"
 msgstr "Постійна помилка %s для %s"
 
-#: .container/foundation/tools.d/b19-fetch:227
+#: .container/foundation/tools.d/b19-fetch:237
 msgid "Code %s on %s survived %s attempt(s)"
 msgstr "Код %s для %s зберігся після %s спроб(и)"
 
-#: .container/foundation/tools.d/b19-fetch:233
+#: .container/foundation/tools.d/b19-fetch:243
 msgid "Transient %s on %s, attempt %s in %ss"
 msgstr "Тимчасовий %s для %s, спроба %s через %s с"
 
-#: .container/foundation/tools.d/b19-fetch:238
+#: .container/foundation/tools.d/b19-fetch:248
 msgid "No need to download %s"
 msgstr "Завантаження %s не потрібне"
 
@@ -2272,6 +2277,19 @@ msgstr ""
 msgid "Try to call non-existent-command"
 msgstr ""
 
+#: .container/user/test.d/0212-b19-fetch-stale-cache.sh:39
+msgid "File server never listened on %s: %s"
+msgstr ""
+
+#: .container/user/test.d/0212-b19-fetch-stale-cache.sh:43
+#, fuzzy
+msgid "File server on port %s after %s tries"
+msgstr "Для %s не записано коду виходу після %s спроб"
+
+#: .container/user/test.d/0212-b19-fetch-stale-cache.sh:60
+msgid "A wrong hash passed: %s"
+msgstr ""
+
 #: .container/user/test.d/0300-nslookup.sh:13
 msgid "nslookup google.com 8.8.8.8 failed (network may be isolated)"
 msgstr "nslookup google.com 8.8.8.8 не вдався (мережа може бути ізольована)"
@@ -2946,6 +2964,9 @@ msgstr "Загальне використання пам'яті (%s МБ) пер
 msgid "Total memory usage is within the threshold (%s MB)"
 msgstr "Загальне використання пам'яті в межах порогу (%s МБ)"
 
+#~ msgid "Hashes don't match: %s"
+#~ msgstr "Хеші не збігаються: %s"
+
 #~ msgid "No binary for %s, skipping"
 #~ msgstr "Немає бінарного файлу для %s, пропускаємо"
 
@@ -3012,9 +3033,6 @@ msgstr "Загальне використання пам'яті в межах п
 #~ msgid "Claimed %s (supervisor pid %s)"
 #~ msgstr "Зарезервовано %s (pid супервізора %s)"
 
-#~ msgid "No exit code recorded for %s after %s tries"
-#~ msgstr "Для %s не записано коду виходу після %s спроб"
-
 #~ msgid "%s has no record after %ss, it runs untracked"
 #~ msgstr "%s не має запису через %s с, працює без запису"
 
@@ -3041,9 +3059,6 @@ msgstr "Загальне використання пам'яті в межах п
 
 #~ msgid "Copying %s to %s, %s exclusions"
 #~ msgstr "Копіювання %s до %s, виключень: %s"
-
-#~ msgid "Ubuntu series mismatch: expected %s, found %s"
-#~ msgstr "Серія Ubuntu не збігається: очікувалось %s, знайдено %s"
 
 #~ msgid "Ubuntu series is %s"
 #~ msgstr "Серія Ubuntu — %s"

@@ -57,7 +57,8 @@
     then
       if [ -n "${ARIA_HASH}" ]
       then
-        if [ "${ARIA_HASH}" = "$(sha512sum "${B19_FETCH_LOCAL_PATH}/${ARIA_FILE}" | cut -d' ' -f1)" ]
+        _found="$(sha512sum "${B19_FETCH_LOCAL_PATH}/${ARIA_FILE}" | cut -d' ' -f1)"
+        if [ "${ARIA_HASH}" = "${_found}" ]
         then
           b19-log good "${TAG}" "$(_p "Local Cache HIT: %s" "${ARIA_FILE}")"
           b19-log good "${TAG}" "$(_p "Hashes match: %s" "${ARIA_FILE}")"
@@ -65,7 +66,7 @@
             cp "${B19_FETCH_LOCAL_PATH}/${ARIA_FILE}" "${B19_TEMP_PATH}/${ARIA_FILE}"
           exit 0
         else
-          b19-log bad "${TAG}" "$(_p "Hashes don't match: %s" "${ARIA_FILE}")"
+          b19-log bad "${TAG}" "$(_p "Hashes don't match: %s, expected %s, found %s" "${ARIA_FILE}" "${ARIA_HASH}" "${_found}")"
         fi
       else
         b19-log good "${TAG}" "$(_p "No hash for: %s, ASSUMED HIT" "${ARIA_FILE}")"
@@ -92,12 +93,13 @@
       b19-log good "${TAG}" "$(_p "Docker Cache HIT: %s" "${ARIA_FILE}")"
       if [ -n "${ARIA_HASH}" ]
       then
-        if [ "${ARIA_HASH}" = "$(sha512sum "${B19_DOWNLOAD_PATH}/${ARIA_FILE}" | cut -d' ' -f1)" ]
+        _found="$(sha512sum "${B19_DOWNLOAD_PATH}/${ARIA_FILE}" | cut -d' ' -f1)"
+        if [ "${ARIA_HASH}" = "${_found}" ]
         then
           b19-log good "${TAG}" "$(_p "Hashes match: %s" "${ARIA_FILE}")"
           DOWNLOAD=N
         else
-          b19-log bad  "${TAG}" "$(_p "Hashes don't match: %s" "${ARIA_FILE}")"
+          b19-log bad "${TAG}" "$(_p "Hashes don't match: %s, expected %s, found %s" "${ARIA_FILE}" "${ARIA_HASH}" "${_found}")"
         fi
       else
         b19-log good "${TAG}" "$(_p "No hash for: %s, ASSUMED HIT" "${ARIA_FILE}")"
@@ -176,6 +178,12 @@
       CA_OPTION=""
       b19-log info "DOWNLOAD" "$(_p "No build CA bundle at %s, using image trust store" "${B19_BUILD_CA_FILE}")"
     fi
+    # a rejected cached copy goes, or aria2c renames beside it or resumes onto it
+    if [ -e "${B19_DOWNLOAD_PATH}/${ARIA_FILE}" ] || [ -e "${B19_DOWNLOAD_PATH}/${ARIA_FILE}.aria2" ]
+    then
+      b19-log warn "DOWNLOAD" "$(_p "Discarding cached %s before download" "${B19_DOWNLOAD_PATH}/${ARIA_FILE}")"
+      rm -f -- "${B19_DOWNLOAD_PATH}/${ARIA_FILE}" "${B19_DOWNLOAD_PATH}/${ARIA_FILE}.aria2"
+    fi
     ARIA_ATTEMPT=1
     # switch to the origin URLs once, never offgrid; cache and origin never share a call
     fall_back_to_origin() {
@@ -195,6 +203,8 @@
       b19-run "${TAG}" "$(_p "Get %s (attempt %s/%s)" "${ARIA_URL_PRIMARY}" "${ARIA_ATTEMPT}" "${B19_DOWNLOAD_ATTEMPTS}")" -- \
         aria2c  ${CHECKSUM}                                   \
                 ${CA_OPTION}                                  \
+                --allow-overwrite=true                        \
+                --auto-file-renaming=false                    \
                 --conditional-get=true                        \
                 --continue=true                               \
                 --dir=${B19_DOWNLOAD_PATH}                    \
@@ -240,3 +250,14 @@
 
   b19-run "${TAG}" "$(_p "Copy from %s to %s" "${B19_DOWNLOAD_PATH}/${ARIA_FILE}" "${B19_TEMP_PATH}/${ARIA_FILE}")" --   \
     cp "${B19_DOWNLOAD_PATH}/${ARIA_FILE}" "${B19_TEMP_PATH}/${ARIA_FILE}"
+
+  # the copied bytes are the ones checked, whatever path brought them
+  if [ -n "${ARIA_HASH}" ]
+  then
+    _found="$(sha512sum "${B19_TEMP_PATH}/${ARIA_FILE}" | cut -d' ' -f1)"
+    if [ "${ARIA_HASH}" != "${_found}" ]
+    then
+      b19-log error "${TAG}" "$(_p "Hashes don't match: %s, expected %s, found %s" "${B19_TEMP_PATH}/${ARIA_FILE}" "${ARIA_HASH}" "${_found}")"
+      exit 1
+    fi
+  fi

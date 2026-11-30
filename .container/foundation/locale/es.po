@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
-"Report-Msgid-Bugs-To: https://codeberg.org/b19/ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 00:15+0000\n"
+"Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
+"POT-Creation-Date: 2026-11-30 00:20+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -55,7 +55,7 @@ msgstr "Desconfianza de certificados desactivada (B19_CA_DISTRUST_ENABLED=%s)"
 #: .container/foundation/tools.d/b19-ca-distrust:42
 #: .container/foundation/tools.d/b19-ca-distrust:83
 #: .container/foundation/tools.d/b19-exec:309
-#: .container/foundation/tools.d/b19-fetch:84
+#: .container/foundation/tools.d/b19-fetch:85
 msgid "Waiting for lock on %s"
 msgstr "Esperando el bloqueo de %s"
 
@@ -397,107 +397,112 @@ msgstr ""
 msgid "Make %s directory"
 msgstr "Crear directorio %s"
 
-#: .container/foundation/tools.d/b19-fetch:62
+#: .container/foundation/tools.d/b19-fetch:63
 msgid "Local Cache HIT: %s"
 msgstr "Local Cache ENCONTRADO: %s"
 
-#: .container/foundation/tools.d/b19-fetch:63
-#: .container/foundation/tools.d/b19-fetch:97
+#: .container/foundation/tools.d/b19-fetch:64
+#: .container/foundation/tools.d/b19-fetch:99
 msgid "Hashes match: %s"
 msgstr "Hashes coinciden: %s"
 
-#: .container/foundation/tools.d/b19-fetch:64
-#: .container/foundation/tools.d/b19-fetch:72
-#: .container/foundation/tools.d/b19-fetch:241
+#: .container/foundation/tools.d/b19-fetch:65
+#: .container/foundation/tools.d/b19-fetch:73
+#: .container/foundation/tools.d/b19-fetch:251
 msgid "Copy from %s to %s"
 msgstr "Copiar desde %s a %s"
 
-#: .container/foundation/tools.d/b19-fetch:68
-#: .container/foundation/tools.d/b19-fetch:100
-msgid "Hashes don't match: %s"
-msgstr "Hashes no coinciden: %s"
+#: .container/foundation/tools.d/b19-fetch:69
+#: .container/foundation/tools.d/b19-fetch:102
+#: .container/foundation/tools.d/b19-fetch:260
+msgid "Hashes don't match: %s, expected %s, found %s"
+msgstr "Los hashes no coinciden: %s, se esperaba %s, se encontró %s"
 
-#: .container/foundation/tools.d/b19-fetch:71
-#: .container/foundation/tools.d/b19-fetch:103
+#: .container/foundation/tools.d/b19-fetch:72
+#: .container/foundation/tools.d/b19-fetch:105
 msgid "No hash for: %s, ASSUMED HIT"
 msgstr "Sin hash para: %s, ASUMIDO ENCONTRADO"
 
-#: .container/foundation/tools.d/b19-fetch:77
+#: .container/foundation/tools.d/b19-fetch:78
 msgid "Local Cache MISS: %s"
 msgstr "Local Cache NO ENCONTRADO: %s"
 
-#: .container/foundation/tools.d/b19-fetch:80
+#: .container/foundation/tools.d/b19-fetch:81
 msgid "Local Cache disabled: %s"
 msgstr "Local Cache deshabilitado: %s"
 
-#: .container/foundation/tools.d/b19-fetch:87
+#: .container/foundation/tools.d/b19-fetch:88
 msgid "Locked %s"
 msgstr "Bloqueado %s"
 
-#: .container/foundation/tools.d/b19-fetch:92
+#: .container/foundation/tools.d/b19-fetch:93
 msgid "Docker Cache HIT: %s"
 msgstr "Docker Cache ENCONTRADO: %s"
 
-#: .container/foundation/tools.d/b19-fetch:107
+#: .container/foundation/tools.d/b19-fetch:109
 msgid "Docker Cache MISS: %s"
 msgstr "Docker Cache NO ENCONTRADO: %s"
 
-#: .container/foundation/tools.d/b19-fetch:110
+#: .container/foundation/tools.d/b19-fetch:112
 msgid "Docker Cache disabled: %s"
 msgstr "Docker Cache deshabilitado: %s"
 
-#: .container/foundation/tools.d/b19-fetch:116
+#: .container/foundation/tools.d/b19-fetch:118
 msgid "Offgrid mode: cannot download %s"
 msgstr "Modo fuera de red: no se puede descargar %s"
 
-#: .container/foundation/tools.d/b19-fetch:123
+#: .container/foundation/tools.d/b19-fetch:125
 msgid "Hash specified, will checksum"
 msgstr "Hash especificado, se verificará"
 
-#: .container/foundation/tools.d/b19-fetch:126
+#: .container/foundation/tools.d/b19-fetch:128
 msgid "No hash, no checks"
 msgstr "Sin hash, sin verificaciones"
 
-#: .container/foundation/tools.d/b19-fetch:161
+#: .container/foundation/tools.d/b19-fetch:163
 msgid "Near cache %s: rewrote %s URL(s)"
 msgstr "Caché cercana %s: se reescribieron %s URL(s)"
 
-#: .container/foundation/tools.d/b19-fetch:163
+#: .container/foundation/tools.d/b19-fetch:165
 msgid "Skipping near cache %s, fetching directly"
 msgstr "Omitiendo caché cercana %s, se descarga directamente"
 
-#: .container/foundation/tools.d/b19-fetch:174
+#: .container/foundation/tools.d/b19-fetch:176
 msgid "Build CA bundle %s in use"
 msgstr "Paquete de CA de compilación %s en uso"
 
-#: .container/foundation/tools.d/b19-fetch:177
+#: .container/foundation/tools.d/b19-fetch:179
 #: .container/foundation/tools.d/trust-ca-certificates:57
 msgid "No build CA bundle at %s, using image trust store"
 msgstr ""
 "Sin paquete de CA de compilación en %s, se usa el almacén de confianza de la "
 "imagen"
 
-#: .container/foundation/tools.d/b19-fetch:183
+#: .container/foundation/tools.d/b19-fetch:184
+msgid "Discarding cached %s before download"
+msgstr "Se descarta %s de la caché antes de descargar"
+
+#: .container/foundation/tools.d/b19-fetch:191
 msgid "Near cache %s failed with %s, falling back to origin %s"
 msgstr "Caché cercana %s falló con %s, se recurre al origen %s"
 
-#: .container/foundation/tools.d/b19-fetch:195
+#: .container/foundation/tools.d/b19-fetch:203
 msgid "Get %s (attempt %s/%s)"
 msgstr "Descargar %s (intento %s/%s)"
 
-#: .container/foundation/tools.d/b19-fetch:220
+#: .container/foundation/tools.d/b19-fetch:230
 msgid "Permanent failure %s on %s"
 msgstr "Fallo permanente %s en %s"
 
-#: .container/foundation/tools.d/b19-fetch:227
+#: .container/foundation/tools.d/b19-fetch:237
 msgid "Code %s on %s survived %s attempt(s)"
 msgstr "El código %s en %s persistió tras %s intento(s)"
 
-#: .container/foundation/tools.d/b19-fetch:233
+#: .container/foundation/tools.d/b19-fetch:243
 msgid "Transient %s on %s, attempt %s in %ss"
 msgstr "Transitorio %s en %s, intento %s en %ss"
 
-#: .container/foundation/tools.d/b19-fetch:238
+#: .container/foundation/tools.d/b19-fetch:248
 msgid "No need to download %s"
 msgstr "No es necesario descargar %s"
 
@@ -2288,6 +2293,19 @@ msgstr ""
 msgid "Try to call non-existent-command"
 msgstr ""
 
+#: .container/user/test.d/0212-b19-fetch-stale-cache.sh:39
+msgid "File server never listened on %s: %s"
+msgstr ""
+
+#: .container/user/test.d/0212-b19-fetch-stale-cache.sh:43
+#, fuzzy
+msgid "File server on port %s after %s tries"
+msgstr "Ningún código de salida registrado para %s tras %s intentos"
+
+#: .container/user/test.d/0212-b19-fetch-stale-cache.sh:60
+msgid "A wrong hash passed: %s"
+msgstr ""
+
 #: .container/user/test.d/0300-nslookup.sh:13
 msgid "nslookup google.com 8.8.8.8 failed (network may be isolated)"
 msgstr "nslookup google.com 8.8.8.8 falló (la red puede estar aislada)"
@@ -2969,6 +2987,9 @@ msgstr "El uso de memoria total (%s MB) excede el umbral (%s MB)"
 msgid "Total memory usage is within the threshold (%s MB)"
 msgstr "El uso de memoria total está dentro del umbral (%s MB)"
 
+#~ msgid "Hashes don't match: %s"
+#~ msgstr "Hashes no coinciden: %s"
+
 #~ msgid "No binary for %s, skipping"
 #~ msgstr "Sin binario para %s, omitiendo"
 
@@ -3035,9 +3056,6 @@ msgstr "El uso de memoria total está dentro del umbral (%s MB)"
 #~ msgid "Claimed %s (supervisor pid %s)"
 #~ msgstr "Reservado %s (pid del supervisor %s)"
 
-#~ msgid "No exit code recorded for %s after %s tries"
-#~ msgstr "Ningún código de salida registrado para %s tras %s intentos"
-
 #~ msgid "%s has no record after %ss, it runs untracked"
 #~ msgstr "%s no tiene registro tras %ss, se ejecuta sin registro"
 
@@ -3062,9 +3080,6 @@ msgstr "El uso de memoria total está dentro del umbral (%s MB)"
 
 #~ msgid "Copying %s to %s, %s exclusions"
 #~ msgstr "Copiando %s a %s, %s exclusiones"
-
-#~ msgid "Ubuntu series mismatch: expected %s, found %s"
-#~ msgstr "La serie de Ubuntu no coincide: se esperaba %s, se encontró %s"
 
 #~ msgid "Ubuntu series is %s"
 #~ msgstr "La serie de Ubuntu es %s"

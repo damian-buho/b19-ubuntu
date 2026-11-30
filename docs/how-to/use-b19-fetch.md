@@ -43,7 +43,7 @@ Checked when `B19_FETCH_LOCAL_CACHE=Y` (default). The `.fetch/` build context is
 
 ### Tier 2 — Docker cache (`B19_DOWNLOAD_PATH`)
 
-Checked when `B19_FETCH_DOCKER_CACHE=Y` (default). Files live in a BuildKit `--mount=type=cache` volume, which persists across `docker build` invocations on the same host. A hit sets `DOWNLOAD=N`; a hash mismatch re-downloads.
+Checked when `B19_FETCH_DOCKER_CACHE=Y` (default). Files live in a BuildKit `--mount=type=cache` volume, which persists across `docker build` invocations on the same host. A hit sets `DOWNLOAD=N`; a hash mismatch re-downloads. The cache keys a file by its name alone, so a dependency whose URL moves under an unchanged version meets the old file there: the mismatch deletes it (and any `.aria2` control file) before the download, and the hash of the copy in `B19_TEMP_PATH` is checked once more, so stale bytes never reach the build.
 
 ### Tier 3 — download (aria2c)
 
