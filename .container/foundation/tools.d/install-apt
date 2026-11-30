@@ -6,7 +6,7 @@
 
   set -euo pipefail
 
-  # shellcheck source=.container/foundation/tools.d/b19-i18n
+  # shellcheck source=/dev/null
   . b19-i18n
   # shellcheck source=/dev/null
   . /etc/lsb-release
@@ -57,7 +57,7 @@
 
     b19-log info "PACKAGES" "$(cat "${FULL_DEPS}")"
 
-    b19-log info "PACKAGES" "$(_p "Lock shared APT caches %s and %s" "/var/lib/apt/.buildkit-lock" "/var/cache/apt/.buildkit-lock")"
+    b19-log info "PACKAGES" "$(_p "Lock shared APT caches %s and %s" "/var/lib/apt/lists/.buildkit-lock" "/var/cache/apt/.buildkit-lock")"
 
     # Pre-compute package list to avoid shell features inside b19-run.
     # The first token is the package, optionally pinned as name=version — apt
@@ -67,7 +67,7 @@
 
     # shellcheck disable=SC2086
     b19-run "PACKAGES" "$(_p "Install dependencies (%s packages)" "${#PKGS[@]}")" --  \
-      flock --close /var/lib/apt/.buildkit-lock flock --close /var/cache/apt/.buildkit-lock \
+      flock --close /var/lib/apt/lists/.buildkit-lock flock --close /var/cache/apt/.buildkit-lock \
       apt-get install                               \
         --assume-yes                                \
         --no-install-recommends                     \

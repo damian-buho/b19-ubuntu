@@ -45,7 +45,7 @@ RUN --mount=type=bind,from=fetch,source=.,target=/fetch                         
     --mount=type=cache,target=${B19_DOWNLOAD_PATH},sharing=shared,uid=${B19_UID},gid=${B19_GID}     \
     --mount=type=cache,target=${CARGO_HOME},sharing=locked                                          \
     --mount=type=cache,id=apt-cache-${B19_UBUNTU_SERIES}-${BASE_ARCH},target=/var/cache/apt,sharing=shared       \
-    --mount=type=cache,id=apt-lists-${B19_UBUNTU_SERIES}-${BASE_ARCH},target=/var/lib/apt,sharing=shared         \
+    --mount=type=cache,id=apt-index-${B19_UBUNTU_SERIES}-${BASE_ARCH},target=/var/lib/apt/lists,sharing=shared    \
     --mount=type=tmpfs,target=${B19_TEMP_PATH}                                                                     \
     env B19_RUST_CROSS_TARGETS="${TARGETARCH}" TARGETARCH="${BASE_ARCH}" build-stage compile-rust
 
@@ -86,7 +86,7 @@ RUN --mount=type=bind,from=fetch,source=.,target=/fetch                         
     --mount=type=cache,target=${GOCACHE},sharing=locked                                             \
     --mount=type=cache,target=${GOMODCACHE},sharing=locked                                          \
     --mount=type=cache,id=apt-cache-${B19_UBUNTU_SERIES}-${BASE_ARCH},target=/var/cache/apt,sharing=shared       \
-    --mount=type=cache,id=apt-lists-${B19_UBUNTU_SERIES}-${BASE_ARCH},target=/var/lib/apt,sharing=shared         \
+    --mount=type=cache,id=apt-index-${B19_UBUNTU_SERIES}-${BASE_ARCH},target=/var/lib/apt/lists,sharing=shared    \
     --mount=type=tmpfs,target=${B19_TEMP_PATH}                                                                     \
     env B19_GO_CROSS_ARCHES="${TARGETARCH}" TARGETARCH="${BASE_ARCH}" build-stage compile-go
 
@@ -269,7 +269,7 @@ COPY .container/foundation/  /
 RUN --mount=type=bind,from=fetch,source=.,target=/fetch                                                         \
     --mount=type=cache,target=${B19_DOWNLOAD_PATH},sharing=shared,uid=${B19_UID},gid=${B19_GID}                 \
     --mount=type=cache,id=apt-cache-${B19_UBUNTU_SERIES}-${TARGETARCH},target=/var/cache/apt,sharing=shared     \
-    --mount=type=cache,id=apt-lists-${B19_UBUNTU_SERIES}-${TARGETARCH},target=/var/lib/apt,sharing=shared       \
+    --mount=type=cache,id=apt-index-${B19_UBUNTU_SERIES}-${TARGETARCH},target=/var/lib/apt/lists,sharing=shared  \
     --mount=type=tmpfs,target=${B19_TEMP_PATH}                                                                  \
     build-stage foundation
 
