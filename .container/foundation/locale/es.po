@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 16:41+0000\n"
+"POT-Creation-Date: 2026-11-30 20:05+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -433,7 +433,9 @@ msgstr "Local Cache deshabilitado: %s"
 
 #: .container/foundation/tools.d/b19-fetch:88
 msgid "Lock %s not writable (owner %s), locking it read-only"
-msgstr "No se puede escribir el bloqueo %s (propietario %s), se bloquea en solo lectura"
+msgstr ""
+"No se puede escribir el bloqueo %s (propietario %s), se bloquea en solo "
+"lectura"
 
 #: .container/foundation/tools.d/b19-fetch:92
 msgid "Locked %s"
@@ -650,7 +652,11 @@ msgstr "Omitiendo %s, no escribible por el uid %s"
 msgid "Applied %s"
 msgstr "Aplicado %s"
 
-#: .container/foundation/tools.d/b19-materialize:84
+#: .container/foundation/tools.d/b19-materialize:82
+msgid "Keeping %s owned by uid 0, chown to %s refused"
+msgstr "Se mantiene %s con propietario uid 0, chown a %s rechazado"
+
+#: .container/foundation/tools.d/b19-materialize:85
 msgid "Materialized %s template(s) in %s"
 msgstr "%s plantilla(s) materializada(s) en %s"
 
@@ -895,7 +901,7 @@ msgid "Dependencies list is detected"
 msgstr "Lista de dependencias detectada"
 
 #: .container/foundation/tools.d/install-apt:60
-#: .container/foundation/tools.d/update-apt:27
+#: .container/foundation/tools.d/update-apt:28
 msgid "Lock shared APT caches %s and %s"
 msgstr "Bloquear las cachés APT compartidas %s y %s"
 
@@ -909,7 +915,9 @@ msgstr "Lista de dependencias (%s) no detectada"
 
 #: .container/foundation/tools.d/j2-render:27
 msgid "Keeping build-time %s, directory not writable by uid %s"
-msgstr "Se conserva %s de la construcción, el directorio no es escribible por el uid %s"
+msgstr ""
+"Se conserva %s de la construcción, el directorio no es escribible por el uid "
+"%s"
 
 #: .container/foundation/tools.d/keyscan:21
 msgid "Touch %s"
@@ -1085,23 +1093,23 @@ msgstr "No hay ancla de CA de compilación en %s que eliminar"
 msgid "Unknown action %s, expected install or remove"
 msgstr "Acción desconocida %s, se esperaba install o remove"
 
-#: .container/foundation/tools.d/update-apt:19
+#: .container/foundation/tools.d/update-apt:20
 msgid "Copy APT lists from %s"
 msgstr "Copiar listas APT desde %s"
 
-#: .container/foundation/tools.d/update-apt:22
+#: .container/foundation/tools.d/update-apt:23
 msgid "Local APT lists applied, skipping apt-get update"
 msgstr "Listas APT locales aplicadas, omitiendo apt-get update"
 
-#: .container/foundation/tools.d/update-apt:25
+#: .container/foundation/tools.d/update-apt:26
 msgid "Offgrid mode, no local lists, skipping apt-get update"
 msgstr "Modo fuera de red, sin listas locales, omitiendo apt-get update"
 
-#: .container/foundation/tools.d/update-apt:35
+#: .container/foundation/tools.d/update-apt:36
 msgid "Update APT lists (attempt %s/%s)"
 msgstr "Actualizar listas APT (intento %s/%s)"
 
-#: .container/foundation/tools.d/update-apt:48
+#: .container/foundation/tools.d/update-apt:49
 msgid "APT update attempt %s/%s failed (exit %s), retrying in %s s"
 msgstr ""
 "Intento %s/%s de actualización APT fallido (salida %s), reintentando en %s s"
@@ -1860,6 +1868,14 @@ msgstr ""
 
 #: .container/user/report.d/0500-fat-files.sh:31
 msgid "The top %s largest files have been saved to: %s"
+msgstr ""
+
+#: .container/user/test.d/0100-check-apt-extended-states.sh:16
+msgid "%s carries no auto-installed mark"
+msgstr ""
+
+#: .container/user/test.d/0100-check-apt-extended-states.sh:20
+msgid "%s carries %s auto-installed marks"
 msgstr ""
 
 #: .container/user/test.d/0100-check-locales-generated.sh:19

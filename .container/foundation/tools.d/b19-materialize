@@ -77,8 +77,9 @@
   # Group 0 may rewrite what this uid materialized, as in the home.
   fd . "${RUNTIME}" --hidden --no-ignore --type file --type directory --owner "$(id -u)" --exec-batch chmod g+rwX
 
-  if [ "$(id -u)" = "0" ]; then
-    chown --recursive "${B19_UID}:0" "${RUNTIME}"
+  # Root without CAP_CHOWN (cap_drop ALL) keeps the tree as uid 0, which runs everything after it.
+  if [ "$(id -u)" = "0" ] && ! chown --recursive "${B19_UID}:0" "${RUNTIME}" 2>/dev/null; then
+    b19-log info "LAYERS" "$(_p "Keeping %s owned by uid 0, chown to %s refused" "${RUNTIME}" "${B19_UID}")"
   fi
 
   b19-log info "LAYERS" "$(_p "Materialized %s template(s) in %s" "$(wc --lines < "${RUNTIME}/.j2.list")" "${RUNTIME}")"

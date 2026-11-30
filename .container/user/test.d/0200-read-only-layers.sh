@@ -126,6 +126,14 @@ EOF
   fi
   chmod 0755 "${B19_RUNTIME_PATH}${B19_HOME}"
 
+  # shellcheck disable=SC2329 # root without CAP_CHOWN keeps the tree and starts; run by b19-materialize through export -f
+  id() { echo 0; }
+  # shellcheck disable=SC2329 # run by b19-materialize through export -f
+  chown() { return 1; }
+  export -f id chown
+  b19-assert equals "LAYERS" "0" "$(materialize "${T}/mountinfo.ro")"
+  unset -f id chown
+
   # An image with no templates has nothing to fail on.
   chmod 0555 "${B19_RUNTIME_PATH}"
   b19-assert equals "LAYERS" "0" "$(B19_TEMPLATES_PATH="${T}/empty" materialize "${T}/mountinfo.ro")"

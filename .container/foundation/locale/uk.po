@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 16:41+0000\n"
+"POT-Creation-Date: 2026-11-30 20:05+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -433,7 +433,9 @@ msgstr "Local Cache вимкнено: %s"
 
 #: .container/foundation/tools.d/b19-fetch:88
 msgid "Lock %s not writable (owner %s), locking it read-only"
-msgstr "Блокування %s недоступне для запису (власник %s), блокуємо його лише для читання"
+msgstr ""
+"Блокування %s недоступне для запису (власник %s), блокуємо його лише для "
+"читання"
 
 #: .container/foundation/tools.d/b19-fetch:92
 msgid "Locked %s"
@@ -650,7 +652,11 @@ msgstr "Пропускаємо %s, недоступно для запису uid 
 msgid "Applied %s"
 msgstr "Застосовано %s"
 
-#: .container/foundation/tools.d/b19-materialize:84
+#: .container/foundation/tools.d/b19-materialize:82
+msgid "Keeping %s owned by uid 0, chown to %s refused"
+msgstr "Залишаю %s у власності uid 0, chown до %s відхилено"
+
+#: .container/foundation/tools.d/b19-materialize:85
 msgid "Materialized %s template(s) in %s"
 msgstr "Матеріалізовано шаблонів: %s у %s"
 
@@ -892,7 +898,7 @@ msgid "Dependencies list is detected"
 msgstr "Список залежностей виявлено"
 
 #: .container/foundation/tools.d/install-apt:60
-#: .container/foundation/tools.d/update-apt:27
+#: .container/foundation/tools.d/update-apt:28
 msgid "Lock shared APT caches %s and %s"
 msgstr "Блокування спільних кешів APT %s і %s"
 
@@ -1080,23 +1086,23 @@ msgstr "Немає якоря CA для збірки у %s для вилучен
 msgid "Unknown action %s, expected install or remove"
 msgstr "Невідома дія %s, очікувалося install або remove"
 
-#: .container/foundation/tools.d/update-apt:19
+#: .container/foundation/tools.d/update-apt:20
 msgid "Copy APT lists from %s"
 msgstr "Скопіювати списки APT з %s"
 
-#: .container/foundation/tools.d/update-apt:22
+#: .container/foundation/tools.d/update-apt:23
 msgid "Local APT lists applied, skipping apt-get update"
 msgstr "Локальні списки APT застосовано, пропускаємо apt-get update"
 
-#: .container/foundation/tools.d/update-apt:25
+#: .container/foundation/tools.d/update-apt:26
 msgid "Offgrid mode, no local lists, skipping apt-get update"
 msgstr "Режим поза мережею, без локальних списків, пропускаємо apt-get update"
 
-#: .container/foundation/tools.d/update-apt:35
+#: .container/foundation/tools.d/update-apt:36
 msgid "Update APT lists (attempt %s/%s)"
 msgstr "Оновити списки APT (спроба %s/%s)"
 
-#: .container/foundation/tools.d/update-apt:48
+#: .container/foundation/tools.d/update-apt:49
 msgid "APT update attempt %s/%s failed (exit %s), retrying in %s s"
 msgstr ""
 "Спроба %s/%s оновлення APT не вдалася (код виходу %s), повтор через %s с"
@@ -1842,6 +1848,14 @@ msgstr ""
 
 #: .container/user/report.d/0500-fat-files.sh:31
 msgid "The top %s largest files have been saved to: %s"
+msgstr ""
+
+#: .container/user/test.d/0100-check-apt-extended-states.sh:16
+msgid "%s carries no auto-installed mark"
+msgstr ""
+
+#: .container/user/test.d/0100-check-apt-extended-states.sh:20
+msgid "%s carries %s auto-installed marks"
 msgstr ""
 
 #: .container/user/test.d/0100-check-locales-generated.sh:19

@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: ubuntu 0.36.0\n"
+"Project-Id-Version: ubuntu 0.36.0-6-gea86b15\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 16:41+0000\n"
+"POT-Creation-Date: 2026-11-30 20:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -627,7 +627,11 @@ msgstr ""
 msgid "Applied %s"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:84
+#: .container/foundation/tools.d/b19-materialize:82
+msgid "Keeping %s owned by uid 0, chown to %s refused"
+msgstr ""
+
+#: .container/foundation/tools.d/b19-materialize:85
 msgid "Materialized %s template(s) in %s"
 msgstr ""
 
@@ -862,7 +866,7 @@ msgid "Dependencies list is detected"
 msgstr ""
 
 #: .container/foundation/tools.d/install-apt:60
-#: .container/foundation/tools.d/update-apt:27
+#: .container/foundation/tools.d/update-apt:28
 msgid "Lock shared APT caches %s and %s"
 msgstr ""
 
@@ -1049,23 +1053,23 @@ msgstr ""
 msgid "Unknown action %s, expected install or remove"
 msgstr ""
 
-#: .container/foundation/tools.d/update-apt:19
+#: .container/foundation/tools.d/update-apt:20
 msgid "Copy APT lists from %s"
 msgstr ""
 
-#: .container/foundation/tools.d/update-apt:22
+#: .container/foundation/tools.d/update-apt:23
 msgid "Local APT lists applied, skipping apt-get update"
 msgstr ""
 
-#: .container/foundation/tools.d/update-apt:25
+#: .container/foundation/tools.d/update-apt:26
 msgid "Offgrid mode, no local lists, skipping apt-get update"
 msgstr ""
 
-#: .container/foundation/tools.d/update-apt:35
+#: .container/foundation/tools.d/update-apt:36
 msgid "Update APT lists (attempt %s/%s)"
 msgstr ""
 
-#: .container/foundation/tools.d/update-apt:48
+#: .container/foundation/tools.d/update-apt:49
 msgid "APT update attempt %s/%s failed (exit %s), retrying in %s s"
 msgstr ""
 
@@ -1797,6 +1801,14 @@ msgstr ""
 
 #: .container/user/report.d/0500-fat-files.sh:31
 msgid "The top %s largest files have been saved to: %s"
+msgstr ""
+
+#: .container/user/test.d/0100-check-apt-extended-states.sh:16
+msgid "%s carries no auto-installed mark"
+msgstr ""
+
+#: .container/user/test.d/0100-check-apt-extended-states.sh:20
+msgid "%s carries %s auto-installed marks"
 msgstr ""
 
 #: .container/user/test.d/0100-check-locales-generated.sh:19
