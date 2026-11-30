@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: ubuntu 0.35.1-13-gde8e1ec\n"
+"Project-Id-Version: ubuntu 0.35.1-14-g3dd5e7e\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 00:26+0000\n"
+"POT-Creation-Date: 2026-11-30 00:33+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -781,21 +781,28 @@ msgstr ""
 msgid "Not root (uid %s), apt cache proxy left untouched"
 msgstr ""
 
-#: .container/foundation/tools.d/detect-apt-cacher:37
+#: .container/foundation/tools.d/detect-apt-cacher:35
+msgid "Rewrote %s to %s in %s"
+msgstr ""
+
+#: .container/foundation/tools.d/detect-apt-cacher:52
 msgid "APT Cache enabled at ${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}"
 msgstr ""
 
-#: .container/foundation/tools.d/detect-apt-cacher:39
+#: .container/foundation/tools.d/detect-apt-cacher:54
 msgid "Skipping proxy for %s, apt will fetch directly"
 msgstr ""
 
-#: .container/foundation/tools.d/detect-apt-cacher:42
+#: .container/foundation/tools.d/detect-apt-cacher:57
 msgid "APT Cache not enabled"
 msgstr ""
 
-#: .container/foundation/tools.d/detect-apt-cacher:54
-#: .container/foundation/tools.d/trust-ca-certificates:77
-msgid "Unknown action %s, expected install or remove"
+#: .container/foundation/tools.d/detect-apt-cacher:66
+msgid "No %s, sources left as they are"
+msgstr ""
+
+#: .container/foundation/tools.d/detect-apt-cacher:79
+msgid "Unknown action %s, expected install, remap or remove"
 msgstr ""
 
 #: .container/foundation/tools.d/detect-cpu-count:12
@@ -1024,6 +1031,10 @@ msgstr ""
 
 #: .container/foundation/tools.d/trust-ca-certificates:72
 msgid "No build CA anchor at %s to drop"
+msgstr ""
+
+#: .container/foundation/tools.d/trust-ca-certificates:77
+msgid "Unknown action %s, expected install or remove"
 msgstr ""
 
 #: .container/foundation/tools.d/update-apt:19
@@ -1432,7 +1443,7 @@ msgstr ""
 msgid "Shell hooks configured in /etc/bash.bashrc"
 msgstr ""
 
-#: .container/foundation/build.d/foundation/post/990-prune-image.sh:27
+#: .container/foundation/build.d/foundation/post/990-prune-image.sh:29
 msgid "Pruned %s entries from the image"
 msgstr ""
 
@@ -1450,6 +1461,18 @@ msgstr ""
 
 #: .container/foundation/build.d/foundation/pre/100-enable-buildkit-cache-for-apt.sh:19
 msgid "%s is not detected"
+msgstr ""
+
+#: .container/foundation/build.d/foundation/pre/150-trust-bootstrap-ca.sh:16
+msgid "Trust store %s present, %s not needed"
+msgstr ""
+
+#: .container/foundation/build.d/foundation/pre/150-trust-bootstrap-ca.sh:20
+msgid "apt trusts %s until ca-certificates is installed"
+msgstr ""
+
+#: .container/foundation/build.d/foundation/pre/150-trust-bootstrap-ca.sh:22
+msgid "No trust store and no %s: https mirrors cannot be verified"
 msgstr ""
 
 #: .container/foundation/build.d/foundation/pre/200-setup-sources.sh:22

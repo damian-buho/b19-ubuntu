@@ -6,6 +6,8 @@
 
   # shellcheck disable=SC2114 # paths the single-layer image leaves out, /home included
   PRUNED="$(rm --recursive --force --verbose            \
+    /etc/apt/apt.conf.d/00b19-bootstrap-ca              \
+    /etc/apt/b19-bootstrap-ca.crt                       \
     /home                                               \
     /usr/bin/pebble                                     \
     /usr/share/bash-completion/completions/*            \

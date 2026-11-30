@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 00:26+0000\n"
+"POT-Creation-Date: 2026-11-30 00:33+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -811,23 +811,30 @@ msgstr "%s inalcanzable tras %ss, se trata como transitorio"
 msgid "Not root (uid %s), apt cache proxy left untouched"
 msgstr "Sin privilegios de root (uid %s), proxy de caché APT intacto"
 
-#: .container/foundation/tools.d/detect-apt-cacher:37
+#: .container/foundation/tools.d/detect-apt-cacher:35
+msgid "Rewrote %s to %s in %s"
+msgstr "Reescrito %s como %s en %s"
+
+#: .container/foundation/tools.d/detect-apt-cacher:52
 msgid "APT Cache enabled at ${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}"
 msgstr ""
 "Caché APT habilitado en ${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}"
 
-#: .container/foundation/tools.d/detect-apt-cacher:39
+#: .container/foundation/tools.d/detect-apt-cacher:54
 msgid "Skipping proxy for %s, apt will fetch directly"
 msgstr "Omitiendo proxy para %s, apt descargará directamente"
 
-#: .container/foundation/tools.d/detect-apt-cacher:42
+#: .container/foundation/tools.d/detect-apt-cacher:57
 msgid "APT Cache not enabled"
 msgstr "Caché APT no habilitado"
 
-#: .container/foundation/tools.d/detect-apt-cacher:54
-#: .container/foundation/tools.d/trust-ca-certificates:77
-msgid "Unknown action %s, expected install or remove"
-msgstr "Acción desconocida %s, se esperaba install o remove"
+#: .container/foundation/tools.d/detect-apt-cacher:66
+msgid "No %s, sources left as they are"
+msgstr "Sin %s, las fuentes quedan como están"
+
+#: .container/foundation/tools.d/detect-apt-cacher:79
+msgid "Unknown action %s, expected install, remap or remove"
+msgstr "Acción desconocida %s, se esperaba install, remap o remove"
 
 #: .container/foundation/tools.d/detect-cpu-count:12
 msgid "NUMPROCS %s from K8S downward API"
@@ -1060,6 +1067,10 @@ msgstr "Reconstruir el almacén de confianza sin %s"
 #: .container/foundation/tools.d/trust-ca-certificates:72
 msgid "No build CA anchor at %s to drop"
 msgstr "No hay ancla de CA de compilación en %s que eliminar"
+
+#: .container/foundation/tools.d/trust-ca-certificates:77
+msgid "Unknown action %s, expected install or remove"
+msgstr "Acción desconocida %s, se esperaba install o remove"
 
 #: .container/foundation/tools.d/update-apt:19
 msgid "Copy APT lists from %s"
@@ -1474,7 +1485,7 @@ msgstr "Configurando shell hooks en %s"
 msgid "Shell hooks configured in /etc/bash.bashrc"
 msgstr "Shell hooks configurados en /etc/bash.bashrc"
 
-#: .container/foundation/build.d/foundation/post/990-prune-image.sh:27
+#: .container/foundation/build.d/foundation/post/990-prune-image.sh:29
 msgid "Pruned %s entries from the image"
 msgstr "Se eliminaron %s entradas de la imagen"
 
@@ -1493,6 +1504,18 @@ msgstr "Eliminar %s"
 #: .container/foundation/build.d/foundation/pre/100-enable-buildkit-cache-for-apt.sh:19
 msgid "%s is not detected"
 msgstr "%s no detectado"
+
+#: .container/foundation/build.d/foundation/pre/150-trust-bootstrap-ca.sh:16
+msgid "Trust store %s present, %s not needed"
+msgstr "Almacén de confianza %s presente, %s no hace falta"
+
+#: .container/foundation/build.d/foundation/pre/150-trust-bootstrap-ca.sh:20
+msgid "apt trusts %s until ca-certificates is installed"
+msgstr "apt confía en %s hasta que se instale ca-certificates"
+
+#: .container/foundation/build.d/foundation/pre/150-trust-bootstrap-ca.sh:22
+msgid "No trust store and no %s: https mirrors cannot be verified"
+msgstr "Sin almacén de confianza ni %s: los espejos https no se pueden verificar"
 
 #: .container/foundation/build.d/foundation/pre/200-setup-sources.sh:22
 msgid "Format: %s"

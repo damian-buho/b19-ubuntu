@@ -34,3 +34,5 @@
 
   b19-run "PACKAGES" "$(_p "Render %s" "${OUTPUT_FILE}")" --      \
     minijinja-cli --autoescape none --env "${J2_FILE}" -o "${OUTPUT_FILE}"
+
+  detect-apt-cacher remap

@@ -4,7 +4,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-  # shellcheck source=.container/foundation/tools.d/b19-i18n
+  # shellcheck source=/dev/null
   . b19-i18n
 
   # Stage-independent: any stage may need the LAN cacher, so the proxy is armed
@@ -22,6 +22,20 @@
     exit 0
   fi
 
+  PROXY_CONF="/etc/apt/apt.conf.d/99proxy"
+  HTTPS_REMAP="http://HTTPS///"
+
+  # Rewrites every apt source URI starting with $1 to start with $2
+  rewrite_sources() {
+    local _rs_file
+    for _rs_file in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources /etc/apt/mirrors/*.list
+    do
+      if [ ! -f "${_rs_file}" ] || ! grep --quiet --fixed-strings "$1" "${_rs_file}"; then continue; fi
+      sed --in-place "s#$1#$2#g" "${_rs_file}"
+      b19-log info "APTCACHE" "$(_p "Rewrote %s to %s in %s" "$1" "$2" "${_rs_file}")"
+    done
+  }
+
   case "${ACTION}" in
     install)
       if [ -n "${M6E_APT_CACHE_HOST:-}" ]
@@ -32,7 +46,8 @@
         [ "${REACHABLE}" -ne 127 ] || exit 127
         if [ "${REACHABLE}" -eq 0 ]
         then
-          echo "Acquire::http { Proxy \"http://${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}\"; }" > /etc/apt/apt.conf.d/99proxy
+          echo "Acquire::http { Proxy \"http://${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}\"; }" > "${PROXY_CONF}"
+          rewrite_sources "https://" "${HTTPS_REMAP}"
           # shellcheck disable=SC2016
           b19-log warn "APTCACHE" "$(_e 'APT Cache enabled at ${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}')"
         else
@@ -43,15 +58,25 @@
       fi
       ;;
 
-    remove)
-      if [ -f /etc/apt/apt.conf.d/99proxy ]
+    remap)
+      if [ -f "${PROXY_CONF}" ]
       then
-        rm /etc/apt/apt.conf.d/99proxy
+        rewrite_sources "https://" "${HTTPS_REMAP}"
+      else
+        b19-log info "APTCACHE" "$(_p "No %s, sources left as they are" "${PROXY_CONF}")"
+      fi
+      ;;
+
+    remove)
+      rewrite_sources "${HTTPS_REMAP}" "https://"
+      if [ -f "${PROXY_CONF}" ]
+      then
+        rm "${PROXY_CONF}"
       fi
       ;;
 
     *)
-      b19-log error "APTCACHE" "$(_p "Unknown action %s, expected install or remove" "${ACTION}")"
+      b19-log error "APTCACHE" "$(_p "Unknown action %s, expected install, remap or remove" "${ACTION}")"
       exit 64
       ;;
   esac

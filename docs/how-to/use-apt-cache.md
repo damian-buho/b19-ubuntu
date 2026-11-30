@@ -38,6 +38,8 @@ Setting `M6E_APT_CACHE_HOST` (build arg) enables the proxy path: `always/pre/020
 
 Before writing the proxy config, `detect-apt-cacher` probes the cache host with `check-reachable` (a short cURL connect, `B19_CACHE_CHECK_TIMEOUT` seconds, one retry). A host that is set but unreachable — a stuck cacher-ng, a LAN outage — is treated as a transient condition: the proxy is skipped, apt falls through to a direct connection, and the build keeps going instead of failing deep inside `apt-get` once it can’t reach a proxy that was never there. Set `B19_CACHE_CHECK_ENABLED=false` to skip the probe and always trust the configured host.
 
+The proxy covers `http://` only, and every b19 source is `https://`. While the proxy is armed, `detect-apt-cacher` rewrites each `https://` URI in the apt sources and mirror lists to apt-cacher-ng’s `http://HTTPS///` form: apt speaks plain HTTP to the cacher on the LAN, and the cacher fetches upstream over TLS and caches the result. The cleanup hook rewrites them back, so no layer keeps the form. The cacher must allow port 443 upstream (`AllowUserPorts: 80 443`); apt-cacher-ng’s default of `80` answers every rewritten request with `403`.
+
 ## Configuration
 
 | Variable                  | Default | Effect                                        |

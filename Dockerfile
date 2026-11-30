@@ -109,12 +109,12 @@ ARG B19_LOCALES="en_US.UTF-8 uk_UA.UTF-8 es_ES.UTF-8"
 ARG B19_OFFGRID_MODE=N
 ARG B19_SSH_SCAN_HOSTS="codeberg.org github.com gitlab.com bitbucket.org"
 ARG B19_TEMP_PATH="/tmp"
-ARG B19_UBUNTU_FALLBACK_MIRRORS_AMD64="http://archive.ubuntu.com/ubuntu/ http://security.ubuntu.com/ubuntu/"
-ARG B19_UBUNTU_FALLBACK_MIRRORS_ARM64=http://ports.ubuntu.com/ubuntu-ports
-ARG B19_UBUNTU_FALLBACK_MIRRORS_RISCV64=http://ports.ubuntu.com/ubuntu-ports
-ARG B19_UBUNTU_MIRROR_AMD64=http://archive.ubuntu.com/ubuntu/
-ARG B19_UBUNTU_MIRROR_ARM64=http://ports.ubuntu.com/ubuntu-ports
-ARG B19_UBUNTU_MIRROR_RISCV64=http://ports.ubuntu.com/ubuntu-ports
+ARG B19_UBUNTU_FALLBACK_MIRRORS_AMD64="https://archive.ubuntu.com/ubuntu/ https://security.ubuntu.com/ubuntu/"
+ARG B19_UBUNTU_FALLBACK_MIRRORS_ARM64=https://ports.ubuntu.com/ubuntu-ports
+ARG B19_UBUNTU_FALLBACK_MIRRORS_RISCV64=https://ports.ubuntu.com/ubuntu-ports
+ARG B19_UBUNTU_MIRROR_AMD64=https://archive.ubuntu.com/ubuntu/
+ARG B19_UBUNTU_MIRROR_ARM64=https://ports.ubuntu.com/ubuntu-ports
+ARG B19_UBUNTU_MIRROR_RISCV64=https://ports.ubuntu.com/ubuntu-ports
 ARG B19_UBUNTU_SERIES
 ARG B19_UID=1000
 ARG B19_USER=ubuntu
@@ -262,6 +262,7 @@ WORKDIR ${B19_HOME}
 COPY --from=b19-tools-rust   /export/usr/local/bin/fd.${TARGETARCH}              /usr/local/bin/fd
 COPY --from=b19-tools-go     /usr/local/bin/gojq.${TARGETARCH}                   /usr/local/bin/gojq
 COPY --from=b19-tools-rust   /export/usr/local/bin/minijinja-cli.${TARGETARCH}   /usr/local/bin/minijinja-cli
+COPY --from=b19-tools-rust   /etc/ssl/certs/ca-certificates.crt                  /etc/apt/b19-bootstrap-ca.crt
 
 COPY .container/foundation/  /
 
