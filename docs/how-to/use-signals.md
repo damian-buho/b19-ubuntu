@@ -44,7 +44,7 @@ When the payload exits, `b19-exec` stops the background daemons, exits with the 
 
 | Variable                | Default    | Effect                                                   |
 | ----------------------- | ---------- | -------------------------------------------------------- |
-| `B19_EXEC_STOP_TIMEOUT` | `30`       | Seconds each stop waits for the commands started later   |
+| `B19_EXEC_STOP_TIMEOUT` | `20`       | Seconds each stop waits for the commands started later   |
 | `B19_RUNTIME_PATH`      | `/run/b19` | Holds the `b19-exec/<name>.pid` records of every command |
 
 The trapped list is the file `.container/user/app/.signals` — edit it in your payload tree to change what `b19-exec` forwards; without the file it forwards `HUP INT QUIT TERM USR1 USR2`. Keep `B19_EXEC_STOP_TIMEOUT` times the number of daemons under the orchestrator’s stop grace period (`docker stop --time`, compose `stop_grace_period`), or the last daemon is killed before its turn.
