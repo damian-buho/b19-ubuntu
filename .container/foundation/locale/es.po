@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 00:35+0000\n"
+"POT-Creation-Date: 2026-11-30 16:41+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -402,24 +402,24 @@ msgid "Local Cache HIT: %s"
 msgstr "Local Cache ENCONTRADO: %s"
 
 #: .container/foundation/tools.d/b19-fetch:64
-#: .container/foundation/tools.d/b19-fetch:99
+#: .container/foundation/tools.d/b19-fetch:103
 msgid "Hashes match: %s"
 msgstr "Hashes coinciden: %s"
 
 #: .container/foundation/tools.d/b19-fetch:65
 #: .container/foundation/tools.d/b19-fetch:73
-#: .container/foundation/tools.d/b19-fetch:251
+#: .container/foundation/tools.d/b19-fetch:255
 msgid "Copy from %s to %s"
 msgstr "Copiar desde %s a %s"
 
 #: .container/foundation/tools.d/b19-fetch:69
-#: .container/foundation/tools.d/b19-fetch:102
-#: .container/foundation/tools.d/b19-fetch:260
+#: .container/foundation/tools.d/b19-fetch:106
+#: .container/foundation/tools.d/b19-fetch:264
 msgid "Hashes don't match: %s, expected %s, found %s"
 msgstr "Los hashes no coinciden: %s, se esperaba %s, se encontró %s"
 
 #: .container/foundation/tools.d/b19-fetch:72
-#: .container/foundation/tools.d/b19-fetch:105
+#: .container/foundation/tools.d/b19-fetch:109
 msgid "No hash for: %s, ASSUMED HIT"
 msgstr "Sin hash para: %s, ASUMIDO ENCONTRADO"
 
@@ -432,77 +432,81 @@ msgid "Local Cache disabled: %s"
 msgstr "Local Cache deshabilitado: %s"
 
 #: .container/foundation/tools.d/b19-fetch:88
+msgid "Lock %s not writable (owner %s), locking it read-only"
+msgstr "No se puede escribir el bloqueo %s (propietario %s), se bloquea en solo lectura"
+
+#: .container/foundation/tools.d/b19-fetch:92
 msgid "Locked %s"
 msgstr "Bloqueado %s"
 
-#: .container/foundation/tools.d/b19-fetch:93
+#: .container/foundation/tools.d/b19-fetch:97
 msgid "Docker Cache HIT: %s"
 msgstr "Docker Cache ENCONTRADO: %s"
 
-#: .container/foundation/tools.d/b19-fetch:109
+#: .container/foundation/tools.d/b19-fetch:113
 msgid "Docker Cache MISS: %s"
 msgstr "Docker Cache NO ENCONTRADO: %s"
 
-#: .container/foundation/tools.d/b19-fetch:112
+#: .container/foundation/tools.d/b19-fetch:116
 msgid "Docker Cache disabled: %s"
 msgstr "Docker Cache deshabilitado: %s"
 
-#: .container/foundation/tools.d/b19-fetch:118
+#: .container/foundation/tools.d/b19-fetch:122
 msgid "Offgrid mode: cannot download %s"
 msgstr "Modo fuera de red: no se puede descargar %s"
 
-#: .container/foundation/tools.d/b19-fetch:125
+#: .container/foundation/tools.d/b19-fetch:129
 msgid "Hash specified, will checksum"
 msgstr "Hash especificado, se verificará"
 
-#: .container/foundation/tools.d/b19-fetch:128
+#: .container/foundation/tools.d/b19-fetch:132
 msgid "No hash, no checks"
 msgstr "Sin hash, sin verificaciones"
 
-#: .container/foundation/tools.d/b19-fetch:163
+#: .container/foundation/tools.d/b19-fetch:167
 msgid "Near cache %s: rewrote %s URL(s)"
 msgstr "Caché cercana %s: se reescribieron %s URL(s)"
 
-#: .container/foundation/tools.d/b19-fetch:165
+#: .container/foundation/tools.d/b19-fetch:169
 msgid "Skipping near cache %s, fetching directly"
 msgstr "Omitiendo caché cercana %s, se descarga directamente"
 
-#: .container/foundation/tools.d/b19-fetch:176
+#: .container/foundation/tools.d/b19-fetch:180
 msgid "Build CA bundle %s in use"
 msgstr "Paquete de CA de compilación %s en uso"
 
-#: .container/foundation/tools.d/b19-fetch:179
+#: .container/foundation/tools.d/b19-fetch:183
 #: .container/foundation/tools.d/trust-ca-certificates:57
 msgid "No build CA bundle at %s, using image trust store"
 msgstr ""
 "Sin paquete de CA de compilación en %s, se usa el almacén de confianza de la "
 "imagen"
 
-#: .container/foundation/tools.d/b19-fetch:184
+#: .container/foundation/tools.d/b19-fetch:188
 msgid "Discarding cached %s before download"
 msgstr "Se descarta %s de la caché antes de descargar"
 
-#: .container/foundation/tools.d/b19-fetch:191
+#: .container/foundation/tools.d/b19-fetch:195
 msgid "Near cache %s failed with %s, falling back to origin %s"
 msgstr "Caché cercana %s falló con %s, se recurre al origen %s"
 
-#: .container/foundation/tools.d/b19-fetch:203
+#: .container/foundation/tools.d/b19-fetch:207
 msgid "Get %s (attempt %s/%s)"
 msgstr "Descargar %s (intento %s/%s)"
 
-#: .container/foundation/tools.d/b19-fetch:230
+#: .container/foundation/tools.d/b19-fetch:234
 msgid "Permanent failure %s on %s"
 msgstr "Fallo permanente %s en %s"
 
-#: .container/foundation/tools.d/b19-fetch:237
+#: .container/foundation/tools.d/b19-fetch:241
 msgid "Code %s on %s survived %s attempt(s)"
 msgstr "El código %s en %s persistió tras %s intento(s)"
 
-#: .container/foundation/tools.d/b19-fetch:243
+#: .container/foundation/tools.d/b19-fetch:247
 msgid "Transient %s on %s, attempt %s in %ss"
 msgstr "Transitorio %s en %s, intento %s en %ss"
 
-#: .container/foundation/tools.d/b19-fetch:248
+#: .container/foundation/tools.d/b19-fetch:252
 msgid "No need to download %s"
 msgstr "No es necesario descargar %s"
 
@@ -821,7 +825,9 @@ msgstr "Ninguna fuente https que redirigir a través de %s"
 
 #: .container/foundation/tools.d/detect-apt-cacher:52
 msgid "Cacher %s answered %s for %s over https, https sources fetch directly"
-msgstr "La caché %s respondió %s para %s por https, las fuentes https descargan directamente"
+msgstr ""
+"La caché %s respondió %s para %s por https, las fuentes https descargan "
+"directamente"
 
 #: .container/foundation/tools.d/detect-apt-cacher:71
 msgid "APT Cache enabled at ${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}"
