@@ -905,9 +905,8 @@ msgid "Dependencies list (%s) is not detected"
 msgstr "Список залежностей (%s) не виявлено"
 
 #: .container/foundation/tools.d/j2-render:27
-#, fuzzy
 msgid "Keeping build-time %s, directory not writable by uid %s"
-msgstr "Лишається %s часу збирання, %s недоступний для запису uid %s"
+msgstr "Лишається %s часу збирання, каталог недоступний для запису uid %s"
 
 #: .container/foundation/tools.d/keyscan:21
 msgid "Touch %s"
@@ -1254,9 +1253,8 @@ msgid "b19-log"
 msgstr ""
 
 #: .container/user/tools.d/healthcheck.d:150
-#, fuzzy
 msgid "%s is not writable, not reporting %s"
-msgstr "%s не є командою"
+msgstr "%s недоступний для запису, %s не повідомляється"
 
 #: .container/user/tools.d/healthcheck.d:155
 msgid "Check recovered: %s"
