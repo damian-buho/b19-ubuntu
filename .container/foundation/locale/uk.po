@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 00:20+0000\n"
+"POT-Creation-Date: 2026-11-30 00:26+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -505,16 +505,20 @@ msgstr "Тимчасовий %s для %s, спроба %s через %s с"
 msgid "No need to download %s"
 msgstr "Завантаження %s не потрібне"
 
-#: .container/foundation/tools.d/b19-generate-locales:26
+#: .container/foundation/tools.d/b19-generate-locales:21
 #, fuzzy
 msgid "B19_LOCALES is not set or empty — skipping locale generation"
 msgstr "B19_LOCALES не встановлено або порожній"
 
-#: .container/foundation/tools.d/b19-generate-locales:30
+#: .container/foundation/tools.d/b19-generate-locales:25
 msgid "Generating locales: %s"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-generate-locales:36
+#: .container/foundation/tools.d/b19-generate-locales:32
+msgid "Locale %s already generated, skipped"
+msgstr "Локаль %s уже згенеровано, пропущено"
+
+#: .container/foundation/tools.d/b19-generate-locales:35
 msgid "localedef %s"
 msgstr ""
 
@@ -1804,6 +1808,10 @@ msgstr ""
 
 #: .container/user/report.d/0500-fat-files.sh:31
 msgid "The top %s largest files have been saved to: %s"
+msgstr ""
+
+#: .container/user/test.d/0100-check-locales-generated.sh:19
+msgid "Every locale of %s is generated"
 msgstr ""
 
 #: .container/user/test.d/0100-check-lsb-release-sourced.sh:16

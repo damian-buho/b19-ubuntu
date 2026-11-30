@@ -6,15 +6,10 @@
 
     set -euo pipefail
 
-    # shellcheck source=.container/foundation/tools.d/b19-i18n
+    # shellcheck source=/dev/null
     . b19-i18n
 
-    # Generate per-project locales on-demand via localedef.
-    # The base image ships the locale SOURCE data (/usr/share/i18n/locales/, from
-    # the `locales` apt package) but generates NOTHING — only C/C.UTF-8/POSIX are
-    # available by default. A downstream image opts into specific locales by
-    # setting B19_LOCALES (space-separated, e.g. "es_ES.UTF-8 uk_UA.UTF-8").
-    #
+    # Generate B19_LOCALES via localedef, skipping any an earlier image already generated.
     # localedef compiles each locale's source definition into a standalone
     # /usr/lib/locale/<locale>/ directory (--no-archive: avoids the shared
     # locale-archive so locales don't collide or bloat). Runtime stays rootless:
@@ -33,6 +28,10 @@
         # Strip the codeset suffix for the source name: es_ES.UTF-8 → es_ES
         SOURCE_NAME="${LOC%.UTF-8}"
         SOURCE_NAME="${SOURCE_NAME%.utf8}"
+        if [ -d "/usr/lib/locale/${SOURCE_NAME}.utf8" ]; then
+            b19-log info "LOCALE" "$(_p "Locale %s already generated, skipped" "${LOC}")"
+            continue
+        fi
         b19-run "LOCALE" "$(_p "localedef %s" "${LOC}")" --  \
             localedef --no-archive -i "${SOURCE_NAME}" -f UTF-8 "${LOC}"
     done

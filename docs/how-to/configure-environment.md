@@ -197,7 +197,7 @@ These are `ARG` in the Dockerfile — set via `--build-arg`, not at runtime.
 | `B19_UBUNTU_MIRROR_AMD64`             | `http://archive.ubuntu.com/ubuntu/`                                    | APT mirror for amd64                                                                                                  |
 | `B19_UBUNTU_MIRROR_ARM64`             | `http://ports.ubuntu.com/ubuntu-ports`                                 | APT mirror for arm64                                                                                                  |
 | `B19_UBUNTU_MIRROR_RISCV64`           | `http://ports.ubuntu.com/ubuntu-ports`                                 | APT mirror for riscv64                                                                                                |
-| `B19_LOCALES`                         | en_US, uk_UA, es_ES + 20 LATAM Spanish variants                        | Locales to generate at build time via `localedef`                                                                     |
+| `B19_LOCALES`                         | en_US, uk_UA, es_ES                                                    | Locales to generate at build time via `localedef`                                                                     |
 
 ## Identity and Paths
 
