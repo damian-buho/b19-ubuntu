@@ -36,6 +36,25 @@
     done
   }
 
+  # Rewrites https sources to the cacher's remap form unless the cacher refuses it
+  remap_https() {
+    local _rh_host _rh_status
+    _rh_host="$(cat /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources /etc/apt/mirrors/*.list 2>/dev/null | grep --only-matching --max-count=1 'https://[^/[:space:]]*' | head --lines=1 || true)"
+    if [ -z "${_rh_host}" ]
+    then
+      b19-log info "APTCACHE" "$(_p "No https source to remap through %s" "${M6E_APT_CACHE_HOST}")"
+      return 0
+    fi
+    # shellcheck disable=SC2016 # raw GET over bash /dev/tcp
+    _rh_status="$(timeout "${B19_CACHE_CHECK_TIMEOUT:-2}" bash -c 'exec 3<>"/dev/tcp/${0}/${1}" && printf "GET /HTTPS///%s/ HTTP/1.0\r\n\r\n" "${2}" >&3 && head --lines=1 <&3' "${M6E_APT_CACHE_HOST}" "${M6E_APT_CACHE_PORT:-3142}" "${_rh_host#https://}" 2>/dev/null | cut --delimiter=' ' --fields=2 || true)"
+    if [ "${_rh_status}" = "403" ] || [ -z "${_rh_status}" ]
+    then
+      b19-log warn "APTCACHE" "$(_p "Cacher %s answered %s for %s over https, https sources fetch directly" "${M6E_APT_CACHE_HOST}" "${_rh_status:-nothing}" "${_rh_host}")"
+      return 0
+    fi
+    rewrite_sources "https://" "${HTTPS_REMAP}"
+  }
+
   case "${ACTION}" in
     install)
       if [ -n "${M6E_APT_CACHE_HOST:-}" ]
@@ -47,7 +66,7 @@
         if [ "${REACHABLE}" -eq 0 ]
         then
           echo "Acquire::http { Proxy \"http://${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}\"; }" > "${PROXY_CONF}"
-          rewrite_sources "https://" "${HTTPS_REMAP}"
+          remap_https
           # shellcheck disable=SC2016
           b19-log warn "APTCACHE" "$(_e 'APT Cache enabled at ${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}')"
         else
@@ -59,9 +78,9 @@
       ;;
 
     remap)
-      if [ -f "${PROXY_CONF}" ]
+      if [ -f "${PROXY_CONF}" ] && [ -n "${M6E_APT_CACHE_HOST:-}" ]
       then
-        rewrite_sources "https://" "${HTTPS_REMAP}"
+        remap_https
       else
         b19-log info "APTCACHE" "$(_p "No %s, sources left as they are" "${PROXY_CONF}")"
       fi

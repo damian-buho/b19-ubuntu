@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 00:33+0000\n"
+"POT-Creation-Date: 2026-11-30 00:35+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -815,24 +815,32 @@ msgstr "Sin privilegios de root (uid %s), proxy de caché APT intacto"
 msgid "Rewrote %s to %s in %s"
 msgstr "Reescrito %s como %s en %s"
 
+#: .container/foundation/tools.d/detect-apt-cacher:45
+msgid "No https source to remap through %s"
+msgstr "Ninguna fuente https que redirigir a través de %s"
+
 #: .container/foundation/tools.d/detect-apt-cacher:52
+msgid "Cacher %s answered %s for %s over https, https sources fetch directly"
+msgstr "La caché %s respondió %s para %s por https, las fuentes https descargan directamente"
+
+#: .container/foundation/tools.d/detect-apt-cacher:71
 msgid "APT Cache enabled at ${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}"
 msgstr ""
 "Caché APT habilitado en ${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}"
 
-#: .container/foundation/tools.d/detect-apt-cacher:54
+#: .container/foundation/tools.d/detect-apt-cacher:73
 msgid "Skipping proxy for %s, apt will fetch directly"
 msgstr "Omitiendo proxy para %s, apt descargará directamente"
 
-#: .container/foundation/tools.d/detect-apt-cacher:57
+#: .container/foundation/tools.d/detect-apt-cacher:76
 msgid "APT Cache not enabled"
 msgstr "Caché APT no habilitado"
 
-#: .container/foundation/tools.d/detect-apt-cacher:66
+#: .container/foundation/tools.d/detect-apt-cacher:85
 msgid "No %s, sources left as they are"
 msgstr "Sin %s, las fuentes quedan como están"
 
-#: .container/foundation/tools.d/detect-apt-cacher:79
+#: .container/foundation/tools.d/detect-apt-cacher:98
 msgid "Unknown action %s, expected install, remap or remove"
 msgstr "Acción desconocida %s, se esperaba install, remap o remove"
 
@@ -1515,7 +1523,8 @@ msgstr "apt confía en %s hasta que se instale ca-certificates"
 
 #: .container/foundation/build.d/foundation/pre/150-trust-bootstrap-ca.sh:22
 msgid "No trust store and no %s: https mirrors cannot be verified"
-msgstr "Sin almacén de confianza ni %s: los espejos https no se pueden verificar"
+msgstr ""
+"Sin almacén de confianza ni %s: los espejos https no se pueden verificar"
 
 #: .container/foundation/build.d/foundation/pre/200-setup-sources.sh:22
 msgid "Format: %s"

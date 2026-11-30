@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 00:33+0000\n"
+"POT-Creation-Date: 2026-11-30 00:35+0000\n"
 "PO-Revision-Date: 2026-02-23 06:00-0300\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -814,23 +814,31 @@ msgstr "Не root (uid %s), проксі кешу APT не змінено"
 msgid "Rewrote %s to %s in %s"
 msgstr "Переписано %s на %s у %s"
 
+#: .container/foundation/tools.d/detect-apt-cacher:45
+msgid "No https source to remap through %s"
+msgstr "Немає джерела https для переадресації через %s"
+
 #: .container/foundation/tools.d/detect-apt-cacher:52
+msgid "Cacher %s answered %s for %s over https, https sources fetch directly"
+msgstr "Кеш %s відповів %s для %s через https, джерела https завантажують напряму"
+
+#: .container/foundation/tools.d/detect-apt-cacher:71
 msgid "APT Cache enabled at ${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}"
 msgstr "Кеш APT увімкнено на ${M6E_APT_CACHE_HOST}:${M6E_APT_CACHE_PORT:-3142}"
 
-#: .container/foundation/tools.d/detect-apt-cacher:54
+#: .container/foundation/tools.d/detect-apt-cacher:73
 msgid "Skipping proxy for %s, apt will fetch directly"
 msgstr "Пропуск проксі для %s, apt завантажить напряму"
 
-#: .container/foundation/tools.d/detect-apt-cacher:57
+#: .container/foundation/tools.d/detect-apt-cacher:76
 msgid "APT Cache not enabled"
 msgstr "Кеш APT не увімкнено"
 
-#: .container/foundation/tools.d/detect-apt-cacher:66
+#: .container/foundation/tools.d/detect-apt-cacher:85
 msgid "No %s, sources left as they are"
 msgstr "Немає %s, джерела залишено як є"
 
-#: .container/foundation/tools.d/detect-apt-cacher:79
+#: .container/foundation/tools.d/detect-apt-cacher:98
 msgid "Unknown action %s, expected install, remap or remove"
 msgstr "Невідома дія %s, очікувалося install, remap або remove"
 
