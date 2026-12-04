@@ -72,7 +72,9 @@
     done < <(fd . --hidden --type file --type symlink --print0 "${OVERLAY}")
   fi
 
-  fd . --hidden --extension j2 "${RUNTIME}" | sort --unique > "${RUNTIME}/.j2.list"
+  # A rename, since protected_regular denies even root an O_CREAT on another uid's file in the sticky runtime dir
+  fd . --hidden --extension j2 "${RUNTIME}" | sort --unique > "${RUNTIME}/.j2.list.$$"
+  mv --force "${RUNTIME}/.j2.list.$$" "${RUNTIME}/.j2.list"
 
   # Group 0 may rewrite what this uid materialized, as in the home.
   fd . "${RUNTIME}" --hidden --no-ignore --type file --type directory --owner "$(id -u)" --exec-batch chmod g+rwX
