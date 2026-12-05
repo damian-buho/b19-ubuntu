@@ -290,7 +290,7 @@ on_signal() {
     fi
   fi
   b19-log info "b19-exec" "$(_p "Forwarding %s to %s (pid %s)" "${_signal}" "${NAME}" "${CMD_PID}")"
-  kill -s "${_signal}" -- "-${CMD_PID}" 2>/dev/null \
+  kill -s "${_signal}" -- "-${CMD_PID}" 2>/dev/null || kill -s "${_signal}" "${CMD_PID}" 2>/dev/null \
     || b19-log debug "b19-exec" "$(_p "%s (pid %s) is already gone" "${NAME}" "${CMD_PID}")"
 }
 
@@ -479,7 +479,7 @@ supervise() {
   start_command "$@"
   if [ -n "${PENDING}" ]; then
     b19-log info "b19-exec" "$(_p "Forwarding held %s to %s (pid %s)" "${PENDING}" "${NAME}" "${CMD_PID}")"
-    kill -s "${PENDING}" -- "-${CMD_PID}" 2>/dev/null || true
+    kill -s "${PENDING}" -- "-${CMD_PID}" 2>/dev/null || kill -s "${PENDING}" "${CMD_PID}" 2>/dev/null || true
   fi
 
   if [ "${ROLE}" = payload ] && [ "${TRACKED}" -eq 1 ]; then
