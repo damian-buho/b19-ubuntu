@@ -214,12 +214,17 @@ b19-log note "b19-exec" "$(_ "Test 14: Passthrough bypasses b19-log")"
 _fd_file="${B19_TEMP_PATH:-/tmp}/b19-exec-fd-$$"
 # shellcheck disable=SC2016 # expanded by the payload shell
 _fd_probe='printf "%s %s\n" "$(readlink /proc/$$/fd/1)" "$(readlink /proc/1/fd/1)" > "$0"'
-b19-exec --foreground --passthrough -- bash -c "${_fd_probe}" "${_fd_file}"
-read -r _payload_fd _pid1_fd < "${_fd_file}"
-b19-assert equals "b19-exec" "${_pid1_fd}" "${_payload_fd}"
-B19_EXEC_PASSTHROUGH=true b19-exec --foreground -- bash -c "${_fd_probe}" "${_fd_file}"
-read -r _payload_fd _pid1_fd < "${_fd_file}"
-b19-assert equals "b19-exec" "${_pid1_fd}" "${_payload_fd}"
+# A host PID namespace hides PID 1's stdout, so only the logger pipe is checked there
+if [ -z "$(readlink /proc/1/fd/1 2>/dev/null)" ]; then
+  b19-log warn "b19-exec" "$(_p "Passthrough check skipped, PID 1 stdout unreadable as uid %s" "$(id --user)")"
+else
+  b19-exec --foreground --passthrough -- bash -c "${_fd_probe}" "${_fd_file}"
+  read -r _payload_fd _pid1_fd < "${_fd_file}"
+  b19-assert equals "b19-exec" "${_pid1_fd}" "${_payload_fd}"
+  B19_EXEC_PASSTHROUGH=true b19-exec --foreground -- bash -c "${_fd_probe}" "${_fd_file}"
+  read -r _payload_fd _pid1_fd < "${_fd_file}"
+  b19-assert equals "b19-exec" "${_pid1_fd}" "${_payload_fd}"
+fi
 b19-exec --foreground -- bash -c "${_fd_probe}" "${_fd_file}"
 read -r _payload_fd _pid1_fd < "${_fd_file}"
 b19-assert matches "b19-exec" '^pipe:' "${_payload_fd}"
