@@ -31,7 +31,7 @@ OUT="$(b19-log warn TAG "plain" 2>&1)"
 b19-assert matches "LOG-JSON" '^\{"time":"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z","level":"warn","tag":"TAG","msg":"plain"\}$' "${OUT}"
 
 # A decimal-comma locale must not leak into the timestamp
-COMMA_LOCALE="$(locale --all-locales | grep --max-count=1 --extended-regexp '^(uk_UA|es_ES)\.utf-?8$' || true)"
+COMMA_LOCALE="$(grep --max-count=1 --extended-regexp '^(uk_UA|es_ES)\.utf-?8$' < <(locale --all-locales) || true)"
 if [ -n "${COMMA_LOCALE}" ]
 then
   OUT="$(LC_ALL="${COMMA_LOCALE}" b19-log warn TAG "plain" 2>&1)"

@@ -66,7 +66,7 @@
     _e() { eval_gettext "$1"; }
     # shellcheck disable=SC2059
     _p() { printf "$(gettext "$1")" "${@:2}"; }
-    _B19_I18N_MODE=gettext
+    _B19_I18N_MODE='gettext'
   else
     # Fallback: passthrough when gettext.sh is missing (e.g. during early build)
     _()  { printf '%s' "$1"; }

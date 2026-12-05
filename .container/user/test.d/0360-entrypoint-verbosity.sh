@@ -32,9 +32,9 @@ b19-log note "ENTRY-VERBOSITY-TEST" "$(_p "Test %s: lifecycle quiet, command kee
 TEST_OUTPUT="$(run_hooks "B19_VERBOSITY=info" "B19_ENTRYPOINT_VERBOSITY=warn" \
     bash -c "${HOOKS}" entrypoint.d b19-run "PAYLOAD" "payload step" -- echo b19-payload-output)" \
     || fail "$(_ "Command failed under a lifecycle verbosity")"
-printf '%s\n' "${TEST_OUTPUT}" | grep --quiet --fixed-strings 'b19-payload-output' \
+grep --quiet --fixed-strings 'b19-payload-output' <<<"${TEST_OUTPUT}" \
     || fail "$(_ "Command output hidden under a lifecycle verbosity")"
-if printf '%s\n' "${TEST_OUTPUT}" | grep --quiet --fixed-strings 'ENTRY.D'; then
+if grep --quiet --fixed-strings 'ENTRY.D' <<<"${TEST_OUTPUT}"; then
     fail "$(_ "Lifecycle line shown under a lifecycle verbosity")"
 fi
 b19-log good "ENTRY-VERBOSITY-TEST" "$(_p "Test %s passed" "1")"
@@ -42,7 +42,7 @@ b19-log good "ENTRY-VERBOSITY-TEST" "$(_p "Test %s passed" "1")"
 b19-log note "ENTRY-VERBOSITY-TEST" "$(_p "Test %s: unset keeps one level for both" "2")"
 TEST_OUTPUT="$(run_hooks "B19_VERBOSITY=info" bash -c "${HOOKS}" entrypoint.d true)" \
     || fail "$(_ "Command failed without a lifecycle verbosity")"
-printf '%s\n' "${TEST_OUTPUT}" | grep --quiet --fixed-strings 'ENTRY.D' \
+grep --quiet --fixed-strings 'ENTRY.D' <<<"${TEST_OUTPUT}" \
     || fail "$(_ "Lifecycle line hidden without a lifecycle verbosity")"
 b19-log good "ENTRY-VERBOSITY-TEST" "$(_p "Test %s passed" "2")"
 
