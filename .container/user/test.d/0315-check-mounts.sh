@@ -58,7 +58,10 @@ printf '%s\n' "\${XDG_CACHE_HOME}/b19-mount-check-test.dir" > "${RODIR}/volumes.
 chmod 0444 "${RODIR}/volumes.deps"
 chmod 0555 "${RODIR}"
 b19-prepare-volumes "${RODIR}/volumes.deps" || fail "$(_ "b19-prepare-volumes failed")"
-b19-assert equals "MOUNT-CHECK-TEST" "$(id -u)" "$(stat --format '%u' "${XDG_CACHE_HOME}/b19-mount-check-test.dir")"
+OWNER="$(id -u)"
+# Root hands the prepared directory to the image user.
+[ "${OWNER}" -eq 0 ] && OWNER="${B19_UID}"
+b19-assert equals "MOUNT-CHECK-TEST" "${OWNER}" "$(stat --format '%u' "${XDG_CACHE_HOME}/b19-mount-check-test.dir")"
 if [ "$(id -u)" -ne 0 ]; then
     b19-assert equals "MOUNT-CHECK-TEST" "\${XDG_CACHE_HOME}/b19-mount-check-test.dir" "$(< "${RODIR}/volumes.deps")"
 fi

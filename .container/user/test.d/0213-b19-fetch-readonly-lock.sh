@@ -15,6 +15,10 @@
   printf 'cached\n' > "${B19_DOWNLOAD_PATH}/ro-file"
   : > "${B19_DOWNLOAD_PATH}/ro-file.lock"
   chmod 0444 "${B19_DOWNLOAD_PATH}/ro-file.lock"
+  if [ -w "${B19_DOWNLOAD_PATH}/ro-file.lock" ]; then
+    b19-log info "FETCH-RO-LOCK" "Skipped: uid $(id -u) writes mode 0444"
+    exit 0
+  fi
 
   NO_COLOR=1 b19-fetch "TEST" "https://example.com/ro.tar.gz" "ro-file" > "${_stub}/fetch.out" 2>&1
 
