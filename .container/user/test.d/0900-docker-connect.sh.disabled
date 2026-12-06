@@ -6,4 +6,22 @@
 
     set -e
 
+    _dc_host="${DOCKER_HOST:-unix:///var/run/docker.sock}"
+    _dc_ca="${DOCKER_CERT_PATH:-${HOME}/.docker}/ca.pem"
+
+    # A unix daemon address with no socket behind it means no daemon is configured here.
+    if [[ "${_dc_host}" == unix://* && ! -S "${_dc_host#unix://}" ]]
+    then
+      b19-log info "DOCKER" "$(_p "No docker socket at %s, skipping docker connect" "${_dc_host#unix://}")"
+      exit 0
+    fi
+
+    # A TLS daemon address without the client CA means no certificates were provisioned.
+    if [[ "${_dc_host}" == tcp://* && -n "${DOCKER_TLS_VERIFY:-}" && ! -f "${_dc_ca}" ]]
+    then
+      b19-log info "DOCKER" "$(_p "No docker client certificate at %s, skipping docker connect" "${_dc_ca}")"
+      exit 0
+    fi
+
+    b19-log info "DOCKER" "$(_p "Connecting to docker at %s" "${_dc_host}")"
     docker system info

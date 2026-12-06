@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: ubuntu 0.36.0-6-gea86b15\n"
-"Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-ubuntu/issues\n"
-"POT-Creation-Date: 2026-11-30 20:05+0000\n"
+"Project-Id-Version: ubuntu 0.37.3\n"
+"Report-Msgid-Bugs-To: https://codeberg.org/b19/ubuntu/issues\n"
+"POT-Creation-Date: 2026-12-06 11:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -627,11 +627,11 @@ msgstr ""
 msgid "Applied %s"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:82
+#: .container/foundation/tools.d/b19-materialize:84
 msgid "Keeping %s owned by uid 0, chown to %s refused"
 msgstr ""
 
-#: .container/foundation/tools.d/b19-materialize:85
+#: .container/foundation/tools.d/b19-materialize:87
 msgid "Materialized %s template(s) in %s"
 msgstr ""
 
@@ -2018,47 +2018,51 @@ msgstr ""
 msgid "Test 14: Passthrough bypasses b19-log"
 msgstr ""
 
-#: .container/user/test.d/0200-b19-exec.sh:229
+#: .container/user/test.d/0200-b19-exec.sh:219
+msgid "Passthrough check skipped, PID 1 stdout unreadable as uid %s"
+msgstr ""
+
+#: .container/user/test.d/0200-b19-exec.sh:234
 msgid "Test 15: Invalid passthrough value"
 msgstr ""
 
-#: .container/user/test.d/0200-b19-exec.sh:250
+#: .container/user/test.d/0200-b19-exec.sh:255
 msgid "%s still recorded after %s tries"
 msgstr ""
 
-#: .container/user/test.d/0200-b19-exec.sh:262
+#: .container/user/test.d/0200-b19-exec.sh:267
 msgid "Test 16: Background daemons stop in reverse start order"
 msgstr ""
 
-#: .container/user/test.d/0200-b19-exec.sh:280
+#: .container/user/test.d/0200-b19-exec.sh:285
 msgid "Test 16b: Stop while the payload starts"
 msgstr ""
 
-#: .container/user/test.d/0200-b19-exec.sh:293
+#: .container/user/test.d/0200-b19-exec.sh:298
 msgid "Test 17: Required daemon exit fails fast"
 msgstr ""
 
-#: .container/user/test.d/0200-b19-exec.sh:312
+#: .container/user/test.d/0200-b19-exec.sh:317
 msgid "Test 18: Optional daemon exit keeps the payload"
 msgstr ""
 
-#: .container/user/test.d/0200-b19-exec.sh:331
+#: .container/user/test.d/0200-b19-exec.sh:336
 msgid "Test 19: Health check and stop on payload exit"
 msgstr ""
 
-#: .container/user/test.d/0200-b19-exec.sh:338
+#: .container/user/test.d/0200-b19-exec.sh:343
 msgid "Test 20: Invalid background calls"
 msgstr ""
 
-#: .container/user/test.d/0200-b19-exec.sh:353
+#: .container/user/test.d/0200-b19-exec.sh:358
 msgid "Test 21: Stop a named daemon"
 msgstr ""
 
-#: .container/user/test.d/0200-b19-exec.sh:376
+#: .container/user/test.d/0200-b19-exec.sh:381
 msgid "Test 22: Second payload leaves the container running"
 msgstr ""
 
-#: .container/user/test.d/0200-b19-exec.sh:397
+#: .container/user/test.d/0200-b19-exec.sh:402
 msgid "All b19-exec tests passed"
 msgstr ""
 
@@ -2319,8 +2323,8 @@ msgstr ""
 #: .container/user/test.d/0315-check-mounts.sh:36
 #: .container/user/test.d/0315-check-mounts.sh:45
 #: .container/user/test.d/0315-check-mounts.sh:52
-#: .container/user/test.d/0315-check-mounts.sh:68
-#: .container/user/test.d/0315-check-mounts.sh:80
+#: .container/user/test.d/0315-check-mounts.sh:71
+#: .container/user/test.d/0315-check-mounts.sh:83
 #: .container/user/test.d/0320-entrypoint-command-path.sh:43
 #: .container/user/test.d/0320-entrypoint-command-path.sh:51
 #: .container/user/test.d/0320-entrypoint-command-path.sh:60
@@ -2486,23 +2490,23 @@ msgstr ""
 msgid "b19-prepare-volumes failed"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:70
+#: .container/user/test.d/0315-check-mounts.sh:73
 msgid "Test %s: an unreadable declaration is skipped, not fatal"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:74
+#: .container/user/test.d/0315-check-mounts.sh:77
 msgid "Test %s skipped: uid %s reads mode 000"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:77
+#: .container/user/test.d/0315-check-mounts.sh:80
 msgid "Unreadable declaration failed the check"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:79
+#: .container/user/test.d/0315-check-mounts.sh:82
 msgid "Unreadable declaration was not logged"
 msgstr ""
 
-#: .container/user/test.d/0315-check-mounts.sh:85
+#: .container/user/test.d/0315-check-mounts.sh:88
 msgid "All mount-check tests passed"
 msgstr ""
 
@@ -2921,6 +2925,18 @@ msgstr ""
 
 #: .container/user/test.d/0620-foreign-uid-posture.sh:62
 msgid "Runtime paths readable and writable under a foreign uid"
+msgstr ""
+
+#: .container/user/test.d/0900-docker-connect.sh.disabled:15
+msgid "No docker socket at %s, skipping docker connect"
+msgstr ""
+
+#: .container/user/test.d/0900-docker-connect.sh.disabled:22
+msgid "No docker client certificate at %s, skipping docker connect"
+msgstr ""
+
+#: .container/user/test.d/0900-docker-connect.sh.disabled:26
+msgid "Connecting to docker at %s"
 msgstr ""
 
 #: .container/user/test.d/0900-memory-consumption.sh:17
