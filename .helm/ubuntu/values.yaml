@@ -13,7 +13,7 @@ projectfile:
     # primary ref of org.projectfile.sinks
     repository: docker.io/damianbuho/b19-ubuntu
     # identity.version
-    tag: 0.37.4-resolute
+    tag: 0.37.5-resolute
     digest: ""
   # implicit unit
   shape: singleton
