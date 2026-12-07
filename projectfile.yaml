@@ -149,6 +149,10 @@ org:
         parts:
           - series
     ci:
+      gha:
+        runs-on:
+          # Builder stages are amd64-pinned, so arm64 cross-builds from amd64 until native
+          arm64: ubuntu-26.04
       matrix:
         axes:
           B19_UBUNTU_SERIES:

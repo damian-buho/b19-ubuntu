@@ -251,7 +251,7 @@ jobs:
           - M6E_ARCH: "amd64"
             M6E_RUNNER: "ubuntu-26.04"
           - M6E_ARCH: "arm64"
-            M6E_RUNNER: "ubuntu-26.04-arm"
+            M6E_RUNNER: "ubuntu-26.04"
           - M6E_ARCH: "riscv64"
             M6E_RUNNER: "ubuntu-26.04"
     env:
