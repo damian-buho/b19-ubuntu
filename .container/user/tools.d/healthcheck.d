@@ -27,11 +27,23 @@
     # shellcheck source=/dev/null
     . b19-log-filter
 
-    # A root probe of a remapped container opens the state-change log as root, then drops to the remapped user like the entrypoint
-    if [ "$(id --user)" -eq 0 ] && [ -n "${B19_PUID:-}" ]; then
-      { exec {_B19_HEALTH_LOG_FD}>>"${B19_HEALTH_LOG_TARGET:-/proc/1/fd/2}"; } 2>/dev/null && export _B19_HEALTH_LOG_FD
-      b19-log debug "HEALTH.D" "$(_p "Dropping root, probing as %s" "${B19_USER}")"
-      exec setpriv --reuid="${B19_USER}" --regid="${B19_GROUP}" --init-groups -- "$0" "$@"
+    # A root probe opens the state-change log as root, then drops to the remapped user or PID 1's ids, so its state stays theirs
+    if [ "$(id --user)" -eq 0 ]; then
+      _drop=()
+      if [ -n "${B19_PUID:-}" ]; then
+        _drop=(--reuid="${B19_USER}" --regid="${B19_GROUP}" --init-groups)
+      elif read -r _pid1_uid _pid1_gid < <(stat --format='%u %g' /proc/1 2>/dev/null) && [ "${_pid1_uid}" != "0" ]; then
+        _pid1_groups="$(sed --quiet 's/^Groups:[[:space:]]*//p' /proc/1/status | tr --squeeze-repeats ' ' ',')"
+        _pid1_groups="${_pid1_groups%,}"
+        _drop=(--reuid="${_pid1_uid}" --regid="${_pid1_gid}")
+        if [ -n "${_pid1_groups}" ]; then _drop+=(--groups="${_pid1_groups}"); else _drop+=(--clear-groups); fi
+      fi
+      if [ "${#_drop[@]}" -gt 0 ]; then
+        { exec {_B19_HEALTH_LOG_FD}>>"${B19_HEALTH_LOG_TARGET:-/proc/1/fd/2}"; } 2>/dev/null && export _B19_HEALTH_LOG_FD
+        b19-log debug "HEALTH.D" "$(_p "Dropping root, probing as %s" "${_drop[0]#--reuid=}")"
+        exec setpriv "${_drop[@]}" -- "$0" "$@"
+      fi
+      b19-log debug "HEALTH.D" "$(_p "Probing as root, PID 1 runs as uid %s" "${_pid1_uid:-unknown}")"
     fi
 
     # The invoked name picks the checks: livecheck.d runs *.live.sh, readycheck.d the rest, healthcheck.d all
