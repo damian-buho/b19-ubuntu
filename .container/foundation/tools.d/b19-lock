@@ -7,7 +7,14 @@
     # Holds FILE on fd 9 until the caller exits, waiting TIMEOUT seconds or, when empty, as long as the holder; start children with 9>&- so none keeps it
     b19_lock() {
       local _tag="$1" _file="$2" _timeout="${3:-}"
-      exec 9>"${_file}"
+      # Read-only first: flock needs no write, and O_CREAT on another uid's file in a sticky dir is denied even to root
+      if ! { exec 9<"${_file}"; } 2>/dev/null; then
+        b19-log debug "${_tag}" "$(_p "Creating lock %s" "${_file}")"
+        if ! { exec 9>"${_file}"; } 2>/dev/null; then
+          b19-log error "${_tag}" "$(_p "Cannot open lock %s as uid %s (owner %s)" "${_file}" "$(id -u)" "$(stat --format=%u:%g -- "${_file}" 2>/dev/null || echo none)")"
+          return 1
+        fi
+      fi
       if [ -z "${_timeout}" ]; then
         b19-log debug "${_tag}" "$(_p "Waiting for %s as long as its holder runs" "${_file}")"
         flock 9
