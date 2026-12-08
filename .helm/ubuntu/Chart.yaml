@@ -10,8 +10,8 @@ apiVersion: v2
 name: ubuntu
 description: Community-maintained Ubuntu base image for the B19 fleet
 type: application
-version: 0.37.5
-appVersion: 0.37.5
+version: 0.37.6
+appVersion: 0.37.6
 kubeVersion: '>=1.30.0-0'
 sources:
   - https://github.com/damian-buho/b19-ubuntu
@@ -30,5 +30,5 @@ dependencies:
 annotations:
   artifacthub.io/images: |
     - name: ubuntu
-      image: docker.io/damianbuho/b19-ubuntu:0.37.5-resolute
+      image: docker.io/damianbuho/b19-ubuntu:0.37.6-resolute
   artifacthub.io/license: MIT
