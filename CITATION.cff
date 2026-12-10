@@ -31,5 +31,5 @@ keywords:
   - container-image
   - multiarch
   - reproducible
-version: 0.37.6
-date-released: "2026-12-07"
+version: 0.37.7
+date-released: "2026-12-09"
