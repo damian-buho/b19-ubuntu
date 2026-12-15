@@ -2,4 +2,4 @@
 #
 # SPDX-License-Identifier: MIT
 
-github.com/itchyny/gojq/cmd/gojq@v0.12.20
+github.com/itchyny/gojq/cmd/gojq@v0.12.21
