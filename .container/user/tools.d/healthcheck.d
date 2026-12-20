@@ -40,10 +40,11 @@
       fi
       if [ "${#_drop[@]}" -gt 0 ]; then
         { exec {_B19_HEALTH_LOG_FD}>>"${B19_HEALTH_LOG_TARGET:-/proc/1/fd/2}"; } 2>/dev/null && export _B19_HEALTH_LOG_FD
-        b19-log debug "HEALTH.D" "$(_p "Dropping root, probing as %s" "${_drop[0]#--reuid=}")"
+        _B19_HEALTH_NOTE="$(_p "Dropping root, probing as %s" "${_drop[0]#--reuid=}")"
+        export _B19_HEALTH_NOTE
         exec setpriv "${_drop[@]}" -- "$0" "$@"
       fi
-      b19-log debug "HEALTH.D" "$(_p "Probing as root, PID 1 runs as uid %s" "${_pid1_uid:-unknown}")"
+      _B19_HEALTH_NOTE="$(_p "Probing as root, PID 1 runs as uid %s" "${_pid1_uid:-unknown}")"
     fi
 
     # The invoked name picks the checks: livecheck.d runs *.live.sh, readycheck.d the rest, healthcheck.d all
@@ -70,6 +71,12 @@
       exec 4<"${LOG_FILE}"
       exec 2>"${LOG_FILE}"
       unlink "${LOG_FILE}"
+    fi
+
+    # The root probe note joins the log once it is buffered, so the output limit covers it
+    if [ -n "${_B19_HEALTH_NOTE:-}" ]; then
+      b19-log debug "HEALTH.D" "${_B19_HEALTH_NOTE}"
+      unset _B19_HEALTH_NOTE
     fi
 
     # Writes the buffered log to the real stderr, cut so $1 verdict bytes and the log fit the output limit
